@@ -32,7 +32,6 @@
     },
     "require-dev": {
         "laravel/framework": "^13.30",
-        "particle-academy/fancy-compliance": "^0.1.2",
         "particle-academy/fancy-conformance": ">=0.68.0 <1.0",
         "pestphp/pest": "^5.0"
     },
@@ -53,6 +52,7 @@
     "autoload-dev": {
         "psr-4": {
             "FancyAuditLog\\Tests\\": "tests/",
+            "FancyCompliance\\": "tests/Stubs/FancyCompliance/",
             "FancyPasskeys\\": "tests/Stubs/FancyPasskeys/"
         }
     },
