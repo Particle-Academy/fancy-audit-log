@@ -1,0 +1,193 @@
+<?php
+
+declare(strict_types=1);
+
+namespace FancyAuditLog;
+
+use Closure;
+use DateTimeImmutable;
+use stdClass;
+
+/** Builds drafts. The only place where a body's fields are decided. */
+final class EntryBuilder
+{
+    /** Event names under this belong to the package, so an app cannot fake a pruning entry. */
+    public const RESERVED = 'audit_log.';
+
+    /** @var Closure(string): string */
+    private readonly Closure $salts;
+
+    /**
+     * @param  list<string>  $personTypes  subject types whose id names a person
+     * @param  (Closure(string): string)|null  $salts  slot to 32 bytes of hex; random unless a test fixes it
+     */
+    public function __construct(
+        private readonly Limits $limits,
+        private readonly Redactor $redactor,
+        private readonly array $personTypes = ['user'],
+        ?Closure $salts = null,
+    ) {
+        $this->salts = $salts ?? static fn (string $slot): string => bin2hex(random_bytes(32));
+    }
+
+    public static function newId(): string
+    {
+        return bin2hex(random_bytes(16));
+    }
+
+    public static function isId(string $id): bool
+    {
+        return preg_match('/^[0-9a-f]{32}\z/', $id) === 1;
+    }
+
+    /**
+     * @param  array<array-key, mixed>|stdClass  $payload
+     * @param  string|null  $approval  the id of the approval entry this action relies on
+     */
+    public function build(
+        string $id,
+        string $chain,
+        Act $act,
+        string $event,
+        ?Subject $subject,
+        #[\SensitiveParameter] array|stdClass $payload,
+        Outcome $outcome,
+        Actor $actor,
+        Network $network,
+        DateTimeImmutable $at,
+        ?string $approval = null,
+        ?string $corrects = null,
+    ): Draft {
+        $this->assertEvent($event, $act);
+        $actor = $this->actor($actor);
+        $clean = $this->redactor->payload($payload);
+        $personal = [];
+        $keep = function (string $slot, mixed $value, ?string $type, ?string $person) use (&$personal): string {
+            $text = PersonalValue::encode($value);
+            $salt = ($this->salts)($slot);
+            $personal[] = new PersonalValue($slot, $text, $salt, $type, $person);
+
+            return PersonalValue::digest($slot, $text, $salt);
+        };
+
+        $behind = $actor->behind();
+        $actorField = $this->party($actor, PersonalValue::ACTOR, $keep);
+        $behalfField = $actor->onBehalfOf === null ? null : $this->party($actor->onBehalfOf, PersonalValue::ON_BEHALF_OF, $keep);
+
+        $subjectField = null;
+        $subjectIsPerson = false;
+        if ($subject !== null) {
+            $this->assertType($subject->type, 'subject');
+            $subjectId = $subject->id === null ? null : $this->id($subject->id, 'subject');
+            $subjectIsPerson = $subjectId !== null && in_array($subject->type, $this->personTypes, true);
+            $subjectField = [
+                'digest' => $subjectIsPerson ? $keep(PersonalValue::SUBJECT, ['id' => $subjectId, 'type' => $subject->type], $subject->type, $subjectId) : null,
+                'id' => $subjectIsPerson ? null : $subjectId,
+                'type' => $subject->type,
+            ];
+        }
+
+        // An address belongs to whoever acted; a value in the payload to the subject, when that is a person.
+        [$ownerType, $ownerId] = $subjectIsPerson ? [$subject->type, $subjectId] : [$behind?->type, $behind?->id];
+        $digests = new stdClass;
+        foreach ($clean->personal as $path => $value) {
+            $digests->{$path} = $keep(PersonalValue::PAYLOAD.$path, $value, $ownerType, $ownerId);
+        }
+        $userAgent = $network->userAgent === null ? null : $this->redactor->text($network->userAgent);
+
+        return new Draft($id, $chain, [
+            'act' => $act->value,
+            'actor' => $actorField,
+            // Checked when the entry is sealed. Text that is not an id is not worth keeping.
+            'approval' => $approval === null ? null : (self::isId($approval) ? $approval : 'malformed'),
+            'at' => Text::time($at),
+            'chain' => $chain,
+            'corrects' => $corrects,
+            'event' => $event,
+            'id' => $id,
+            'network' => [
+                'ip' => [
+                    'digest' => $network->ip === null ? null : $keep(PersonalValue::IP, $network->ip, $behind?->type, $behind?->id),
+                    'state' => $network->ipState,
+                ],
+                'userAgent' => [
+                    'digest' => $userAgent === null ? null : $keep(PersonalValue::USER_AGENT, $userAgent, $behind?->type, $behind?->id),
+                    'state' => $network->userAgentState,
+                ],
+            ],
+            'onBehalfOf' => $behalfField,
+            'outcome' => $outcome->value,
+            'payload' => $clean->payload,
+            'payloadPersonal' => $clean->personal === [] ? null : $digests,
+            'purpose' => Entry::PURPOSE,
+            'redacted' => $clean->redacted,
+            'subject' => $subjectField,
+            'v' => Entry::VERSION,
+        ], $personal, $clean->ruleFailure);
+    }
+
+    /** The actor with its texts cleaned, or a refusal. A resolver's bad answer must not cost the entry, so callers check it first. */
+    public function actor(Actor $actor): Actor
+    {
+        if ($actor->kind === Actor::ACCOUNT) {
+            throw new AuditRefused('An account does not act. Use Actor::agent($id, Actor::account($account)).');
+        }
+
+        return $this->cleaned($actor);
+    }
+
+    private function cleaned(Actor $actor): Actor
+    {
+        if ($actor->kind === Actor::UNKNOWN) {
+            return $actor;
+        }
+        if ($actor->isPerson()) {
+            $this->assertType((string) $actor->type, 'person');
+        }
+
+        return $actor->with(
+            $this->id((string) $actor->id, $actor->kind),
+            $actor->name === null ? null : $this->redactor->text(Text::cut($actor->name, $this->limits->name)),
+            $actor->onBehalfOf === null ? null : $this->cleaned($actor->onBehalfOf),
+        );
+    }
+
+    /**
+     * @param  Closure(string, mixed, ?string, ?string): string  $keep
+     * @return array<string, string|null>
+     */
+    private function party(Actor $actor, string $slot, Closure $keep): array
+    {
+        $field = $actor->isPerson()
+            ? ['digest' => $keep($slot, ['id' => $actor->id, 'name' => $actor->name, 'type' => $actor->type], $actor->type, $actor->id), 'id' => null, 'kind' => $actor->kind]
+            : ['digest' => null, 'id' => $actor->id, 'kind' => $actor->kind];
+
+        return $actor->reason === null ? $field : $field + ['reason' => $actor->reason];
+    }
+
+    private function assertEvent(string $event, Act $act): void
+    {
+        if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_.:-]*\z/', $event) !== 1 || strlen($event) > $this->limits->event) {
+            throw new AuditRefused("An event name is 1 to {$this->limits->event} letters, digits, dots, dashes, colons or underscores, such as invoice.voided.");
+        }
+        if ($act !== Act::Maintenance && str_starts_with(strtolower($event), self::RESERVED)) {
+            throw new AuditRefused('Event names that start with '.self::RESERVED.' belong to the audit log itself.');
+        }
+    }
+
+    private function assertType(string $type, string $what): void
+    {
+        if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_.:\\\\-]{0,63}\z/', $type) !== 1 || $type === PersonalValue::ERASED) {
+            throw new AuditRefused("A {$what} type is 1 to 64 letters, digits, dots, dashes, colons, underscores or backslashes, and not \"".PersonalValue::ERASED.'".');
+        }
+    }
+
+    private function id(string $id, string $what): string
+    {
+        if (strlen($id) > $this->limits->subjectId * 4 || mb_strlen($clean = Text::plain($id), 'UTF-8') > $this->limits->subjectId || $clean === '') {
+            throw new AuditRefused("A {$what} id is 1 to {$this->limits->subjectId} characters.");
+        }
+
+        return $this->redactor->text($clean);
+    }
+}
