@@ -74,8 +74,11 @@ final class Redactor
             static fn (string $key): string => (str_starts_with($key, '*') ? '*' : '').self::squash($key), $personalKeys)];
     }
 
-    /** @param array<array-key, mixed>|stdClass $payload */
-    public function payload(#[\SensitiveParameter] array|stdClass $payload): RedactedPayload
+    /**
+     * @param  array<array-key, mixed>|stdClass  $payload
+     * @param  list<string>  $named  paths whose values are personal whatever their key, because the app says whose they are
+     */
+    public function payload(#[\SensitiveParameter] array|stdClass $payload, array $named = []): RedactedPayload
     {
         $this->members = 0;
         $this->redacted = [];
@@ -91,8 +94,15 @@ final class Redactor
             return new RedactedPayload(self::REDACTED, ruleFailure: $e->getMessage());
         }
         $personal = [];
-        $clean = $this->takePersonal($clean, '', $personal);
+        $left = array_fill_keys($named, true);
+        $clean = $this->takePersonal($clean, '', $personal, $named, $left);
         $paths = array_map(strval(...), array_keys($this->redacted));
+        foreach (array_map(strval(...), array_keys($left)) as $path) {
+            // Under a redacted key there is nothing left to belong to anybody.
+            if (! array_any($paths, static fn (string $gone): bool => $path === $gone || str_starts_with($path, $gone.'.'))) {
+                throw new AuditRefused('The payload has no value of its own at ['.(self::looksSecret($path) ? self::REDACTED : Text::shown($path)).'], so nobody can be named as its owner. A value under a personal key, such as `address`, is kept whole: name the owner of that.');
+            }
+        }
         sort($paths, SORT_STRING);
         ksort($personal, SORT_STRING);
 
@@ -253,20 +263,23 @@ final class Redactor
     /**
      * @param  array<array-key, mixed>|stdClass  $container
      * @param  array<string, mixed>  $personal  filled with the values, by path
+     * @param  list<string>  $named
+     * @param  array<string, true>  $left  the named paths not seen yet
      * @return list<mixed>|stdClass
      */
-    private function takePersonal(array|stdClass $container, string $path, array &$personal): array|stdClass
+    private function takePersonal(array|stdClass $container, string $path, array &$personal, array $named, array &$left): array|stdClass
     {
         $list = is_array($container);
         $out = [];
         foreach ((array) $container as $key => $value) {
             $key = (string) $key;
             $here = self::path($path, $key);
-            if (! $list && $value !== null && $value !== self::REDACTED && $this->isPersonalKey($key)) {
+            unset($left[$here]);
+            if ($value !== null && $value !== self::REDACTED && ((! $list && $this->isPersonalKey($key)) || in_array($here, $named, true))) {
                 $personal[$here] = $value;
                 $value = self::PERSONAL;
             } elseif (is_array($value) || $value instanceof stdClass) {
-                $value = $this->takePersonal($value, $here, $personal);
+                $value = $this->takePersonal($value, $here, $personal, $named, $left);
             }
             $out[$key] = $value;
         }

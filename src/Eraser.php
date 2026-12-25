@@ -46,12 +46,13 @@ final class Eraser
         $requestId = $requestId === null ? null : $this->builder->line($requestId);
         $at = $this->clock->now();
         // Inside a transaction nobody else can see the list yet, and an entry sealed meanwhile would keep its values.
-        $this->store->whenCommitted(fn () => $this->pass($personType, $personId, $pseudonym, $requestId, $at));
+        $again = $this->store->whenCommitted(fn () => $this->pass($personType, $personId, $pseudonym, $requestId, $at, false));
 
-        return $this->pass($personType, $personId, $pseudonym, $requestId, $at);
+        return $this->pass($personType, $personId, $pseudonym, $requestId, $at, $again);
     }
 
-    private function pass(string $type, #[\SensitiveParameter] string $id, ?string $pseudonym, ?string $requestId, DateTimeImmutable $at): Erasure
+    /** @param bool $again whether another pass follows once the transaction round this one has committed */
+    private function pass(string $type, #[\SensitiveParameter] string $id, ?string $pseudonym, ?string $requestId, DateTimeImmutable $at, bool $again): Erasure
     {
         [$values, $entries, $failed] = [0, 0, []];
         $try = static function (string $chain, callable $work) use (&$failed): void {
@@ -67,39 +68,63 @@ final class Eraser
         // On the list first. From here on, whoever seals an entry of theirs from before now also clears it.
         StoreFailed::guard('noting an erasure', fn () => $this->people->remember($type, $id, $at, $pseudonym));
         // A waiting entry holds its values where they cannot be searched. Another process may be sealing it this very
-        // moment: asking for the chain waits for that, and only then is the list of this person's chains read.
-        foreach (StoreFailed::guard('looking for waiting entries', fn () => $this->store->chainsWaiting()) as $chain) {
+        // moment: asking for the chain waits for that, and only then is the list of this person's chains read. Not inside a
+        // transaction of the app: it would hold the chain of everybody whose entry waits until that commits.
+        foreach ($again ? [] : StoreFailed::guard('looking for waiting entries', fn () => $this->store->chainsWaiting()) as $chain) {
             $try($chain, fn () => $this->sealer->sealAll($chain, [$type, $id]));
         }
         foreach (StoreFailed::guard('looking for a person', fn () => $this->store->chainsOf($type, $id)) as $chain) {
             $try($chain, function () use ($chain, $type, $id, $pseudonym, $requestId, &$values, &$entries): void {
-                $last = null;
+                $after = null;
                 do {
-                    $found = $this->sealer->hold($chain, function (ChainHead $head) use ($type, $id, $pseudonym, $requestId): array {
-                        $found = $this->store->valuesOf($head->chain, $type, $id, $this->limits->eraseBatch);
+                    [$found, $more] = $this->sealer->hold($chain, function (ChainHead $head) use ($type, $id, $pseudonym, $requestId, $after): array {
+                        [$found, $more] = $this->batch($head->chain, $type, $id, $after);
                         if ($found !== []) {
                             $this->sealer->clear($head, $found, $pseudonym, $requestId);
                         }
 
-                        return $found;
+                        return [$found, $more];
                     });
-                    $seqs = array_unique(array_column($found, 'seq'));
                     $values += count($found);
-                    // A batch may end in the middle of an entry.
-                    $entries += count($seqs) - ($seqs !== [] && $seqs[0] === $last ? 1 : 0);
-                    $last = $seqs === [] ? null : end($seqs);
-                } while (count($found) === $this->limits->eraseBatch);
+                    $entries += count(array_unique(array_column($found, 'seq')));
+                    $after = $more ? Pages::next($after, end($found)['seq']) : null;
+                } while ($more);
             });
         }
-        foreach (StoreFailed::guard('looking for refused entries', fn () => $this->store->refused(null, 0, $this->limits->eraseBatch)) as $row) {
+        $refused = [];
+        StoreFailed::guard('looking for refused entries', function () use (&$refused): void {
+            foreach (Pages::each(fn (?int $after): array => $this->store->refused(null, $after, $this->limits->eraseBatch), 'position') as $row) {
+                $refused[(string) $row['chain']][0] ??= (int) $row['position'];
+                $refused[(string) $row['chain']][1] = ($refused[(string) $row['chain']][1] ?? 0) + 1;
+            }
+        });
+        foreach ($refused as $chain => [$first, $count]) {
             // Nobody can say whose values it holds, so nobody can say that this person's are gone.
-            $chain = (string) $row['chain'];
-            $failed[$chain] = trim(($failed[$chain] ?? '')." Inbox row {$row['position']} was refused and may name this person. Look at it, then run audit-log:resolve {$row['position']} --delete.");
+            $failed[$chain] = trim(($failed[$chain] ?? '')." Inbox row {$first} was refused and may name this person".($count > 1 ? ', and so were '.($count - 1).' more' : '')
+                .'. Look at it, then run '.InboxDesk::command($first, true).'.');
         }
 
         $done = new Erasure($values, $entries, $failed);
 
         return $done->complete() ? $done : throw new ErasureIncomplete($done);
+    }
+
+    /**
+     * The next values to clear, and whether there are more. Only whole entries: while one is half cleared, its other values are
+     * filed under somebody it no longer names. So an entry with more values than a batch is a batch of its own.
+     *
+     * @return array{list<array{seq: int, slot: string}>, bool}
+     */
+    private function batch(string $chain, string $type, #[\SensitiveParameter] string $id, ?int $after): array
+    {
+        $found = $this->store->valuesOf($chain, $type, $id, $after, $this->limits->eraseBatch);
+        if (count($found) < $this->limits->eraseBatch) {
+            return [$found, false];
+        }
+        $last = end($found)['seq'];
+        $whole = array_values(array_filter($found, static fn (array $value): bool => $value['seq'] !== $last));
+
+        return [$whole !== [] ? $whole : $this->store->valuesOf($chain, $type, $id, null, PHP_INT_MAX, $last), true];
     }
 
     /** What an erasure entry says about the pseudonym: enough to notice another one in its place, and not the pseudonym itself. */
@@ -140,13 +165,16 @@ final class Eraser
 
     public static function covers(?string $ranges, int $seq): bool
     {
-        foreach (explode(',', $ranges ?? '') as $range) {
-            [$from, $to] = [...explode('-', $range), $range];
-            if ($range !== '' && $seq >= (int) $from && $seq <= (int) $to) {
-                return true;
-            }
-        }
+        return array_any(self::ranges($ranges ?? ''), static fn (array $range): bool => $seq >= $range[0] && $seq <= $range[1]);
+    }
 
-        return false;
+    /** @return list<array{int, int}> */
+    public static function ranges(string $ranges): array
+    {
+        return array_map(static function (string $range): array {
+            [$from, $to] = [...explode('-', $range), $range];
+
+            return [(int) $from, (int) $to];
+        }, $ranges === '' ? [] : explode(',', $ranges));
     }
 }

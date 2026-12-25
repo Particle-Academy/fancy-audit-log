@@ -8,6 +8,7 @@ use Composer\InstalledVersions;
 use FancyAuditLog\Eraser;
 use FancyAuditLog\Limits;
 use FancyAuditLog\Laravel\PersonTypes;
+use FancyAuditLog\Pages;
 use FancyAuditLog\Presenter;
 use FancyAuditLog\Store;
 use FancyAuditLog\StoreFailed;
@@ -40,7 +41,10 @@ final readonly class AuditLogRegistrant implements DataRegistrant
         return InstalledVersions::isInstalled(self::PACKAGE) ? (InstalledVersions::getPrettyVersion(self::PACKAGE) ?? 'unknown') : 'unknown';
     }
 
-    /** Every entry the person appears in, with their own values filled in and nobody else's. */
+    /**
+     * Every entry the person appears in, with their own values filled in and nobody else's. A payload value that is filed under
+     * them only because nobody said whose it is stays out, and `leftOut` says so.
+     */
     public function export(SubjectKeys $keys, ExportWriter $writer): void
     {
         $store = Container::getInstance()->make(Store::class);
@@ -50,7 +54,7 @@ final readonly class AuditLogRegistrant implements DataRegistrant
         foreach ($this->people($keys) as [$type, $id]) {
             foreach (StoreFailed::guard('exporting', fn (): array => $store->chainsOf($type, $id)) as $chain) {
                 // One section per page, so that a long history is never in memory at once.
-                for ($after = 0; $seqs = StoreFailed::guard('exporting', fn (): array => $store->seqsOf($chain, $type, $id, $after, $limits->pageMax)); $after = end($seqs)) {
+                for ($after = null; $seqs = StoreFailed::guard('exporting', fn (): array => $store->seqsOf($chain, $type, $id, $after, $limits->pageMax)); $after = Pages::next($after, end($seqs))) {
                     $entries = StoreFailed::guard('exporting', fn (): array => $present->present($store->entriesAt($chain, $seqs), [$type, $id]));
                     $writer->json(sprintf('entries-%04d', ++$sections), $entries);
                 }

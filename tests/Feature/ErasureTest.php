@@ -67,7 +67,7 @@ it('names every value it clears, however many entries that takes', function (): 
     twoPeople(['fancy-audit-log.limits' => ['erase_batch' => 2]]);
     AuditLog::erasePerson('user', 'person-7001');
 
-    expect(DB::table('audit_log_entries')->where('chain', 't:42')->where('event', Eraser::ERASED)->count())->toBe(4)
+    expect(DB::table('audit_log_entries')->where('chain', 't:42')->where('event', Eraser::ERASED)->count())->toBe(2)
         ->and(array_filter(auditProblems()))->toBe([]);
 });
 
@@ -92,9 +92,9 @@ it('erases what still waits to be sealed', function (): void {
     expect(auditEverything())->not->toContain('person-7001')->and(array_filter(auditProblems()))->toBe([]);
 });
 
-it('leaves a chain that verifies wherever it is stopped', function (): void {
+it('leaves a chain that verifies wherever it is stopped', function (int $batch): void {
     for ($stop = 1; ; $stop++) {
-        twoPeople();
+        twoPeople(['fancy-audit-log.limits' => ['erase_batch' => $batch]]);
         [$seen, $armed] = [0, true];
         DB::listen(function () use (&$seen, &$armed, $stop): void {
             if ($armed && ++$seen === $stop) {
@@ -116,7 +116,7 @@ it('leaves a chain that verifies wherever it is stopped', function (): void {
         expect(auditEverything())->not->toContain('person-7001')->and(array_filter(auditProblems()))->toBe([]);
     }
     expect($stop)->toBeGreaterThan(10);
-});
+})->with(['in one batch' => [500], 'in batches smaller than an entry' => [2]]);
 
 it('joins fancy-compliance, unless switched off', function (bool $on): void {
     auditApp(['fancy-audit-log.compliance.enabled' => $on]);
@@ -151,6 +151,7 @@ it('exports a person\'s entries with nobody else\'s values', function (): void {
     $text = json_encode($writer->sections, JSON_UNESCAPED_SLASHES);
 
     expect(array_merge(...array_values($writer->sections)))->toHaveCount(4);
-    expect($text)->toContain('person-7001')->toContain('ada@example.com')->toContain('203.0.113.77')
-        ->not->toContain('person-7002')->not->toContain('grace@example.com');
+    expect($text)->toContain('person-7001')->toContain('203.0.113.77')
+        // It is the invoice's address or Ada's: nobody said.
+        ->not->toContain('ada@example.com')->not->toContain('person-7002')->not->toContain('grace@example.com');
 });

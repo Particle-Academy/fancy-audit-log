@@ -40,6 +40,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -92,6 +93,7 @@
                     }
                 },
                 "payload": "{\"reason\":\"Duplicate\",\"email\":\"grace@example.com\",\"card\":{\"apiKey\":\"abc\"}}",
+                "whose": {},
                 "approval": {
                     "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
                     "status": "verified",
@@ -151,6 +153,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {
@@ -199,6 +202,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -246,6 +250,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -298,6 +303,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {
@@ -350,6 +356,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -397,6 +404,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -444,6 +452,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -494,6 +503,7 @@
                     }
                 },
                 "payload": "{}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -504,7 +514,118 @@
             }
         },
         {
-            "id": "0011-hostile-keys",
+            "id": "0011-named-owner",
+            "title": "a value the app says whose it is: the person is digested with it, whatever the key is called, and the other one stays plain",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"customer\":{\"note\":\"left at the door\"},\"email\":\"ada@example.com\",\"n\":1}",
+                "whose": {
+                    "customer.note": {
+                        "type": "user",
+                        "id": "8"
+                    }
+                },
+                "approval": null,
+                "corrects": null,
+                "salts": {
+                    "named:customer.note": "0707070707070707070707070707070707070707070707070707070707070707",
+                    "payload:email": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"customer\":{\"note\":\"[personal]\"},\"email\":\"[personal]\",\"n\":1},\"payloadPersonal\":{\"customer.note\":{\"digest\":\"b81471dc3d70c7edac294ae8431b0ae8d8bd868e969de90649edb13399d133b8\",\"named\":true},\"email\":\"cd2b8ed171127deb4feaa9aa31b36c1fd096c60f51c5ce3cdc53848ceba0a3e6\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "84e1f8b72c5176ab42a8676ceff76605ebdbb3ce737343c2f5be3a642a81bb46"
+            }
+        },
+        {
+            "id": "0012-named-owner-of-an-object",
+            "title": "an object with an owner is one value",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"customer\":{\"email\":\"bob@example.com\",\"note\":\"x\"}}",
+                "whose": {
+                    "customer": {
+                        "type": "user",
+                        "id": "8"
+                    }
+                },
+                "approval": null,
+                "corrects": null,
+                "salts": {
+                    "named:customer": "0707070707070707070707070707070707070707070707070707070707070707"
+                }
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"customer\":\"[personal]\"},\"payloadPersonal\":{\"customer\":{\"digest\":\"8e7219f1284dbbc7985a2c7767483903675ec9da69e25004c039f18049dd9ce8\",\"named\":true}},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "a3e82dc38992307fff67177b16ba958176830f8476000b0ce88a7dcf64ff7770"
+            }
+        },
+        {
+            "id": "0013-hostile-keys",
             "title": "keys named like body fields are ordinary payload data",
             "since": "0.70.0",
             "tags": [
@@ -541,6 +662,7 @@
                     }
                 },
                 "payload": "{\"actor\":\"root\",\"seq\":99,\"hash\":\"x\",\"approval\":\"y\",\"__proto__\":{\"admin\":true},\"0\":\"a\",\"\":\"b\"}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -551,7 +673,7 @@
             }
         },
         {
-            "id": "0012-numeric-keys",
+            "id": "0014-numeric-keys",
             "title": "an object with the keys 0 and 1 is an object; a list is a list; an empty object is not an empty list",
             "since": "0.70.0",
             "tags": [
@@ -588,6 +710,7 @@
                     }
                 },
                 "payload": "{\"o\":{\"0\":\"a\",\"1\":\"b\"},\"l\":[\"a\",\"b\"],\"eo\":{},\"el\":[]}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -598,7 +721,7 @@
             }
         },
         {
-            "id": "0013-hidden-characters",
+            "id": "0015-hidden-characters",
             "title": "direction controls, tag characters and line separators are kept and not escaped",
             "since": "0.70.0",
             "tags": [
@@ -635,6 +758,7 @@
                     }
                 },
                 "payload": "{\"note\": \"a\\u202eb\\udb40\\udc41c\\u2028d\\ufe0f\"}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -645,7 +769,7 @@
             }
         },
         {
-            "id": "0014-nul-in-value",
+            "id": "0016-nul-in-value",
             "title": "a NUL in a value is escaped by JSON",
             "since": "0.70.0",
             "tags": [
@@ -682,6 +806,7 @@
                     }
                 },
                 "payload": "{\"note\":\"a\\u0000b\"}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -692,7 +817,7 @@
             }
         },
         {
-            "id": "0015-nul-in-key",
+            "id": "0017-nul-in-key",
             "title": "a NUL in a key becomes U+FFFD, and two keys that become equal are both kept",
             "since": "0.70.0",
             "tags": [
@@ -729,6 +854,7 @@
                     }
                 },
                 "payload": "{\"\\u0000k\":1,\"\\ufffdk\":2}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}
@@ -739,7 +865,7 @@
             }
         },
         {
-            "id": "0016-numbers",
+            "id": "0018-numbers",
             "title": "a decimal or an integer beyond 2^53 - 1 becomes a string; the largest safe integer does not",
             "since": "0.70.0",
             "tags": [
@@ -776,6 +902,7 @@
                     }
                 },
                 "payload": "{\"a\":1.5,\"b\":9007199254740991,\"c\":9007199254740993,\"d\":-9007199254740992,\"e\":0.1,\"f\":1e21,\"g\":1e-7,\"h\":123456.789}",
+                "whose": {},
                 "approval": null,
                 "corrects": null,
                 "salts": {}

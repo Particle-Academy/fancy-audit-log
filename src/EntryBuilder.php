@@ -45,6 +45,7 @@ final class EntryBuilder
     /**
      * @param  array<array-key, mixed>|stdClass  $payload
      * @param  string|null  $approval  the id of the approval entry this action relies on
+     * @param  array<array-key, Subject>  $whose  the person a payload value belongs to, by its path
      */
     public function build(
         string $id,
@@ -59,10 +60,12 @@ final class EntryBuilder
         DateTimeImmutable $at,
         ?string $approval = null,
         ?string $corrects = null,
+        #[\SensitiveParameter] array $whose = [],
     ): Draft {
         $this->assertEvent($event, $act);
         $actor = $this->actor($actor);
-        $clean = $this->redactor->payload($payload);
+        $owners = array_map($this->owner(...), $whose);
+        $clean = $this->redactor->payload($payload, array_map(strval(...), array_keys($owners)));
         $personal = [];
         $keep = function (string $slot, mixed $value, ?string $type, ?string $person) use (&$personal): string {
             $text = PersonalValue::encode($value);
@@ -81,7 +84,7 @@ final class EntryBuilder
         if ($subject !== null) {
             $this->assertType($subject->type, 'subject');
             $subjectId = $subject->id === null ? null : $this->id($subject->id, 'subject');
-            $subjectIsPerson = $subjectId !== null && ($subject->isPerson || in_array($subject->type, $this->personTypes, true));
+            $subjectIsPerson = $subjectId !== null && $this->isPerson($subject);
             $subjectField = [
                 'digest' => $subjectIsPerson ? $keep(PersonalValue::SUBJECT, ['id' => $subjectId, 'type' => $subject->type], $subject->type, $subjectId) : null,
                 'id' => $subjectIsPerson ? null : $subjectId,
@@ -89,11 +92,14 @@ final class EntryBuilder
             ];
         }
 
-        // An address belongs to whoever acted; a value in the payload to the subject, when that is a person.
+        // An address belongs to whoever acted. A value in the payload belongs to whom the app says; when it says nothing, to the
+        // subject if that is a person. Otherwise it goes with whoever acted, so that it is erased at least with them.
         [$ownerType, $ownerId] = $subjectIsPerson ? [$subject->type, $subjectId] : [$behind?->type, $behind?->id];
         $digests = new stdClass;
         foreach ($clean->personal as $path => $value) {
-            $digests->{$path} = $keep(PersonalValue::PAYLOAD.$path, $value, $ownerType, $ownerId);
+            $owner = $owners[$path] ?? null;
+            $digests->{$path} = $owner === null ? $keep(PersonalValue::PAYLOAD.$path, $value, $ownerType, $ownerId)
+                : ['digest' => $keep(PersonalValue::NAMED.$path, ['person' => $owner, 'value' => $value], $owner['type'], $owner['id']), 'named' => true];
         }
         $userAgent = $network->userAgent === null ? null : $this->redactor->text($network->userAgent);
 
@@ -126,6 +132,22 @@ final class EntryBuilder
             'subject' => $subjectField,
             'v' => Entry::VERSION,
         ], $personal, $clean->ruleFailure);
+    }
+
+    private function isPerson(Subject $subject): bool
+    {
+        return $subject->isPerson || in_array($subject->type, $this->personTypes, true);
+    }
+
+    /** @return array{id: string, type: string} */
+    private function owner(Subject $owner): array
+    {
+        $this->assertType($owner->type, 'person');
+        if ($owner->id === null || ! $this->isPerson($owner)) {
+            throw new AuditRefused("A payload value can belong only to a person, and [{$owner->type}] is not a kind of person. List it in fancy-audit-log.person_types if it is.");
+        }
+
+        return ['id' => $this->id($owner->id, 'person'), 'type' => $owner->type];
     }
 
     /** The actor with its texts cleaned, or a refusal. A resolver's bad answer must not cost the entry, so callers check it first. */

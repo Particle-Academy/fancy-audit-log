@@ -15,6 +15,12 @@ final readonly class InboxDesk
 
     public function __construct(private Store $store, private Sealer $sealer) {}
 
+    /** The command to type for a row. A number below zero would be read as an option, so it comes after the options. */
+    public static function command(int $position, bool $delete = false): string
+    {
+        return 'audit-log:resolve '.($position < 0 ? ($delete ? '--delete ' : '')."-- {$position}" : $position.($delete ? ' --delete' : ''));
+    }
+
     /** The fingerprint of a row that was dealt with, or null when it was good after all and was put back. */
     public function resolve(int $position, bool $delete): ?string
     {

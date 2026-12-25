@@ -56,11 +56,12 @@ final class AuditLogManager
      *
      * @param  array<array-key, mixed>  $payload  arrays, strings, numbers, booleans and null
      * @param  string|null  $approval  the id `approve()` returned, when a person approved this first
+     * @param  array<array-key, Subject|Model>  $whose  the person a payload value is about, by its path such as `customer.email`
      * @return string|null the entry's id, or null when it was not saved and the event is set to `report`
      */
-    public function audit(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = [], Outcome|string $outcome = Outcome::Succeeded, ?string $approval = null): ?string
+    public function audit(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = [], Outcome|string $outcome = Outcome::Succeeded, ?string $approval = null, #[\SensitiveParameter] array $whose = []): ?string
     {
-        return $this->record(Act::Action, $event, $subject, $payload, $outcome, approval: $approval);
+        return $this->record(Act::Action, $event, $subject, $payload, $outcome, approval: $approval, whose: $whose);
     }
 
     /**
@@ -68,17 +69,18 @@ final class AuditLogManager
      * refused, when the actor resolver does not say it is a person.
      *
      * @param  array<array-key, mixed>  $payload
+     * @param  array<array-key, Subject|Model>  $whose
      */
-    public function approve(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = []): ?string
+    public function approve(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = [], #[\SensitiveParameter] array $whose = []): ?string
     {
         $actor = $this->actor();
         if (! $actor->isPerson()) {
             // Kept apart from the caller's transaction, which this exception will probably roll back.
-            $this->record(Act::Approval, $event, $subject, $payload, Outcome::Refused, $actor, onRollback: EventSettings::KEEP, onFailure: EventSettings::REPORT);
+            $this->record(Act::Approval, $event, $subject, $payload, Outcome::Refused, $actor, onRollback: EventSettings::KEEP, onFailure: EventSettings::REPORT, whose: $whose);
             throw new AuditRefused("Only a person can approve. The current actor is of kind [{$actor->kind}].");
         }
 
-        return $this->record(Act::Approval, $event, $subject, $payload, Outcome::Succeeded, $actor);
+        return $this->record(Act::Approval, $event, $subject, $payload, Outcome::Succeeded, $actor, whose: $whose);
     }
 
     /**
@@ -86,8 +88,9 @@ final class AuditLogManager
      * itself never changes.
      *
      * @param  array<array-key, mixed>  $payload
+     * @param  array<array-key, Subject|Model>  $whose
      */
-    public function correct(string $entryId, #[\SensitiveParameter] array $payload): ?string
+    public function correct(string $entryId, #[\SensitiveParameter] array $payload, #[\SensitiveParameter] array $whose = []): ?string
     {
         $chain = $this->chain();
         [$fields, $personId] = EntryBuilder::isId($entryId) ? StoreFailed::guard('looking for the entry to correct', fn (): array => $this->original($chain, $entryId)) : [null, null];
@@ -105,7 +108,7 @@ final class AuditLogManager
         };
 
         // A correction of a correction is one more correction of the original.
-        return $this->record(Act::Correction, $fields->event, $subject, $payload, Outcome::Succeeded, corrects: $fields->corrects ?? $entryId, chain: $chain);
+        return $this->record(Act::Correction, $fields->event, $subject, $payload, Outcome::Succeeded, corrects: $fields->corrects ?? $entryId, chain: $chain, whose: $whose);
     }
 
     /** Starts a read of one tenant. */
@@ -152,7 +155,10 @@ final class AuditLogManager
         $this->record(Act::Action, $event, $subject, $payload, $outcome, $actor, onRollback: EventSettings::KEEP, onFailure: EventSettings::REPORT);
     }
 
-    /** @param array<array-key, mixed> $payload */
+    /**
+     * @param  array<array-key, mixed>  $payload
+     * @param  array<array-key, Subject|Model>  $whose
+     */
     private function record(
         Act $act,
         string $event,
@@ -165,6 +171,7 @@ final class AuditLogManager
         ?string $chain = null,
         ?string $onRollback = null,
         ?string $onFailure = null,
+        #[\SensitiveParameter] array $whose = [],
     ): ?string {
         $onRollback ??= $this->settings->onRollback($event);
         $onFailure ??= $this->settings->onFailure($event);
@@ -172,7 +179,8 @@ final class AuditLogManager
         try {
             $this->writer->assertPossible($event, $onRollback, $onFailure);
             $draft = $this->builder->build($id, $chain ?? $this->chain(), $act, $event, $this->people->subject($subject), $payload, Outcome::of($outcome),
-                $actor ?? $this->actor(), $this->network->current(), $this->clock->now(), $approval, $corrects);
+                $actor ?? $this->actor(), $this->network->current(), $this->clock->now(), $approval, $corrects,
+                array_map(fn (Subject|Model $person): Subject => $this->people->subject($person) ?? throw new AuditRefused('The owner of a payload value is of a kind this log cannot name. See fancy-audit-log.person_types.'), $whose));
             if ($draft->ruleFailure !== null) {
                 $this->reporter->trouble(new RedactionRuleFailed("The redaction rule threw {$draft->ruleFailure}, so the payload of audit entry {$id} was replaced."));
             }

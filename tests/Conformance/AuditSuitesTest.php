@@ -28,7 +28,7 @@ use ParticleAcademy\Conformance\Conformance;
 const AUDIT_FIXTURES = __DIR__.'/../fixtures';
 
 /** Exact row counts, so a row lost on the way to the loader fails. */
-const AUDIT_ROWS = ['audit/body' => 16, 'audit/personal' => 10, 'audit/redact' => 51, 'audit/verify' => 46];
+const AUDIT_ROWS = ['audit/body' => 18, 'audit/personal' => 10, 'audit/redact' => 51, 'audit/verify' => 55];
 
 /** @return array<string, array{array<string, mixed>}> */
 function auditCases(string $suite): array
@@ -75,6 +75,7 @@ it('writes the exact body and hash', function (array $case): void {
         auditJson($in['payload']), Outcome::from($in['outcome']), $actor,
         Network::of($net['ip']['value'], $net['userAgent']['value'], recordIp: $net['ip']['state'] !== 'off', recordUserAgent: $net['userAgent']['state'] !== 'off'),
         new DateTimeImmutable($in['at']), $in['approval']['id'] ?? null, $in['corrects'],
+        array_map(fn (array $p): Subject => Subject::of($p['type'], $p['id']), $in['whose']),
     );
     // Through the inbox's stored form and back, as a real entry goes.
     $row = Entry::seal(Draft::fromRow($draft->toRow()), $in['seq'], $in['previous'], new DateTimeImmutable($in['sealedAt']), $in['approval']);

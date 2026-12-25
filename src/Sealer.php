@@ -161,7 +161,9 @@ final class Sealer
             'seqs' => Eraser::covered($values),
             'values' => count($values),
         ], $id);
-        $this->store->clear($head->chain, $values, $id, $pseudonym);
+        if ($this->store->clear($head->chain, $values, $id, $pseudonym) < count($values)) {
+            throw new AuditException('Rows of audit chain ['.Text::shown($head->chain).'] were changed in the database, so their values cannot be cleared. Run audit-log:verify.');
+        }
     }
 
     /** @param array{string, string}|null $leave */
@@ -169,13 +171,14 @@ final class Sealer
     {
         $drafts = [];
         $people = [];
-        $rows = $this->store->waiting($head->chain, $this->limits->sealBatch);
-        foreach ($rows as $row) {
+        $done = 0;
+        foreach ($this->store->waiting($head->chain, $this->limits->sealBatch) as $row) {
             $draft = $this->examine($row);
             // Claimed by deleting it: a row another writer already sealed is not there to delete.
             if (is_string($draft)) {
-                $this->setAside($row, $draft);
+                $done += $this->setAside($row, $draft) ? 1 : 0;
             } elseif ($this->store->claim((int) $row['position'])) {
+                $done++;
                 $drafts[$draft->id] = $draft;
                 foreach ($draft->personal as $value) {
                     if ($value->personType !== null && $value->personId !== null && [$value->personType, $value->personId] !== $leave) {
@@ -202,7 +205,7 @@ final class Sealer
             }
         }
 
-        return count($rows);
+        return $done;
     }
 
     /**
@@ -214,18 +217,18 @@ final class Sealer
     {
         $this->refusals = [];
         $refused = 0;
-        while ($rows = $this->store->waiting($chain, $this->limits->sealBatch)) {
-            foreach ($rows as $row) {
+        do {
+            $before = $refused;
+            foreach ($this->store->waiting($chain, $this->limits->sealBatch) as $row) {
                 $found = $this->examine($row);
                 if (! is_string($found)) {
                     $this->tell();
 
                     return [true, $refused];
                 }
-                $this->setAside($row, $found);
-                $refused++;
+                $refused += $this->setAside($row, $found) ? 1 : 0;
             }
-        }
+        } while ($refused > $before);
         $this->tell();
 
         return [false, $refused];
@@ -246,11 +249,20 @@ final class Sealer
         };
     }
 
-    /** @param array<string, mixed> $row */
-    private function setAside(#[\SensitiveParameter] array $row, string $problem): void
+    /**
+     * False when somebody else dealt with it a moment ago: nobody holds a chain that has no row yet, so an entry that
+     * another process has just sealed looks like a copy of itself.
+     *
+     * @param  array<string, mixed>  $row
+     */
+    private function setAside(#[\SensitiveParameter] array $row, string $problem): bool
     {
-        $this->store->refuse((int) $row['position'], $problem);
+        if (! $this->store->refuse((int) $row['position'], $problem)) {
+            return false;
+        }
         $this->refusals[(string) $row['chain']][] = "inbox row {$row['position']} ({$problem})";
+
+        return true;
     }
 
     private function tell(): void
@@ -323,6 +335,10 @@ final class Sealer
         if ($mine === null || $theirs === null) {
             return $mine === $theirs;
         }
+        if ($mine->id === Redactor::REDACTED) {
+            // Two different ids can both have become this.
+            return false;
+        }
         if ($mine->type !== $theirs->type || $mine->id !== $theirs->id) {
             return false;
         }
@@ -333,7 +349,7 @@ final class Sealer
         // is still the one the approval was sealed with.
         $person = array_find($draft->personal, static fn (PersonalValue $p): bool => $p->slot === PersonalValue::SUBJECT);
         $row = array_find($this->store->personalAt($approval->chain, [$approval->seq]), static fn (array $p): bool => $p['slot'] === PersonalValue::SUBJECT);
-        if ($person === null || $row === null || $row['value'] === null || $row['salt'] === null
+        if ($person === null || $person->personId === Redactor::REDACTED || $row === null || $row['value'] === null || $row['salt'] === null
             || ! hash_equals($theirs->digest, PersonalValue::digest(PersonalValue::SUBJECT, (string) $row['value'], (string) $row['salt']))) {
             return false;
         }

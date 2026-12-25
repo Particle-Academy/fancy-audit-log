@@ -40,6 +40,11 @@ def head_mac(chain, seq, head, pruned=0, key=APP_KEY):
     return hmac.new(derived, f"{chain}\n{seq}\n{head}\n{pruned}".encode("utf-8"), hashlib.sha256).hexdigest()
 
 
+def entry_mac(chain, seq, entry_hash, key=APP_KEY):
+    derived = hmac.new(key, b"fancy-audit-log.entry", hashlib.sha256).digest()
+    return hmac.new(derived, f"{chain}\n{seq}\n{entry_hash}".encode("utf-8"), hashlib.sha256).hexdigest()
+
+
 def salt(n):
     return format(n, "02x") * 32
 
@@ -95,7 +100,7 @@ def body_input(**over):
         "id": ID, "chain": "t:42", "seq": 1, "previous": GENESIS, "at": AT, "sealedAt": SEALED,
         "act": "action", "event": "invoice.voided", "outcome": "succeeded",
         "actor": SYSTEM, "onBehalfOf": None, "subject": None, "personTypes": ["user"],
-        "network": NONE, "payload": "{}", "approval": None, "corrects": None, "salts": {},
+        "network": NONE, "payload": "{}", "whose": {}, "approval": None, "corrects": None, "salts": {},
     }
     given.update(over)
     return given
@@ -169,6 +174,18 @@ def body_suite():
     add("network-off", "switched off is not the same fact as no request", body_input(network=OFF), body_text(network=NET_OFF), ["network"])
     add("subject-thing", "a subject that is not a person stays in clear", body_input(subject={"type": "invoice", "id": "981"}),
         body_text(subject='{"digest":null,"id":"981","type":"invoice"}'))
+    bob = '{"id":"8","type":"user"}'
+    add("named-owner", "a value the app says whose it is: the person is digested with it, whatever the key is called, and the other one stays plain",
+        body_input(payload='{"customer":{"note":"left at the door"},"email":"ada@example.com","n":1}', whose={"customer.note": {"type": "user", "id": "8"}},
+                   salts={"named:customer.note": salt(7), "payload:email": salt(5)}),
+        body_text(payload='{"customer":{"note":"[personal]"},"email":"[personal]","n":1}',
+                  personal='{"customer.note":{"digest":"' + digest(salt(7), "named:customer.note", '{"person":' + bob + ',"value":"left at the door"}')
+                           + '","named":true},"email":"' + digest(salt(5), "payload:email", '"ada@example.com"') + '"}'), ["personal"])
+    add("named-owner-of-an-object", "an object with an owner is one value",
+        body_input(payload='{"customer":{"email":"bob@example.com","note":"x"}}', whose={"customer": {"type": "user", "id": "8"}}, salts={"named:customer": salt(7)}),
+        body_text(payload='{"customer":"[personal]"}',
+                  personal='{"customer":{"digest":"' + digest(salt(7), "named:customer", '{"person":' + bob + ',"value":{"email":"bob@example.com","note":"x"}}')
+                           + '","named":true}}'), ["personal"])
     add("hostile-keys", "keys named like body fields are ordinary payload data",
         body_input(payload='{"actor":"root","seq":99,"hash":"x","approval":"y","__proto__":{"admin":true},"0":"a","":"b"}'),
         body_text(payload='{"":"b","0":"a","__proto__":{"admin":true},"actor":"root","approval":"y","hash":"x","seq":99}'), ["hostile"])
@@ -187,8 +204,8 @@ def body_suite():
         body_text(payload='{"a":"1.5","b":9007199254740991,"c":"9007199254740993","d":"-9007199254740992","e":"0.1","f":"1e+21","g":"1e-7","h":"123456.789"}'),
         ["numbers"], "Decimals are printed as ECMAScript's Number::toString prints them, so a Node port gets the same bytes.")
     return write("body", "The hashed body of an audit entry, and its chain hash", {
-        "summary": "Contract fancy-audit-log/1. The body is canonical JSON (UTF-8 byte-sorted keys, no whitespace, nothing escaped that need not be, no floats); hash = sha256(previous + LF + body). The person behind actor, onBehalfOf or subject, an IP, a user agent and a personal payload value appear only as digests.",
-        "functions": {"body": "{id, chain, seq, previous, at, sealedAt, act, event, outcome, actor, onBehalfOf, subject, personTypes, network, payload (JSON text), approval, corrects, salts (hex by slot)} -> {body, hash}"},
+        "summary": "Contract fancy-audit-log/1. The body is canonical JSON (UTF-8 byte-sorted keys, no whitespace, nothing escaped that need not be, no floats); hash = sha256(previous + LF + body). The person behind actor, onBehalfOf or subject, an IP, a user agent and a personal payload value appear only as digests. In payloadPersonal a digest is plain, or {digest, named: true} when the app said whose the value is.",
+        "functions": {"body": "{id, chain, seq, previous, at, sealedAt, act, event, outcome, actor, onBehalfOf, subject, personTypes, network, payload (JSON text), whose (person by path), approval, corrects, salts (hex by slot)} -> {body, hash}"},
     }, rows, ["payload is JSON text so that {\"0\": x} and [x], and {} and [], stay apart in every loader."])
 
 
@@ -215,7 +232,7 @@ def personal_suite():
     digests = [r["expected"] for r in rows]
     assert len(set(digests)) == len(digests)
     return write("personal", "The salted digest that stands for a personal value", {
-        "summary": "digest = HMAC-SHA256(key = the 32 salt bytes, message = slot + LF + canonical JSON of the value), lowercase hex. Slots: actor, onBehalfOf, subject, ip, userAgent, payload:<path>. In a path, keys are joined with dots; a dot or a backslash inside a key is preceded by a backslash.",
+        "summary": "digest = HMAC-SHA256(key = the 32 salt bytes, message = slot + LF + canonical JSON of the value), lowercase hex. Slots: actor, onBehalfOf, subject, ip, userAgent, payload:<path>, and named:<path> for a payload value with a named owner, whose value is {person: {id, type}, value}. In a path, keys are joined with dots; a dot or a backslash inside a key is preceded by a backslash.",
         "functions": {"digest": "{slot, value (JSON text), salt (hex)} -> hex"},
     }, rows, ["Every digest in this table is different on purpose."])
 
@@ -320,7 +337,7 @@ class World:
             self.add("platform", "audit_log.chain_opened", act="maintenance", payload={"chain": name})
         return row
 
-    def add(self, chain, event, act="action", payload=None, actor=None, ip=None, email=None, corrects=None, over=None):
+    def add(self, chain, event, act="action", payload=None, actor=None, ip=None, email=None, named=None, corrects=None, over=None):
         head = self.chain(chain)
         self.count += 1
         seq = head["last_seq"] + 1
@@ -334,7 +351,7 @@ class World:
             "redacted": [], "sealedAt": f"2026-12-24T10:00:{self.count:02d}.500000Z", "seq": seq, "subject": None, "v": 1,
         }
 
-        def keep(slot, value):
+        def keep(slot, value, owner=owner):
             s = salt(self.count)
             self.personal.append({"chain": chain, "seq": seq, "entry_id": entry_id, "slot": slot, "value": canon(value), "salt": s,
                                   "person_type": owner[0], "person_id": owner[1], "erased_by": None})
@@ -347,6 +364,11 @@ class World:
         if email:
             body["payload"] = {**body["payload"], "email": "[personal]"}
             body["payloadPersonal"] = {"email": keep("payload:email", email)}
+        if named:
+            person, value = named
+            body["payload"] = {**body["payload"], "note": "[personal]"}
+            kept = {"person": {"id": person, "type": "user"}, "value": value}
+            body["payloadPersonal"] = {**(body["payloadPersonal"] or {}), "note": {"digest": keep("named:note", kept, ("user", person)), "named": True}}
         body.update(over or {})
         text = canon(body)
         row = {
@@ -355,6 +377,7 @@ class World:
             "subject_type": None, "subject_id": None, "corrects": corrects, "body": text,
             "prev_hash": head["last_hash"], "hash": sha(head["last_hash"], text),
         }
+        row["mac"] = entry_mac(chain, seq, row["hash"])
         self.entries.append(row)
         self.head(chain, seq, row["hash"])
         return row
@@ -370,7 +393,7 @@ class World:
         gone = [p for p in self.personal if p["chain"] == chain and p["person_id"] == person]
         seqs = {}
         for p in gone:
-            seqs.setdefault(p["slot"].split(":")[0], set()).add(p["seq"])
+            seqs.setdefault("payload" if p["slot"].startswith("payload:") else p["slot"], set()).add(p["seq"])
         ranges = covers if covers is not None else {k: spans(v) for k, v in seqs.items()}
         coming = format(self.count + 1, "032x")
         filed = None if pseudonym is None else hashlib.sha256((coming + "\n" + pseudonym).encode("utf-8")).hexdigest()
@@ -551,6 +574,48 @@ def verify_suite():
     add("erased-before", "an erasure entry cannot cover an entry that came after it", w, (5, "personal_missing", 6), tags=("erasure", "hostile"))
 
     w = small()
+    before = copy.deepcopy(w.personal)
+    w.erase("t:42", "7")
+    w.personal = before
+    add("erasure-undone", "every personal row put back as it was before the erasure", w, (0, "erasure_undone", 1), tags=("erasure", "hostile"))
+
+    w = small()
+    old = copy.deepcopy(next(p for p in w.personal if p["seq"] == 2 and p["slot"] == "payload:email"))
+    w.erase("t:42", "7")
+    w.personal = [old if p["seq"] == 2 and p["slot"] == "payload:email" else p for p in w.personal]
+    add("erasure-undone-one-value", "one erased value put back", w, (1, "erasure_undone", 2), tags=("erasure", "hostile"))
+
+    w = small()
+    w.add("t:42", "invoice.sent", actor="7", email="ada@example.com", named=("8", "for Bob"))
+    w.erase("t:42", "8")
+    add("named-erased", "the person a value was said to be about is erased; the other values of that entry stay", w, (6, None, None), tags=("erasure",))
+    w.erase("t:42", "7")
+    add("named-and-actor-erased", "then the actor as well", w, (7, None, None), tags=("erasure",))
+
+    w = small()
+    w.add("t:42", "invoice.sent", actor="7", named=("8", "for Bob"))
+    next(p for p in w.personal if p["slot"] == "named:note")["person_id"] = "7"
+    add("named-refiled", "a named value filed under somebody else", w, (4, "personal_mismatch", 5), tags=("hostile",))
+
+    w = small()
+    w.rows("t:42")[1]["mac"] = "0" * 64
+    add("entry-mac-changed", "the keyed check of one entry spoiled: the chain itself is good", w, (4, "not_verifiable", 2), tags=("key",))
+
+    w = small()
+    r = w.rows("t:42")[0]
+    r["mac"] = entry_mac("t:42", 1, r["hash"], key=b"a key that is no longer listed..")
+    add("entry-key-not-listed", "an entry sealed under a key that is not listed any more", w, (4, "not_verifiable", 1), tags=("key",))
+
+    w = small()
+    w.rows("t:42")[0]["mac"] = "0" * 64
+    w.rows("t:42")[2]["event"] = "invoice.lost"
+    add("entry-mac-hides-nothing", "a keyed check that fails does not hide a changed entry after it", w, (2, "column_mismatch", 3), tags=("key", "hostile"))
+
+    w = small()
+    w.entries.append({**copy.deepcopy(w.rows("t:42")[0]), "seq": 0, "id": "f" * 32})
+    add("before-the-first", "an entry numbered 0, before the first", w, (0, "sequence_gap", 0), tags=("hostile",))
+
+    w = small()
     w.personal.append(dict(next(p for p in w.personal if p["seq"] == 2 and p["slot"] == "ip")))
     add("personal-twice", "two rows for one value", w, (1, "personal_mismatch", 2), tags=("hostile",))
 
@@ -597,7 +662,7 @@ def verify_suite():
     add("corrected-then-pruned", "the original pruned, its correction kept", w, (4, None, None), tags=("correction", "prune"))
 
     return write("verify", "Checking stored chains, and naming the first problem in each", {
-        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash + LF + pruned_seq). A chain other than platform must have been opened exactly once there: opening_missing when never, chain_missing when more than once. An entry has one personal row per digest and no other, and no personal row stands without its entry. A cleared row names a maintenance entry audit_log.personal_erased after its own entry whose seqs cover it, has no salt, has person_type 'erased', and sha256(id of that entry + LF + person_id) is that entry's filedUnder, which is null when person_id is null. A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
+        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash + LF + pruned_seq). A chain other than platform must have been opened exactly once there: opening_missing when never, chain_missing when more than once. An entry has one personal row per digest and no other, and no personal row stands without its entry. A cleared row names a maintenance entry audit_log.personal_erased after its own entry whose seqs cover it, has no salt, has person_type 'erased', and sha256(id of that entry + LF + person_id) is that entry's filedUnder, which is null when person_id is null. A value that is there although such an entry covers it: erasure_undone. A row's mac is HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.entry'), chain + LF + seq + LF + hash); when nothing else is wrong, the first row whose mac is not: not_verifiable. A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
         "functions": {"verify": "{key (hex app key), chains, entries, personal} -> [{chain, ok, checked, problem, seq}]"},
     }, rows, ["checked counts the rows that passed before the problem."])
 

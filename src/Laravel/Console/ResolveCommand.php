@@ -20,7 +20,8 @@ final class ResolveCommand extends Command
     public function handle(InboxDesk $desk): int
     {
         $row = (string) $this->argument('row');
-        if (preg_match('/^[1-9][0-9]{0,17}\z/', $row) !== 1) {
+        // Somebody who writes to the table chooses the number, so it can be zero or less.
+        if ((string) (int) $row !== $row) {
             $this->error('Give the number of an inbox row, as audit-log:verify prints it.');
 
             return self::FAILURE;

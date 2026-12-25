@@ -53,12 +53,16 @@ final class Entry
             && array_all($keys, static fn (string $key): bool => property_exists($part, $key));
         $fields = $body instanceof stdClass ? array_keys((array) $body) : [];
         sort($fields, SORT_STRING);
+        $digest = static fn (mixed $part): bool => $part->digest === null || is_string($part->digest);
 
         return $fields === self::FIELDS && $body->v === self::VERSION && $body->purpose === self::PURPOSE
             && $has($body->actor, 'digest', 'id', 'kind')
             && ($body->onBehalfOf === null || $has($body->onBehalfOf, 'digest', 'id', 'kind'))
             && ($body->subject === null || $has($body->subject, 'digest', 'id', 'type'))
             && $has($body->network, 'ip', 'userAgent') && $has($body->network->ip, 'digest', 'state') && $has($body->network->userAgent, 'digest', 'state')
+            && array_all(array_filter([$body->actor, $body->onBehalfOf, $body->subject, $body->network->ip, $body->network->userAgent]), $digest)
+            && ($body->payloadPersonal === null || ($body->payloadPersonal instanceof stdClass
+                && array_all((array) $body->payloadPersonal, static fn (mixed $part): bool => is_string($part) || (is_string($part->digest ?? null) && ($part->named ?? null) === true))))
             ? $body : null;
     }
 
@@ -104,7 +108,8 @@ final class Entry
             PersonalValue::USER_AGENT => $body->network->userAgent->digest,
         ];
         foreach ((array) $body->payloadPersonal as $path => $digest) {
-            $found[PersonalValue::PAYLOAD.$path] = $digest;
+            // Plain when nobody said whose the value is, and `{digest, named: true}` when somebody did.
+            $found[is_string($digest) ? PersonalValue::PAYLOAD.$path : PersonalValue::NAMED.$path] = is_string($digest) ? $digest : $digest->digest;
         }
 
         return array_filter($found, static fn (?string $digest): bool => $digest !== null);
@@ -113,7 +118,7 @@ final class Entry
     /** The slot that names the person a value belongs to, or null when it belongs to nobody. */
     public static function ownerSlot(stdClass $body, string $slot): ?string
     {
-        if (in_array($slot, [PersonalValue::ACTOR, PersonalValue::ON_BEHALF_OF, PersonalValue::SUBJECT], true)) {
+        if (in_array($slot, [PersonalValue::ACTOR, PersonalValue::ON_BEHALF_OF, PersonalValue::SUBJECT], true) || str_starts_with($slot, PersonalValue::NAMED)) {
             return $slot;
         }
         if (str_starts_with($slot, PersonalValue::PAYLOAD) && $body->subject?->digest !== null) {
@@ -125,5 +130,14 @@ final class Entry
             $body->onBehalfOf?->digest !== null => PersonalValue::ON_BEHALF_OF,
             default => null,
         };
+    }
+
+    /**
+     * Whether a value went to whoever acted only because nobody said whose it is. It goes when they are erased, and it is not
+     * shown to them as theirs: it may well be somebody else's.
+     */
+    public static function isGuessed(stdClass $body, string $slot): bool
+    {
+        return str_starts_with($slot, PersonalValue::PAYLOAD) && $body->subject?->digest === null;
     }
 }

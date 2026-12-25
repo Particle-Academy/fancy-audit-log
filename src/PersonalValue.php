@@ -25,6 +25,9 @@ final readonly class PersonalValue
     /** Followed by the path inside the payload. */
     public const PAYLOAD = 'payload:';
 
+    /** The same, for a value the app said whose it is. That person is kept with the value, and both are in its digest. */
+    public const NAMED = 'named:';
+
     /** Reserved: the type an erased value is filed under. */
     public const ERASED = 'erased';
 
@@ -51,7 +54,7 @@ final readonly class PersonalValue
         return CanonicalJson::encode($value, strictIntegers: true);
     }
 
-    /** The part of a slot an erasure entry names: every payload value of an entry belongs to one person. */
+    /** The part of a slot an erasure entry names: the payload values nobody named an owner for all go with one person. */
     public static function group(string $slot): string
     {
         return str_starts_with($slot, self::PAYLOAD) ? 'payload' : $slot;

@@ -10,12 +10,15 @@ use stdClass;
  * Turns stored rows into what a viewer gets: the body itself, with the
  * personal values that still exist filled in, plus `hash`, `correctedBy` (the
  * newest ones), `correctionCount`, `correctsPruned`, `erased`, `missing` and `damaged`.
+ * An export for one person also has `leftOut`.
  *
  * Nothing shown comes from a search column. No text is escaped or cleaned
  * here: a viewer must treat all of it as untrusted and show hidden characters.
  */
 final class Presenter
 {
+    public const LEFT_OUT = 'Nobody said whose this value is when it was recorded, so it may be about somebody else.';
+
     public function __construct(private readonly Store $store, private readonly int $corrections = Limits::DEFAULTS['corrections']) {}
 
     /**
@@ -44,12 +47,19 @@ final class Presenter
             [$view['correctionCount'], $view['correctedBy']] = $corrections[$row['chain']][$row['id']] ?? [0, []];
             $view['correctsPruned'] = $body->corrects !== null && $this->store->find((string) $row['chain'], $body->corrects) === null;
             $view['erased'] = $view['missing'] = [];
+            if ($only !== null) {
+                $view['leftOut'] = [];
+            }
             foreach (array_keys(Entry::digests($body)) as $slot) {
                 $value = $personal[$row['chain']][(int) $row['seq']][$slot] ?? null;
                 if (($value['value'] ?? null) === null) {
                     // Gone with an erasure entry behind it, or just gone. A viewer must not show either as blank.
                     $view[($value['erased_by'] ?? null) !== null ? 'erased' : 'missing'][] = $slot;
-                } elseif ($only === null || $only === [$value['person_type'], $value['person_id']]) {
+                } elseif ($only !== null && $only !== [$value['person_type'], $value['person_id']]) {
+                    continue;
+                } elseif ($only !== null && Entry::isGuessed($body, (string) $slot)) {
+                    $view['leftOut'][] = ['path' => substr((string) $slot, strlen(PersonalValue::PAYLOAD)), 'reason' => self::LEFT_OUT];
+                } else {
                     self::fill($body, (string) $slot, json_decode((string) $value['value']));
                 }
             }
@@ -85,7 +95,9 @@ final class Presenter
             PersonalValue::USER_AGENT => $body->network->userAgent->value = $value,
             PersonalValue::SUBJECT => $body->subject->id = $value->id,
             PersonalValue::ACTOR, PersonalValue::ON_BEHALF_OF => [$body->{$slot}->id, $body->{$slot}->name, $body->{$slot}->type] = [$value->id, $value->name, $value->type],
-            default => $body->payload = self::put($body->payload, '', substr($slot, strlen(PersonalValue::PAYLOAD)), $value),
+            default => $body->payload = str_starts_with($slot, PersonalValue::NAMED)
+                ? self::put($body->payload, '', substr($slot, strlen(PersonalValue::NAMED)), $value->value)
+                : self::put($body->payload, '', substr($slot, strlen(PersonalValue::PAYLOAD)), $value),
         };
     }
 

@@ -6,6 +6,7 @@ namespace FancyAuditLog\Laravel\Console;
 
 use FancyAuditLog\AuditWriteFailed;
 use FancyAuditLog\Chains;
+use FancyAuditLog\InboxDesk;
 use FancyAuditLog\Limits;
 use FancyAuditLog\Sealer;
 use FancyAuditLog\Store;
@@ -70,11 +71,18 @@ final class VerifyCommand extends Command
     {
         $name = self::name($r->chain);
         $where = $r->problemSeq === null ? '' : ' at entry '.number_format($r->problemSeq);
-        $r->ok
-            ? $this->info("[{$name}] verified to entry ".number_format($r->headSeq).", head {$r->headHash}".($r->full ? '' : ' (since the last run)'))
-            : $this->error("[{$name}] FAILED{$where}: {$r->problem}. ".number_format($r->checked).' entries before it are good.');
+        match (true) {
+            $r->ok => $this->info("[{$name}] verified to entry ".number_format($r->headSeq).", head {$r->headHash}".($r->full ? '' : ' (since the last run)')),
+            $r->problem === Verifier::NOT_VERIFIABLE => $this->error("[{$name}] FAILED{$where}: {$r->problem}. The chain itself is good."),
+            default => $this->error("[{$name}] FAILED{$where}: {$r->problem}. ".number_format($r->checked).' entries before it are good.'),
+        };
+        match ($r->problem) {
+            Verifier::NOT_VERIFIABLE => $this->warn('  The keyed check of that entry was made with an application key that is no longer listed, or was changed. If you removed a key from app.previous_keys, list it again and run this again.'),
+            Verifier::ERASURE_UNDONE => $this->warn('  A personal value that was erased is there again. If a backup was restored, erase the people again who were erased since it was made.'),
+            default => null,
+        };
         foreach ($r->refused as $row) {
-            $this->warn("  inbox row {$row} was refused: this package did not write it, or it was changed. It is not part of the log. Look at it, then run audit-log:resolve {$row}.");
+            $this->warn("  inbox row {$row} was refused: this package did not write it, or it was changed. It is not part of the log. Look at it, then run ".InboxDesk::command($row).'.');
         }
         if ($r->waiting > 0) {
             $this->warn("  {$r->waiting} entries wait to join the chain, the oldest since {$r->oldestWaiting}. The chain does not protect them yet.");

@@ -21,22 +21,31 @@ final class AuditLog extends Facade
 {
     // Written out, and not left to __callStatic, so that no stack trace holds a payload or a person's id.
 
-    /** @param array<array-key, mixed> $payload */
-    public static function audit(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = [], Outcome|string $outcome = Outcome::Succeeded, ?string $approval = null): ?string
+    /**
+     * @param  array<array-key, mixed>  $payload
+     * @param  array<array-key, Subject|Model>  $whose  the person a payload value is about, by its path
+     */
+    public static function audit(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = [], Outcome|string $outcome = Outcome::Succeeded, ?string $approval = null, #[\SensitiveParameter] array $whose = []): ?string
     {
-        return self::manager()->audit($event, $subject, $payload, $outcome, $approval);
+        return self::manager()->audit($event, $subject, $payload, $outcome, $approval, $whose);
     }
 
-    /** @param array<array-key, mixed> $payload */
-    public static function approve(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = []): ?string
+    /**
+     * @param  array<array-key, mixed>  $payload
+     * @param  array<array-key, Subject|Model>  $whose  the person a payload value is about, by its path
+     */
+    public static function approve(string $event, Subject|Model|null $subject = null, #[\SensitiveParameter] array $payload = [], #[\SensitiveParameter] array $whose = []): ?string
     {
-        return self::manager()->approve($event, $subject, $payload);
+        return self::manager()->approve($event, $subject, $payload, $whose);
     }
 
-    /** @param array<array-key, mixed> $payload */
-    public static function correct(string $entryId, #[\SensitiveParameter] array $payload): ?string
+    /**
+     * @param  array<array-key, mixed>  $payload
+     * @param  array<array-key, Subject|Model>  $whose  the person a payload value is about, by its path
+     */
+    public static function correct(string $entryId, #[\SensitiveParameter] array $payload, #[\SensitiveParameter] array $whose = []): ?string
     {
-        return self::manager()->correct($entryId, $payload);
+        return self::manager()->correct($entryId, $payload, $whose);
     }
 
     /** @throws \FancyAuditLog\ErasureIncomplete when any chain could not be cleared */

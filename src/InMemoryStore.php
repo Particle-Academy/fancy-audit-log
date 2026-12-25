@@ -132,11 +132,14 @@ final class InMemoryStore implements Store
         return $this->inbox[$position] ?? null;
     }
 
-    public function refuse(int $position, ?string $problem): void
+    public function refuse(int $position, ?string $problem): bool
     {
-        if (isset($this->inbox[$position])) {
-            $this->inbox[$position] = ['refused' => $problem, 'resolved_by' => null] + $this->inbox[$position];
+        if (! isset($this->inbox[$position])) {
+            return false;
         }
+        $this->inbox[$position] = ['refused' => $problem, 'resolved_by' => null] + $this->inbox[$position];
+
+        return true;
     }
 
     public function resolve(int $position, string $entryId): void
@@ -144,10 +147,10 @@ final class InMemoryStore implements Store
         $this->inbox[$position]['resolved_by'] = $entryId;
     }
 
-    public function refused(?string $chain, int $after, int $limit): array
+    public function refused(?string $chain, ?int $after, int $limit): array
     {
         return array_slice(array_values(array_filter($this->inbox,
-            static fn (array $r): bool => $r['refused'] !== null && $r['position'] > $after && ($chain === null || $r['chain'] === $chain))), 0, $limit);
+            static fn (array $r): bool => $r['refused'] !== null && $r['position'] > ($after ?? PHP_INT_MIN) && ($chain === null || $r['chain'] === $chain))), 0, $limit);
     }
 
     public function knows(string $id): bool
@@ -176,9 +179,14 @@ final class InMemoryStore implements Store
         return array_find($this->entries, static fn (array $e): bool => $e['chain'] === $chain && $e['id'] === $id);
     }
 
-    public function page(string $chain, int $after, int $limit): array
+    public function page(string $chain, ?int $after, int $limit): array
     {
-        return array_slice($this->sorted(static fn (array $e): bool => $e['chain'] === $chain && $e['seq'] > $after), 0, $limit);
+        return array_slice($this->sorted(static fn (array $e): bool => $e['chain'] === $chain && $e['seq'] > ($after ?? PHP_INT_MIN)), 0, $limit);
+    }
+
+    public function pageOf(string $chain, string $event, int $after, int $limit): array
+    {
+        return array_slice($this->sorted(static fn (array $e): bool => $e['chain'] === $chain && $e['event'] === $event && $e['seq'] > $after), 0, $limit);
     }
 
     public function entriesAt(string $chain, array $seqs): array
@@ -235,21 +243,20 @@ final class InMemoryStore implements Store
         return $chains;
     }
 
-    public function valuesOf(string $chain, string $type, string $id, int $limit): array
+    public function valuesOf(string $chain, string $type, string $id, ?int $after, int $limit, ?int $only = null): array
     {
         $mine = self::ofPerson($type, $id);
         $values = array_map(static fn (array $p): array => ['seq' => $p['seq'], 'slot' => $p['slot']],
-            array_values(array_filter($this->personal, static fn (array $p): bool => $p['chain'] === $chain && $mine($p))));
+            array_values(array_filter($this->personal, static fn (array $p): bool => $p['chain'] === $chain && $mine($p)
+                && $p['seq'] > ($after ?? PHP_INT_MIN) && ($only === null || $p['seq'] === $only))));
         usort($values, static fn (array $a, array $b): int => [$a['seq'], $a['slot']] <=> [$b['seq'], $b['slot']]);
 
         return array_slice($values, 0, $limit);
     }
 
-    public function seqsOf(string $chain, string $type, string $id, int $after, int $limit): array
+    public function seqsOf(string $chain, string $type, string $id, ?int $after, int $limit): array
     {
-        $seqs = array_unique(array_column($this->valuesOf($chain, $type, $id, PHP_INT_MAX), 'seq'));
-
-        return array_slice(array_values(array_filter($seqs, static fn (int $seq): bool => $seq > $after)), 0, $limit);
+        return array_slice(array_values(array_unique(array_column($this->valuesOf($chain, $type, $id, $after, PHP_INT_MAX), 'seq'))), 0, $limit);
     }
 
     public function countOf(string $type, string $id): int
@@ -268,15 +275,22 @@ final class InMemoryStore implements Store
     }
 
     /** There are no transactions here that a caller could have open. */
-    public function whenCommitted(Closure $work): void {}
-
-    public function clear(string $chain, array $values, string $erasedBy, ?string $pseudonym): void
+    public function whenCommitted(Closure $work): bool
     {
+        return false;
+    }
+
+    public function clear(string $chain, array $values, string $erasedBy, ?string $pseudonym): int
+    {
+        $cleared = 0;
         foreach ($this->personal as &$row) {
             if ($row['chain'] === $chain && in_array(['seq' => $row['seq'], 'slot' => $row['slot']], $values, true)) {
                 $row = ['value' => null, 'salt' => null, 'person_type' => PersonalValue::ERASED, 'person_id' => $pseudonym, 'erased_by' => $erasedBy] + $row;
+                $cleared++;
             }
         }
+
+        return $cleared;
     }
 
     public function deleteThrough(string $chain, int $seq): void

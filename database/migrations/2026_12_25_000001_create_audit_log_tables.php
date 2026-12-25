@@ -41,7 +41,8 @@ return new class extends Migration
         });
 
         $schema->create('audit_log_inbox', function (Blueprint $t) use ($text, $long): void {
-            $t->id('position');
+            // Signed: MySQL would otherwise hold numbers that PHP cannot.
+            $t->bigInteger('position')->autoIncrement();
             $t->char('id', 32)->unique();
             $text($t, 'chain', 200);
             $t->string('saved_at', 32);
@@ -74,7 +75,7 @@ return new class extends Migration
             $long($t, 'body');
             $t->char('prev_hash', 64);
             $t->char('hash', 64);
-            // Keyed: proves one entry without walking its chain. Only a link to an approval is checked with it.
+            // Keyed: proves one entry without walking its chain, for a link to an approval.
             $t->string('mac', 64);
             $t->primary(['chain', 'seq']);
             $t->index(['chain', 'event', 'seq'], 'audit_log_entries_event');

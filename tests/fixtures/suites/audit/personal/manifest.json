@@ -6,7 +6,7 @@
     "caseFormat": "table",
     "cases": "cases.json",
     "contract": {
-        "summary": "digest = HMAC-SHA256(key = the 32 salt bytes, message = slot + LF + canonical JSON of the value), lowercase hex. Slots: actor, onBehalfOf, subject, ip, userAgent, payload:<path>. In a path, keys are joined with dots; a dot or a backslash inside a key is preceded by a backslash.",
+        "summary": "digest = HMAC-SHA256(key = the 32 salt bytes, message = slot + LF + canonical JSON of the value), lowercase hex. Slots: actor, onBehalfOf, subject, ip, userAgent, payload:<path>, and named:<path> for a payload value with a named owner, whose value is {person: {id, type}, value}. In a path, keys are joined with dots; a dot or a backslash inside a key is preceded by a backslash.",
         "functions": {
             "digest": "{slot, value (JSON text), salt (hex)} -> hex"
         },

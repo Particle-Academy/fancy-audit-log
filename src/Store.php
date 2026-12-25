@@ -69,14 +69,17 @@ interface Store
     /** @return array<string, mixed>|null */
     public function inboxRow(int $position): ?array;
 
-    /** Set a row aside, with the reason; or put it back, with null. */
-    public function refuse(int $position, ?string $problem): void;
+    /** Set a row aside, with the reason; or put it back, with null. False when it is not there any more. */
+    public function refuse(int $position, ?string $problem): bool;
 
     /** Name the entry in which an operator's decision about a refused row is recorded. */
     public function resolve(int $position, string $entryId): void;
 
-    /** @return list<array<string, mixed>> refused rows with `position > $after`, of one chain or of all */
-    public function refused(?string $chain, int $after, int $limit): array;
+    /**
+     * @param  int|null  $after  null begins at the very first row: a position can be zero or less
+     * @return list<array<string, mixed>> refused rows with `position > $after`, of one chain or of all
+     */
+    public function refused(?string $chain, ?int $after, int $limit): array;
 
     /** Whether any chain has an entry with this id. */
     public function knows(string $id): bool;
@@ -91,9 +94,13 @@ interface Store
     public function find(string $chain, string $id): ?array;
 
     /**
+     * @param  int|null  $after  null begins at the very first row, whatever its number
      * @return list<array<string, mixed>> entries with `$after < seq`, in `seq` order
      */
-    public function page(string $chain, int $after, int $limit): array;
+    public function page(string $chain, ?int $after, int $limit): array;
+
+    /** @return list<array<string, mixed>> entries of one event with `$after < seq`, in `seq` order */
+    public function pageOf(string $chain, string $event, int $after, int $limit): array;
 
     /**
      * @param  list<int>  $seqs
@@ -101,7 +108,7 @@ interface Store
      */
     public function entriesAt(string $chain, array $seqs): array;
 
-    /** The highest `seq` stored, whatever the chain row says. */
+    /** The highest `seq` stored, whatever the chain row says. The highest there can be when it is not a number. */
     public function lastSeq(string $chain): int;
 
     /** @return array<string, mixed>|null the newest entry of a maintenance event at or before `$upTo` */
@@ -128,11 +135,16 @@ interface Store
     /** @return list<string> chains holding values of this person */
     public function chainsOf(string $type, #[\SensitiveParameter] string $id): array;
 
-    /** @return list<array{seq: int, slot: string}> the first of this person's values in one chain, in `seq` order */
-    public function valuesOf(string $chain, string $type, #[\SensitiveParameter] string $id, int $limit): array;
+    /**
+     * This person's values in one chain, in `seq` order.
+     *
+     * @param  int|null  $only  one entry's
+     * @return list<array{seq: int, slot: string}>
+     */
+    public function valuesOf(string $chain, string $type, #[\SensitiveParameter] string $id, ?int $after, int $limit, ?int $only = null): array;
 
     /** @return list<int> the numbers of the entries that hold values of this person, after `$after` */
-    public function seqsOf(string $chain, string $type, #[\SensitiveParameter] string $id, int $after, int $limit): array;
+    public function seqsOf(string $chain, string $type, #[\SensitiveParameter] string $id, ?int $after, int $limit): array;
 
     /** How many values of this person there are, in every chain. */
     public function countOf(string $type, #[\SensitiveParameter] string $id): int;
@@ -141,8 +153,9 @@ interface Store
      * Clear values and their salts, and file them under the pseudonym.
      *
      * @param  list<array{seq: int, slot: string}>  $values
+     * @return int how many rows those are
      */
-    public function clear(string $chain, array $values, string $erasedBy, ?string $pseudonym): void;
+    public function clear(string $chain, array $values, string $erasedBy, ?string $pseudonym): int;
 
     /**
      * Add somebody to the list of erased people, or move their time.
@@ -157,8 +170,8 @@ interface Store
      */
     public function erased(array $who): array;
 
-    /** Run this once the outermost open transaction has committed. Does nothing when none is open. */
-    public function whenCommitted(Closure $work): void;
+    /** Run this once the outermost open transaction has committed. False, and nothing is run, when none is open. */
+    public function whenCommitted(Closure $work): bool;
 
     /** Delete entries up to and including `$seq`, with their personal rows. */
     public function deleteThrough(string $chain, int $seq): void;

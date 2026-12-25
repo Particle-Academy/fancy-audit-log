@@ -8,6 +8,7 @@ use FancyAuditLog\Limits;
 use FancyAuditLog\Network;
 use Illuminate\Container\Container;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Exception\ConflictingHeadersException;
 
 /** The current request's address and user agent, as Laravel reports them. */
 final readonly class RequestNetwork
@@ -23,6 +24,19 @@ final readonly class RequestNetwork
             return Network::of(null, null, $this->limits->userAgent, $this->ip, $this->userAgent);
         }
 
-        return Network::of($request->ip(), $request->userAgent(), $this->limits->userAgent, $this->ip, $this->userAgent);
+        return Network::of(self::address($request), $request->userAgent(), $this->limits->userAgent, $this->ip, $this->userAgent);
+    }
+
+    /** None when the proxy's headers contradict each other: which of them is true is not known, and it may not cost the entry. */
+    private static function address(Request $request): ?string
+    {
+        try {
+            $ip = $request->ip();
+        } catch (ConflictingHeadersException) {
+            return null;
+        }
+
+        // What Symfony answers from the second time on, after it has thrown once.
+        return $ip === '0.0.0.0' ? null : $ip;
     }
 }
