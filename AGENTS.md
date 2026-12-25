@@ -43,19 +43,21 @@ All on the `FancyAuditLog\Laravel\AuditLog` facade.
   underscores. `audit_log.` is reserved for the package.
 - **A subject** is `Subject::of('invoice', 981)` or an Eloquent model. A model of
   an auth provider is a person, and its id is erasable. List other types whose
-  ids name people in `person_types`.
+  ids name people in `person_types`. Use the package's word for a kind of person
+  (`user`, or the provider's name), or the class: both mean the same everywhere.
 - **An outcome** is `succeeded`, `failed`, `refused` or `attempted`.
 - **A payload** holds arrays, strings, numbers, booleans and null. A float, or an
   integer beyond 2^53, is stored as text: send money as an integer or a string.
   Any object but `stdClass` is refused.
-- **An entry you read** is the stored body, plus `hash`, `correctedBy`,
-  `correctsPruned`, `erased`, `missing` and `damaged`. `erased` lists values that
+- **An entry you read** is the stored body, plus `hash`, `correctedBy` (the newest
+  ones), `correctionCount`, `correctsPruned`, `erased`, `missing` and `damaged`. `erased` lists values that
   an erasure cleared. `missing` lists values that are gone without one. Show both,
   never a blank.
 - **Paging:** pass `nextCursor` back as it is. A cursor of one query is refused
   by another kind of query.
 - **Errors:** `AuditRefused` (the call is wrong), `AuditWriteFailed` (it could
-  not be saved), `AuditReadDenied`, `ChainDamaged` and
+  not be saved), `StoreFailed` (the database refused something else),
+  `ErasureIncomplete`, `AuditReadDenied`, `ChainDamaged` and
   `InvalidAuditConfiguration`, all `FancyAuditLog\AuditException`. No message
   holds a payload value.
 
@@ -78,7 +80,13 @@ All on the `FancyAuditLog\Laravel\AuditLog` facade.
   data. Escape entries when you show them.
 - **Do not describe the log as more than it is.** Say "Verified to entry N on
   DATE", from `verification()`. The README lists what verification cannot find.
-- **The four `audit_log_*` tables are not yours to write.** Any change to them
+- **`ErasureIncomplete` means the person is still in there.** Never catch it and
+  report success. Fix what it names and run the erasure again.
+- **`audit-log:resolve` is a person's decision.** A refused inbox row may be an
+  attack. Show it to somebody, and never add `--delete` by yourself.
+- **`class Admin extends User` is another kind of person** unless `person_types`
+  says otherwise.
+- **The five `audit_log_*` tables are not yours to write.** Any change to them
   shows up as a failed verification, a data fix included.
 - **`audit-log:prune` and `erasePerson()` cannot be undone.** Ask a person first,
   and use `--dry-run`.

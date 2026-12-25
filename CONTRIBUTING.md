@@ -17,7 +17,9 @@ the envelope's `RULES.md` and are never copied here.
 | `src/Redactor.php` | normalise, redact, measure, then take personal values out |
 | `src/Entry.php` | the stored body, its hash, its columns and its digests |
 | `src/Sealer.php` | gives waiting entries a number and a hash, one chain at a time |
-| `src/Verifier.php`, `src/HeadKeys.php` | the walk, and the keyed check on each chain's end |
+| `src/Verifier.php`, `src/HeadKeys.php` | the walk, and every keyed check |
+| `src/InboxDesk.php` | what an operator may do about a refused inbox row |
+| `src/ErasedPeople.php` | who was erased, so that an entry sealed late is cleared too |
 | `src/Pruner.php`, `src/Eraser.php` | the two operations that remove something, each with an entry of its own |
 | `src/Reader.php`, `src/AuditQuery.php`, `src/Presenter.php` | reads, all behind the policy |
 | `src/Store.php`, `src/InMemoryStore.php` | the storage contract, and one for tests |
@@ -38,6 +40,23 @@ the envelope's `RULES.md` and are never copied here.
   until that transaction ends. `Writer` saves to the inbox and seals afterwards.
 - **A tenant's chain is locked first and `platform` second,** always. The other
   order can deadlock.
+- **Believe no row before its keyed check.** Anybody with the database can write to
+  the inbox, so the sealer checks each row and never takes one of the log's own
+  entries from there. A new column that the sealer uses belongs in
+  `HeadKeys::inboxText()`. A mark on a row, such as `refused` or `resolved_by`,
+  proves nothing by itself.
+- **One key per use.** Each check derives its key from the application key and the
+  name of its use. Check with every listed key, and write with the current one.
+- **One bad row must not stop a chain.** It is set aside in the same transaction.
+- **Who somebody is comes from `PersonTypes`,** made once at boot. Never read
+  `auth.defaults.guard` later: middleware changes it.
+- **Never keep the container.** Octane gives each request a copy, so singletons,
+  listeners and callbacks ask `Container::getInstance()` when they need it.
+- **An erasure notes the person first, then looks for waiting chains, then for the
+  person's chains.** In another order, an entry that is being sealed at that
+  moment is missed.
+- **A new place that calls the store goes through `StoreFailed::guard()`,** or a
+  personal value reaches somebody's error tracker.
 - **A chain whose end fails its keyed check is not appended to,** pruned or erased
   from. One more entry would write a valid check value over the evidence.
 - **Redaction comes before the first insert,** and the inbox counts as one.
@@ -69,6 +88,9 @@ the envelope's `RULES.md` and are never copied here.
   `_PORT`, `_DATABASE`, `_USERNAME` and `_PASSWORD`. **The tests drop tables,** so
   they refuse any database not named `fancy_audit_log_test_*`. Create one for the
   run and drop it afterwards.
+- **MySQL has only ever run in CI.** Inside a transaction it reads from a snapshot,
+  so `DatabaseStore::current()` reads with a shared lock there. SQLite and
+  PostgreSQL cannot show whether that is right.
 - **`ConcurrencyTest` starts real processes** and allows no retry, so that a
   missing lock cannot hide behind one.
 - **`tests/Stubs`** copies the shape of two packages that are not installed.

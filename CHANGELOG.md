@@ -20,6 +20,9 @@ First version.
 - Personal values beside the chain, `AuditLog::erasePerson()`, and a registrant for
   `particle-academy/fancy-compliance`.
 - Reads that are refused until an `AuditReadPolicy` is bound.
-- `audit-log:verify` and `audit-log:prune`.
+- `audit-log:verify`, `audit-log:prune`, and `audit-log:resolve` for an inbox row
+  that failed its keyed check.
+- Keyed checks, each with a key of its own, on waiting entries, sealed entries, chain
+  ends, verification results and the list of erased people.
 - Optional listeners for Laravel's sign-in events and for
   `particle-academy/fancy-passkeys`.
