@@ -26,14 +26,25 @@ function restorePersonal(array $rows): void
     DB::table('audit_log_personal')->insert($rows);
 }
 
-/** Stops a loop that would never end, so that the test fails instead of hanging. */
-function atMost(int $queries): void
+/** Runs it, and says whether it had to be stopped because it would never end. The log keeps the text of a cause to itself, so that cannot tell. */
+function endless(Closure $work): bool
 {
-    DB::listen(function () use (&$queries): void {
-        if ($queries-- === 0) {
+    [$queries, $stopped, $on] = [0, false, true];
+    DB::listen(function () use (&$queries, &$stopped, &$on): void {
+        if ($on && ++$queries > 1000) {
+            $stopped = true;
             throw new RuntimeException('this never ends');
         }
     });
+    try {
+        $work();
+    } catch (FancyAuditLog\AuditException) {
+        // Stopping with an exception of its own is an answer too.
+    } finally {
+        $on = false;
+    }
+
+    return $stopped;
 }
 
 it('sees erased values that were put back, and erasing again repairs it', function (): void {
@@ -127,25 +138,20 @@ it('accepts entries sealed under a previous key, and says when that key is gone'
 
 it('ends when a number in the database is not one', function (string $table, string $chain): void {
     // Full pages, so that every loop asks for the next one.
-    $acting = auditApp(['fancy-audit-log.limits' => ['verify_page' => 2, 'erase_batch' => 2]]);
+    $acting = auditApp(['fancy-audit-log.limits' => ['verify_page' => 2, 'erase_batch' => 2, 'page' => 1, 'page_max' => 1]]);
     $acting->actor = Actor::person('user', '7');
     foreach (['a', 'b', 'c', '42', '42', '42', '42'] as $tenant) {
         $acting->tenant = $tenant;
         AuditLog::audit('n.1');
     }
     DB::table($table)->where('chain', $chain)->where('seq', 4)->update(['seq' => 'zz']);
-    atMost(2000);
-    $tried = static function (Closure $work): string {
-        try {
-            return json_encode($work());
-        } catch (FancyAuditLog\AuditException $e) {
-            return everythingIn($e);
-        }
-    };
-    [$verified, $erased] = [$tried(fn () => auditProblems()), $tried(fn () => AuditLog::erasePerson('user', '7')->complete())];
+    $writer = new FancyCompliance\DataRights\ExportWriter();
+    $keys = FancyCompliance\DataRights\SubjectKeys::of(['user' => '7']);
 
-    expect($verified)->not->toContain('never ends')->toMatch('/not a number|sequence_gap|head_mismatch|personal_missing|does not rise/')
-        ->and($erased)->not->toContain('never ends');
+    expect(endless(fn () => auditProblems()))->toBeFalse()
+        ->and(endless(fn () => new FancyAuditLog\Laravel\Compliance\AuditLogRegistrant()->export($keys, $writer)))->toBeFalse()
+        ->and(endless(fn () => AuditLog::erasePerson('user', '7')))->toBeFalse()
+        ->and(auditCommand(VerifyCommand::class)[0])->toBe(1);
 })->with([
     'platform entry' => ['audit_log_entries', 'platform'],
     'tenant entry' => ['audit_log_entries', 't:42'],
