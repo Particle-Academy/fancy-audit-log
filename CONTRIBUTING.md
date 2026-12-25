@@ -18,6 +18,8 @@ the envelope's `RULES.md` and are never copied here.
 | `src/Entry.php` | the stored body, its hash, its columns and its digests |
 | `src/Sealer.php` | gives waiting entries a number and a hash, one chain at a time |
 | `src/Verifier.php`, `src/HeadKeys.php` | the walk, and every keyed check |
+| `src/Pages.php` | every loop over pages of rows, and the check that it ends |
+| `src/Openings.php`, `src/Erasures.php` | what the chains say was opened, and what was erased |
 | `src/InboxDesk.php` | what an operator may do about a refused inbox row |
 | `src/ErasedPeople.php` | who was erased, so that an entry sealed late is cleared too |
 | `src/Pruner.php`, `src/Eraser.php` | the two operations that remove something, each with an entry of its own |
@@ -36,6 +38,17 @@ the envelope's `RULES.md` and are never copied here.
 - **Write the chain row before reading it** (`DatabaseStore::locked()`). On SQLite
   a transaction that reads first cannot wait for its turn to write. The unique key
   on `(chain, seq)` is the net under the lock, not a replacement for it.
+- **Rows are read with a lock only when the app's transaction is round ours**
+  (`DatabaseStore::current()`). In a transaction of our own, the chain row is written
+  first and the snapshot is taken after it, so a plain read is current. A lock taken
+  anyway waits in MySQL for every other request that audited and has not committed,
+  and one on a row that is not there blocks other tenants. `claim()` and the unique
+  keys decide who seals a row, not a lock on reading it.
+- **No loop trusts a number in the database.** It can be zero, negative, or text on
+  SQLite. Page with `Pages`, begin with null and not with 0, and never write a loop
+  that ends only because a number rises.
+- **An erasure clears whole entries.** Half of one fails verification until the rest
+  is done.
 - **Never seal inside the app's transaction.** It would hold the tenant's chain
   until that transaction ends. `Writer` saves to the inbox and seals afterwards.
 - **A tenant's chain is locked first and `platform` second,** always. The other
@@ -67,6 +80,10 @@ the envelope's `RULES.md` and are never copied here.
   `#[\SensitiveParameter]`.
 - **Columns are for searching.** Reads show the body, and verification compares
   every column with it.
+- **A value with an owner of its own holds that owner** (`named:` slots), so the digest
+  covers who it is about. `payloadPersonal` then has `{digest, named: true}`.
+- **`not_verifiable` is reported last,** after everything else about a chain was
+  looked at, so that it hides nothing worse.
 - **An erased value needs an erasure entry that covers that entry and that kind
   of value.** Anything less lets somebody delete an address and call it an erasure.
 - **Prune only the oldest unbroken run,** with its entry in the same transaction.
@@ -88,9 +105,10 @@ the envelope's `RULES.md` and are never copied here.
   `_PORT`, `_DATABASE`, `_USERNAME` and `_PASSWORD`. **The tests drop tables,** so
   they refuse any database not named `fancy_audit_log_test_*`. Create one for the
   run and drop it afterwards.
-- **MySQL has only ever run in CI.** Inside a transaction it reads from a snapshot,
-  so `DatabaseStore::current()` reads with a shared lock there. SQLite and
-  PostgreSQL cannot show whether that is right.
+- **Only MySQL shows a mistake with locks or snapshots,** and it runs in CI alone.
+  `BusyDatabaseTest` uses two connections and `ConcurrencyTest` several processes; it
+  also asks MySQL whether there was a deadlock, because a retry would hide one. Look
+  at that job before you trust a change to `DatabaseStore`.
 - **`ConcurrencyTest` starts real processes** and allows no retry, so that a
   missing lock cannot hide behind one.
 - **`tests/Stubs`** copies the shape of two packages that are not installed.

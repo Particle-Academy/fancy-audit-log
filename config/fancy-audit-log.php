@@ -118,8 +118,9 @@ return [
     ],
 
     /*
-    | With particle-academy/fancy-compliance installed, exports and erasures of
-    | a person include this log. `keys` maps each person type here to the name
+    | With a release of particle-academy/fancy-compliance that has the data-rights
+    | API (0.1.2 does not), exports and erasures of a person include this log.
+    | Without one this does nothing. `keys` maps each person type here to the name
     | of the key your DataRights key resolver gives it.
     */
     'compliance' => [
@@ -174,7 +175,8 @@ return [
         'seal_batch' => 500,
         'seal_retries' => 5,
         'seal_retry_wait_ms' => 20,
-        // Entries removed in one transaction, and values named by one erasure entry.
+        // Entries removed in one transaction, and values named by one erasure entry. An
+        // entry's values are cleared together, so one with more of them than this still goes at once.
         'prune_batch' => 10_000,
         'erase_batch' => 500,
         // Entries read at a time by a verification, and how often it may begin again when the chain is pruned under it.

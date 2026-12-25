@@ -17,9 +17,13 @@ First version.
 - Two settings per event: whether a failed write stops the action, and whether an
   entry outlives a rollback.
 - Redaction before the first insert, and a limit on everything an app can send.
-- Personal values beside the chain, `AuditLog::erasePerson()`, and a registrant for
-  `particle-academy/fancy-compliance`.
+- Personal values beside the chain, and `AuditLog::erasePerson()`. `whose` says which
+  person a payload value is about.
+- A registrant for the data-rights API of `particle-academy/fancy-compliance`. No
+  release of that package has it yet; 0.1.2 does not.
 - Reads that are refused until an `AuditReadPolicy` is bound.
+- Verification that also finds erased values that were put back, and entries whose keyed
+  check cannot be verified.
 - `audit-log:verify`, `audit-log:prune`, and `audit-log:resolve` for an inbox row
   that failed its keyed check.
 - Keyed checks, each with a key of its own, on waiting entries, sealed entries, chain

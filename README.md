@@ -58,6 +58,26 @@ update and no delete. A mistake is corrected with a new entry:
 AuditLog::correct($entryId, ['amount' => 90]);
 ```
 
+### Whose value is it?
+
+A personal value in the payload, such as `email`, belongs to somebody. When the
+subject is a person, it goes with the subject. Otherwise the log cannot know, so
+say it when the value is about anybody but the subject:
+
+```php
+AuditLog::audit('invite.sent', Subject::of('invoice', 981), ['email' => $guest->email, 'note' => 'Prefers email'],
+    whose: ['email' => $guest, 'note' => $guest]);   // a path in the payload => a Subject or a model
+```
+
+Such a value is exported and erased with that person, whatever its key is called.
+A path without a value of its own is refused, and so is an owner whose type is not
+a kind of person.
+
+**When you say nothing and the subject is not a person,** the value is erased with
+whoever acted. It is left out of that person's export, because it may be about
+somebody else: the export names it under `leftOut`, with the reason. It is not
+found when that other person is erased.
+
 ## Say who acts, and for which tenant
 
 By default the actor is the signed-in user, and entries go to the `unassigned`
@@ -139,6 +159,15 @@ exits non-zero on any problem, and names the first one in each chain. The quick
 run does not recheck older entries, so keep the full one as well. Until a run has
 finished, `verification()` says "Not verified".
 
+**After a failure, only a full run that passes counts.** The quick run starts from
+the last result, which is kept in the database with a keyed check. Somebody who
+writes to the database cannot make up a result, but can put back an older one that
+was really given.
+
+`not_verifiable` means that the chain itself is good and the keyed check of an entry
+in it is not. Either a key was removed from `APP_PREVIOUS_KEYS`, or the check was
+changed. List the key and run it again.
+
 It also exits non-zero when waiting entries could not be sealed, when one has
 waited longer than `limits.waiting_minutes`, and when the inbox holds a row that
 this package did not write. `--tenant` always checks the package's own `platform`
@@ -154,8 +183,12 @@ chain as well, because that chain is what shows that a tenant's was deleted.
 | add an entry, an approval, an erasure or a pruning record, to the chain or to the inbox | yes. One in the inbox is refused, never sealed. An approval they made is recorded as `rejected` |
 | change an entry that still waits in the inbox | yes, it is refused |
 | change, add, swap or clear personal values, or refile an erased one | yes, verification fails |
+| put back values that were erased, by hand or from a backup of the table | yes, by a **full** run: `erasure_undone`. `--since-last` sees it only for entries since its last result |
+| spoil the keyed check of a sealed entry | yes, `not_verifiable` |
 | delete one chain, or `platform`, or both | yes, as long as another chain is left |
 | **delete an entry that still waits in the inbox** | **no** |
+| **give waiting entries another order by changing their numbers** | **no.** Each keeps its own time |
+| **put back an older verification result of the same chain** | **no,** and `--since-last` then starts from it. A full run does not use it |
 | **put back an older copy of a chain together with its row in `audit_log_chains`** | **no** |
 | **delete every chain, or empty all the tables** | **no,** except that the command then says there are no chains |
 | **put back a copy of an inbox row whose entry was pruned since** | **no.** It is sealed again, with its old time |
@@ -173,9 +206,15 @@ here will show it. That includes your app itself, and whoever runs code in it.
 - Between the commit and the sealing just after it, an entry is saved but not yet
   in the chain. The command reports how many wait.
 
-Rotating `APP_KEY` is fine as long as the old key stays in `APP_PREVIOUS_KEYS`.
-Without it, every chain fails verification, entries that waited are refused, and
-new ones wait. A key there that is not valid stops the log, and is not skipped.
+### Changing the application key
+
+Keep the old key in `APP_PREVIOUS_KEYS` for as long as entries sealed under it are
+kept. Without it, verification fails, entries that waited are refused, and new ones
+wait. A key there that is not valid stops the log, and is not skipped.
+
+**Restart all web and queue processes together.** One that still knows only the old
+key refuses good entries written under the new one. Nothing is lost: when all of
+them run with both keys, `audit-log:resolve` puts such a row back, and it is sealed.
 
 ### When it refuses an inbox row
 
@@ -188,6 +227,11 @@ names the row until somebody deals with it:
 3. Run `php artisan audit-log:resolve 17`. A row that is good after all is put
    back and sealed. For any other, the decision and the row's SHA-256 are recorded
    on the `platform` chain, and the row stays. `--delete` removes it as well.
+
+**As long as the row stays, every erasure is reported as incomplete,** because the
+row may name the person. Keep it only while you look into it, then run the command
+again with `--delete`. For a number below zero, copy the command as
+`audit-log:verify` prints it.
 
 No option seals a row that fails its check.
 
@@ -242,21 +286,31 @@ be cleared is gone by then, and the exception names the chains that are left. Fi
 the cause and run it again: it is safe to repeat. A refused inbox row also makes
 an erasure incomplete, because nobody can say whose values it holds.
 
+**After you restore a backup,** erase again everybody who was erased since it was
+made. A full `audit-log:verify` reports `erasure_undone` until that is done, if the
+entries about those erasures are still there. Restored together with their chain,
+nothing shows it, so keep your own list of erasures.
+
+Call it outside a long transaction. Inside one, it holds the chains it clears until
+that commits, and looks once more afterwards.
+
 An entry that was written before the erasure but committed after it is cleared
 when it is sealed. For that, the log keeps a keyed hash of each erased person and
 the time, and no name or id. It goes by the time on the entry, so servers whose
 clocks differ can miss one. What the person does later is recorded under their
 name again.
 
-With
-`particle-academy/fancy-compliance` installed, the log joins its exports and
-deletions by itself, once that package has a release with data rights.
+**`particle-academy/fancy-compliance` 0.1.2 has no data-rights API,** so installing
+it changes nothing here. The export of a person's entries needs a release that has
+one: the log then joins its exports and deletions by itself. Until then there is no
+ready-made export, and you call `erasePerson()` yourself.
 
 - A keyed pseudonym stays, so the log still shows that one erased person did
   several things. That may count as personal data, and so may the keyed hash above. Set `erasure.pseudonym` to
   `false` to keep no pseudonym.
-- A value nobody owns, such as the IP address of a failed sign-in to an unknown
-  account, leaves only by pruning.
+- A value nobody owns leaves only by pruning. The IP address and user agent of
+  **every** failed sign-in are such values, also when the account is known: whoever
+  tried it may not be its owner.
 - The entry about an erasure holds a hash made from the pseudonym, so a changed
   pseudonym is found. Give fancy-compliance a random one, not one that can be guessed.
 - **Backups still hold what was erased.** So may free pages of a SQLite file.
