@@ -53,7 +53,11 @@ All on the `FancyAuditLog\Laravel\AuditLog` facade.
   `whose: ['guest.email' => Subject::of('user', 8)]`. The value is then exported and
   erased with that person. Without it, a personal value goes with the subject when
   that is a person. Otherwise it is erased with the actor, and left out of the
-  actor's export, which lists it in `leftOut` as `{path, reason}`.
+  actor's export, which lists it in `leftOut` as `{path, reason}`. The owner is a
+  `Subject` or a model, never text such as `'user:8'`. Dots join keys: `guests.0` is a
+  list item, and a key that contains a dot is written `'guest\.note'`.
+- **`correct()` is refused** when it gives a new value for a path that had a named
+  owner and `whose` does not name one for it.
 - **An entry you read** is the stored body, plus `hash`, `correctedBy` (the newest
   ones), `correctionCount`, `correctsPruned`, `erased`, `missing` and `damaged`. `erased` lists values that
   an erasure cleared. `missing` lists values that are gone without one. Show both,
@@ -95,7 +99,12 @@ All on the `FancyAuditLog\Laravel\AuditLog` facade.
 - **`erasure_undone` means that erased values are back,** usually from a restored
   backup. Those people must be erased again; ask before you do it.
 - **`not_verifiable` is not proof of a change.** First check whether an application
-  key was removed from `APP_PREVIOUS_KEYS`.
+  key was removed from `APP_PREVIOUS_KEYS`. The same goes for `head_mismatch` right
+  after a key change.
+- **Never remove a key from `APP_PREVIOUS_KEYS` while the log is kept.** The `platform`
+  chain is never pruned and needs it.
+- **Read every line that `audit-log:verify` prints.** A chain can have several
+  problems: the worst comes first, the others follow as `also`.
 - **After a failure, only a full `audit-log:verify` that passes counts,** not one with
   `--since-last`.
 - **fancy-compliance 0.1.2 has no data-rights API.** With it, nothing is exported or

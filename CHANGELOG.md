@@ -8,6 +8,8 @@ BREAKING and says what a consumer must do.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-25
+
 First version.
 
 ### Added
@@ -23,7 +25,7 @@ First version.
   release of that package has it yet; 0.1.2 does not.
 - Reads that are refused until an `AuditReadPolicy` is bound.
 - Verification that also finds erased values that were put back, and entries whose keyed
-  check cannot be verified.
+  check cannot be verified. It names every problem of a chain, the worst first.
 - `audit-log:verify`, `audit-log:prune`, and `audit-log:resolve` for an inbox row
   that failed its keyed check.
 - Keyed checks, each with a key of its own, on waiting entries, sealed entries, chain

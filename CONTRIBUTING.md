@@ -20,6 +20,7 @@ the envelope's `RULES.md` and are never copied here.
 | `src/Verifier.php`, `src/HeadKeys.php` | the walk, and every keyed check |
 | `src/Pages.php` | every loop over pages of rows, and the check that it ends |
 | `src/Openings.php`, `src/Erasures.php` | what the chains say was opened, and what was erased |
+| `src/Owners.php` | which payload values had a named owner, for corrections |
 | `src/InboxDesk.php` | what an operator may do about a refused inbox row |
 | `src/ErasedPeople.php` | who was erased, so that an entry sealed late is cleared too |
 | `src/Pruner.php`, `src/Eraser.php` | the two operations that remove something, each with an entry of its own |
@@ -82,8 +83,14 @@ the envelope's `RULES.md` and are never copied here.
   every column with it.
 - **A value with an owner of its own holds that owner** (`named:` slots), so the digest
   covers who it is about. `payloadPersonal` then has `{digest, named: true}`.
-- **`not_verifiable` is reported last,** after everything else about a chain was
-  looked at, so that it hides nothing worse.
+- **No problem hides another.** A report holds all that was found, and
+  `Verifier::seriousness()` decides which one is the verdict. A new problem needs a
+  place in that order and a case in `VerdictTest`. One that says nothing about the
+  entries after it must not end the walk.
+- **The last good position is before the first problem,** the verdict's or not, because
+  the next `--since-last` starts there.
+- **A decision about an inbox row is made on the row as it is while `platform` is held,**
+  not as it was when the command began.
 - **An erased value needs an erasure entry that covers that entry and that kind
   of value.** Anything less lets somebody delete an address and call it an erasure.
 - **Prune only the oldest unbroken run,** with its entry in the same transaction.

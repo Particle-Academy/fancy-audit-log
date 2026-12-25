@@ -73,6 +73,12 @@ Such a value is exported and erased with that person, whatever its key is called
 A path without a value of its own is refused, and so is an owner whose type is not
 a kind of person.
 
+Dots join the keys of a path, and `guests.0` is the first item of a list. A dot that
+is part of a key gets a backslash: `'guest\.note'` is the key `guest.note`.
+
+**A correction needs the owner again.** When it gives a new value for a path that had
+a named owner, `correct()` is refused unless `whose` names one for it.
+
 **When you say nothing and the subject is not a person,** the value is erased with
 whoever acted. It is left out of that person's export, because it may be about
 somebody else: the export names it under `leftOut`, with the reason. It is not
@@ -155,7 +161,8 @@ Schedule::command('audit-log:verify')->weekly();
 ```
 
 **An app that never runs it has an ordered log and nothing more.** The command
-exits non-zero on any problem, and names the first one in each chain. The quick
+exits non-zero on any problem. For each chain it names the worst one first, and then
+the others it found. The quick
 run does not recheck older entries, so keep the full one as well. Until a run has
 finished, `verification()` says "Not verified".
 
@@ -164,9 +171,10 @@ the last result, which is kept in the database with a keyed check. Somebody who
 writes to the database cannot make up a result, but can put back an older one that
 was really given.
 
-`not_verifiable` means that the chain itself is good and the keyed check of an entry
-in it is not. Either a key was removed from `APP_PREVIOUS_KEYS`, or the check was
-changed. List the key and run it again.
+`not_verifiable` means that the keyed check of an entry is not good. Either a key was
+removed from `APP_PREVIOUS_KEYS`, or the check was changed. List the key and run it
+again. It is the mildest problem, so when a full run names it first, everything else
+about that chain is good.
 
 It also exits non-zero when waiting entries could not be sealed, when one has
 waited longer than `limits.waiting_minutes`, and when the inbox holds a row that
@@ -208,9 +216,22 @@ here will show it. That includes your app itself, and whoever runs code in it.
 
 ### Changing the application key
 
-Keep the old key in `APP_PREVIOUS_KEYS` for as long as entries sealed under it are
-kept. Without it, verification fails, entries that waited are refused, and new ones
-wait. A key there that is not valid stops the log, and is not skipped.
+**Keep every old key in `APP_PREVIOUS_KEYS` for as long as you keep the log.** The
+`platform` chain is never pruned, and its entries stay sealed under the key of their
+time. Entries are not sealed again under a new key.
+
+If you drop a key anyway:
+
+- `platform`, and every other chain with an entry sealed under it, fails with
+  `not_verifiable`. Pruning stops for such a chain.
+- A chain that got nothing new since the key changed fails with `head_mismatch`, as if
+  it had been changed, and takes no new entries: they wait. While that chain is
+  `platform`, no new tenant can begin.
+- Entries that waited under it are refused, and approvals sealed under it are rejected.
+
+List the key again and all of this is over. A refused entry is put back with
+`audit-log:resolve`. A key that is not valid stops the log, and is not skipped. If a
+key leaked, listing it here still lets whoever has it forge entries.
 
 **Restart all web and queue processes together.** One that still knows only the old
 key refuses good entries written under the new one. Nothing is lost: when all of
