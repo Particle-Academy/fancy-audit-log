@@ -28,7 +28,7 @@ use ParticleAcademy\Conformance\Conformance;
 const AUDIT_FIXTURES = __DIR__.'/../fixtures';
 
 /** Exact row counts, so a row lost on the way to the loader fails. */
-const AUDIT_ROWS = ['audit/body' => 18, 'audit/personal' => 10, 'audit/redact' => 51, 'audit/verify' => 55];
+const AUDIT_ROWS = ['audit/body' => 18, 'audit/personal' => 10, 'audit/redact' => 51, 'audit/verify' => 59];
 
 /** @return array<string, array{array<string, mixed>}> */
 function auditCases(string $suite): array
@@ -101,7 +101,7 @@ it('redacts, measures and takes personal values out', function (array $case): vo
         ->and(array_map(PersonalValue::encode(...), $result->personal))->toBe($case['expected']['personal']);
 })->with(fn () => auditCases('audit/redact'));
 
-it('names the first problem in each stored chain', function (array $case): void {
+it('names the worst problem in each stored chain', function (array $case): void {
     $in = $case['input'];
     $verifier = new Verifier(InMemoryStore::of($in['chains'], $in['entries'], $in['personal']), new HeadKeys((string) hex2bin($in['key'])), new SystemClock, Limits::of(['verify_page' => 2]));
     $reports = array_map(fn ($r): array => ['chain' => $r->chain, 'ok' => $r->ok, 'checked' => $r->checked, 'problem' => $r->problem, 'seq' => $r->problemSeq], $verifier->all());

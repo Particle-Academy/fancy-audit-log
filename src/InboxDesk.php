@@ -31,20 +31,31 @@ final readonly class InboxDesk
             }
             $problem = $this->sealer->problemWith($row);
             if ($problem === null) {
+                // Sealed only if its check is good, whatever became of it since.
                 $this->store->refuse($position, null);
                 $this->sealer->sealAll((string) $row['chain']);
 
                 return null;
             }
-            $print = self::fingerprint($row);
-            $this->sealer->hold(Chains::PLATFORM, function (ChainHead $platform) use ($position, $row, $problem, $print, $delete): void {
+
+            return $this->sealer->hold(Chains::PLATFORM, function (ChainHead $platform) use ($position, $row, $delete): string {
+                // Again, now that no other decision can be recorded: somebody else may have put it back or dealt with it.
+                $now = $this->store->inboxRow($position);
+                $problem = $now === null || $now['refused'] === null || self::fingerprint($now) !== self::fingerprint($row) ? null : $this->sealer->problemWith($now);
+                if ($problem === null) {
+                    throw new AuditRefused("Inbox row {$position} was just dealt with by somebody else, so nothing was recorded. Run audit-log:verify to see what is left.");
+                }
+                $print = self::fingerprint($now);
+                if (! $delete && self::isResolved($this->store, $now)) {
+                    return $print;
+                }
                 $id = $this->sealer->append($platform, self::REFUSED, [
                     'chain' => Text::shown((string) $row['chain']), 'deleted' => $delete, 'problem' => $problem, 'row' => $position, 'sha256' => $print,
                 ]);
                 $delete ? $this->store->claim($position) : $this->store->resolve($position, $id);
-            });
 
-            return $print;
+                return $print;
+            });
         });
     }
 

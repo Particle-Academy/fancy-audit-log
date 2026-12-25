@@ -140,8 +140,11 @@ final class EntryBuilder
     }
 
     /** @return array{id: string, type: string} */
-    private function owner(Subject $owner): array
+    private function owner(#[\SensitiveParameter] mixed $owner): array
     {
+        if (! $owner instanceof Subject) {
+            throw new AuditRefused('The owner of a payload value is a model or a Subject::of($type, $id), and not of type '.get_debug_type($owner).'.');
+        }
         $this->assertType($owner->type, 'person');
         if ($owner->id === null || ! $this->isPerson($owner)) {
             throw new AuditRefused("A payload value can belong only to a person, and [{$owner->type}] is not a kind of person. List it in fancy-audit-log.person_types if it is.");

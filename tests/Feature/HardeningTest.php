@@ -208,3 +208,24 @@ it('never takes two redacted subjects for one', function (string $type): void {
     expect(auditBody(AuditLog::audit('key.revoked', Subject::of($type, 'whsec_planted_two'), approval: $approval))->approval)
         ->status->toBe('rejected')->reason->toBe('other_subject');
 })->with(['key', 'user']);
+
+it('cannot do without an old key while anything sealed under it is left', function (): void {
+    $acting = auditApp();
+    [$old, $new] = [TestApp::KEY, str_repeat('n', 32)];
+    AuditLog::audit('n.1');
+    auditKeys($new, [$old]);
+    AuditLog::audit('n.2');
+    auditKeys($new, []);
+
+    // The platform chain got nothing new, so its end is still sealed under the old key, and no new tenant can begin.
+    expect(auditProblems())->toBe(['platform' => 'head_mismatch', 't:42' => 'not_verifiable']);
+    $acting->tenant = 'new';
+    AuditLog::audit('n.3');
+    expect(auditEvents('t:new'))->toBe([])->and(DB::table('audit_log_inbox')->count())->toBe(1);
+    auditKeys($new, [$old]);
+    app(FancyAuditLog\Sealer::class)->sealAll('t:new');
+    expect(auditEvents('t:new'))->toBe(['n.3'])->and(array_filter(auditProblems()))->toBe([]);
+    // Now its end is under the new key, and its first entry never will be.
+    auditKeys($new, []);
+    expect(auditProblems())->toBe(['platform' => 'not_verifiable', 't:42' => 'not_verifiable', 't:new' => null]);
+});

@@ -514,7 +514,7 @@ def verify_suite():
         r["prev_hash"] = previous
         previous = r["hash"] = sha(previous, r["body"])
     w.head("t:42", 4, previous, key=b"wrong")
-    add("rehashed", "every hash recomputed after an edit, without the app key", w, (4, "head_mismatch", 4))
+    add("rehashed", "every hash recomputed after an edit, without the app key: from the first rewritten entry on, the keyed checks fail as well", w, (1, "head_mismatch", 4))
 
     w = small()
     w.chains = [c for c in w.chains if c["chain"] != "t:42"]
@@ -599,17 +599,17 @@ def verify_suite():
 
     w = small()
     w.rows("t:42")[1]["mac"] = "0" * 64
-    add("entry-mac-changed", "the keyed check of one entry spoiled: the chain itself is good", w, (4, "not_verifiable", 2), tags=("key",))
+    add("entry-mac-changed", "the keyed check of one entry spoiled: the chain itself is good", w, (1, "not_verifiable", 2), tags=("key",))
 
     w = small()
     r = w.rows("t:42")[0]
     r["mac"] = entry_mac("t:42", 1, r["hash"], key=b"a key that is no longer listed..")
-    add("entry-key-not-listed", "an entry sealed under a key that is not listed any more", w, (4, "not_verifiable", 1), tags=("key",))
+    add("entry-key-not-listed", "an entry sealed under a key that is not listed any more", w, (0, "not_verifiable", 1), tags=("key",))
 
     w = small()
     w.rows("t:42")[0]["mac"] = "0" * 64
     w.rows("t:42")[2]["event"] = "invoice.lost"
-    add("entry-mac-hides-nothing", "a keyed check that fails does not hide a changed entry after it", w, (2, "column_mismatch", 3), tags=("key", "hostile"))
+    add("entry-mac-hides-nothing", "a keyed check that fails does not hide a changed entry after it", w, (0, "column_mismatch", 3), tags=("key", "hostile"))
 
     w = small()
     w.entries.append({**copy.deepcopy(w.rows("t:42")[0]), "seq": 0, "id": "f" * 32})
@@ -661,8 +661,32 @@ def verify_suite():
     w.prune("t:42", 2)
     add("corrected-then-pruned", "the original pruned, its correction kept", w, (4, None, None), tags=("correction", "prune"))
 
-    return write("verify", "Checking stored chains, and naming the first problem in each", {
-        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash + LF + pruned_seq). A chain other than platform must have been opened exactly once there: opening_missing when never, chain_missing when more than once. An entry has one personal row per digest and no other, and no personal row stands without its entry. A cleared row names a maintenance entry audit_log.personal_erased after its own entry whose seqs cover it, has no salt, has person_type 'erased', and sha256(id of that entry + LF + person_id) is that entry's filedUnder, which is null when person_id is null. A value that is there although such an entry covers it: erasure_undone. A row's mac is HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.entry'), chain + LF + seq + LF + hash); when nothing else is wrong, the first row whose mac is not: not_verifiable. A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
+    w = small()
+    w.add("platform", "audit_log.chain_opened", act="maintenance", payload={"chain": "t:42"})
+    w.rows("t:42")[1]["mac"] = "0" * 64
+    add("chain-replaced-and-mac", "a chain that was started again, with a spoiled keyed check on top", w, (1, "chain_missing", None), tags=("hostile", "order"))
+
+    w = small()
+    w.chains = [c for c in w.chains if c["chain"] != "platform"]
+    w.entries = [r for r in w.entries if r["chain"] != "platform"]
+    w.rows("t:42")[0]["mac"] = "0" * 64
+    add("platform-missing-and-mac", "the platform chain deleted, with a spoiled keyed check on top", w, (0, "opening_missing", None), (0, "chain_missing", None), tags=("hostile", "order"))
+
+    w = small()
+    before = copy.deepcopy(w.personal)
+    w.erase("t:42", "7")
+    w.personal = before
+    w.rows("t:42")[2]["event"] = "invoice.lost"
+    add("undone-then-changed", "erased values that are back do not hide a changed entry after them", w, (0, "column_mismatch", 3), tags=("erasure", "hostile", "order"))
+
+    w = small()
+    w.add("t:42", "invoice.later", over={"v": 2})
+    w.add("t:42", "invoice.last")
+    w.rows("t:42")[5]["event"] = "invoice.lost"
+    add("unknown-then-changed", "an entry of an unknown version does not hide a changed one after it", w, (4, "column_mismatch", 6), tags=("hostile", "order"))
+
+    return write("verify", "Checking stored chains, and naming the worst problem in each", {
+        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash + LF + pruned_seq). A chain other than platform must have been opened exactly once there: opening_missing when never, chain_missing when more than once. An entry has one personal row per digest and no other, and no personal row stands without its entry. A cleared row names a maintenance entry audit_log.personal_erased after its own entry whose seqs cover it, has no salt, has person_type 'erased', and sha256(id of that entry + LF + person_id) is that entry's filedUnder, which is null when person_id is null. A value that is there although such an entry covers it: erasure_undone. A row's mac is HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.entry'), chain + LF + seq + LF + hash); a row whose mac is not: not_verifiable. unknown_version, erasure_undone and not_verifiable do not end the walk. Of all that is found, the verdict is the worst, in this order: chain_missing, opening_missing, any problem not named here (the first), unknown_version, erasure_undone, not_verifiable. checked counts the entries before the first problem of any kind in the walk. A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
         "functions": {"verify": "{key (hex app key), chains, entries, personal} -> [{chain, ok, checked, problem, seq}]"},
     }, rows, ["checked counts the rows that passed before the problem."])
 

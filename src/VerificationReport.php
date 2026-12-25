@@ -11,10 +11,10 @@ final class VerificationReport
 {
     public bool $ok = true;
 
-    /** Entries that passed before the problem, or all of them. */
+    /** Entries that passed before the first problem in the chain, or all of them. */
     public int $checked = 0;
 
-    /** The last good entry. Keep it and its hash somewhere else to notice a whole chain put back to an older copy. */
+    /** The last good entry before that. Keep it and its hash somewhere else to notice a whole chain put back to an older copy. */
     public int $headSeq = 0;
 
     public string $headHash = HashChain::GENESIS;
@@ -22,6 +22,9 @@ final class VerificationReport
     public ?string $problem = null;
 
     public ?int $problemSeq = null;
+
+    /** @var list<array{problem: string, seq: int|null}> all that was found, the worst first. `problem` is the first of them */
+    public array $problems = [];
 
     /** False when the run continued from the last good position and did not recheck older entries. */
     public bool $full = true;
@@ -42,10 +45,26 @@ final class VerificationReport
         public readonly ?string $oldestWaiting = null,
     ) {}
 
+    /** Adds a problem. The verdict is the worst one, and of two equally bad ones the first that was found. */
     public function failed(string $problem, ?int $seq): self
     {
-        [$this->ok, $this->problem, $this->problemSeq] = [false, $problem, $seq];
+        $this->problems[] = ['problem' => $problem, 'seq' => $seq];
+        // Stable, so what was found first stays first.
+        usort($this->problems, static fn (array $a, array $b): int => Verifier::seriousness($b['problem']) <=> Verifier::seriousness($a['problem']));
+        [$this->ok, $this->problem, $this->problemSeq] = [false, $this->problems[0]['problem'], $this->problems[0]['seq']];
 
         return $this;
+    }
+
+    /** What was found means nothing after all. */
+    public function forget(): void
+    {
+        [$this->ok, $this->problem, $this->problemSeq, $this->problems] = [true, null, null, []];
+    }
+
+    /** Whether nothing is wrong with the chain itself: at most with what still waits beside it. */
+    public function chainIsGood(): bool
+    {
+        return ! array_any($this->problems, static fn (array $p): bool => ! in_array($p['problem'], Verifier::WAITING, true));
     }
 }

@@ -25,7 +25,7 @@ final class VerifyCommand extends Command
         {--unassigned : Only the unassigned chain}
         {--since-last : Continue from the last good entry. Quick, and does not recheck older entries}';
 
-    protected $description = 'Verify the audit log, and name the first problem in each chain';
+    protected $description = 'Verify the audit log, and name what is wrong with each chain, the worst first';
 
     public function handle(Store $store, Sealer $sealer, Verifier $verifier, Limits $limits): int
     {
@@ -73,14 +73,17 @@ final class VerifyCommand extends Command
         $where = $r->problemSeq === null ? '' : ' at entry '.number_format($r->problemSeq);
         match (true) {
             $r->ok => $this->info("[{$name}] verified to entry ".number_format($r->headSeq).", head {$r->headHash}".($r->full ? '' : ' (since the last run)')),
-            $r->problem === Verifier::NOT_VERIFIABLE => $this->error("[{$name}] FAILED{$where}: {$r->problem}. The chain itself is good."),
+            // It ranks last, so when it is the verdict every other check passed. A short run did not look at every entry.
+            $r->problem === Verifier::NOT_VERIFIABLE => $this->error("[{$name}] FAILED{$where}: {$r->problem}.".($r->full ? ' The chain itself is good.' : ' Nothing else was found since the last run.')),
+            $r->problemSeq === null => $this->error("[{$name}] FAILED: {$r->problem}. ".number_format($r->checked).' entries were checked and are good.'),
             default => $this->error("[{$name}] FAILED{$where}: {$r->problem}. ".number_format($r->checked).' entries before it are good.'),
         };
-        match ($r->problem) {
-            Verifier::NOT_VERIFIABLE => $this->warn('  The keyed check of that entry was made with an application key that is no longer listed, or was changed. If you removed a key from app.previous_keys, list it again and run this again.'),
-            Verifier::ERASURE_UNDONE => $this->warn('  A personal value that was erased is there again. If a backup was restored, erase the people again who were erased since it was made.'),
-            default => null,
-        };
+        foreach (array_slice($r->problems, 1) as $also) {
+            $this->error('  also'.($also['seq'] === null ? '' : ' at entry '.number_format($also['seq'])).": {$also['problem']}");
+        }
+        foreach (array_column($r->problems, 'problem') as $problem) {
+            $this->explain($problem);
+        }
         foreach ($r->refused as $row) {
             $this->warn("  inbox row {$row} was refused: this package did not write it, or it was changed. It is not part of the log. Look at it, then run ".InboxDesk::command($row).'.');
         }
@@ -93,6 +96,15 @@ final class VerifyCommand extends Command
         if ($r->clockWentBack > 0) {
             $this->line("  The clock moved backwards {$r->clockWentBack} times. The order of entries does not depend on it.");
         }
+    }
+
+    private function explain(string $problem): void
+    {
+        match ($problem) {
+            Verifier::NOT_VERIFIABLE => $this->warn('  The keyed check of that entry was made with an application key that is no longer listed, or was changed. If you removed a key from app.previous_keys, list it again and run this again.'),
+            Verifier::ERASURE_UNDONE => $this->warn('  A personal value that was erased is there again. If a backup was restored, erase the people again who were erased since it was made.'),
+            default => null,
+        };
     }
 
     /** A name from the inbox can be anybody's text. */

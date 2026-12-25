@@ -133,7 +133,7 @@ it('accepts entries sealed under a previous key, and says when that key is gone'
     auditKeys($new, []);
     $report = app(Verifier::class)->chain('t:42');
     // Not called changed: the chain itself is good.
-    expect($report->problem)->toBe('not_verifiable')->and($report->problemSeq)->toBe(1)->and($report->checked)->toBe(2);
+    expect($report->problem)->toBe('not_verifiable')->and($report->problemSeq)->toBe(1)->and($report->problems)->toHaveCount(1);
 });
 
 it('ends when a number in the database is not one', function (string $table, string $chain): void {

@@ -84,3 +84,68 @@ it('refuses an owner for a value that is not there, and one who is not a person'
     'a path that is not there' => [['guest.mail' => Subject::of('user', '8')]],
     'not a person' => [['guest.email' => Subject::of('invoice', '8')]],
 ]);
+
+it('refuses a correction that would lose the owner a value had', function (array $named, array $new, string $path): void {
+    auditApp()->actor = Actor::person('user', '7');
+    $bob = Subject::of('user', '8');
+    $id = AuditLog::audit('invite.sent', null, $named, whose: [$path => $bob]);
+    $refused = null;
+    try {
+        AuditLog::correct($id, $new);
+    } catch (AuditRefused $e) {
+        $refused = $e;
+    }
+
+    expect($refused)->toBeInstanceOf(AuditRefused::class)
+        ->and($refused->getMessage())->toContain("[{$path}]")->toContain('whose')->not->toContain('new@example.com')->not->toContain('user 8')
+        ->and(auditEvents())->toHaveCount(1);
+})->with([
+    'the value itself' => [['email' => 'old@example.com'], ['email' => 'new@example.com'], 'email'],
+    'inside others' => [['guest' => ['mail' => 'old@example.com', 'n' => 1]], ['guest' => ['mail' => 'new@example.com']], 'guest.mail'],
+    'a part of it' => [['guest' => ['mail' => 'old@example.com']], ['guest' => ['mail' => 'new@example.com']], 'guest'],
+    'what it was a part of' => [['guest' => ['mail' => 'old@example.com']], ['guest' => 'new@example.com'], 'guest.mail'],
+]);
+
+it('takes such a correction with an owner, without a value there, or about something else', function (): void {
+    auditApp()->actor = Actor::person('user', '7');
+    $bob = Subject::of('user', '8');
+    $id = AuditLog::audit('invite.sent', null, ['guest' => ['mail' => 'old@example.com', 'n' => 1]], whose: ['guest.mail' => $bob]);
+    AuditLog::correct($id, ['guest' => ['mail' => 'new@example.com']], whose: ['guest.mail' => $bob]);
+    AuditLog::correct($id, ['guest' => ['mail' => 'newer@example.com', 'n' => 2]], whose: ['guest' => $bob]);
+    AuditLog::correct($id, ['guest' => ['mail' => null, 'n' => 3]], whose: ['guest.n' => $bob]);
+    AuditLog::correct($id, ['plan' => 'pro']);
+    AuditLog::erasePerson('user', '8');
+
+    expect(auditEvents())->toHaveCount(6)->and(auditEverything())->not->toContain('@example.com')->and(array_filter(auditProblems()))->toBe([]);
+});
+
+it('remembers the owner from a correction, and from an entry not sealed yet', function (): void {
+    auditApp()->actor = Actor::person('user', '7');
+    $bob = Subject::of('user', '8');
+    $id = AuditLog::audit('invite.sent');
+    AuditLog::correct($id, ['email' => 'old@example.com'], whose: ['email' => $bob]);
+    expect(fn () => AuditLog::correct($id, ['email' => 'new@example.com']))->toThrow(AuditRefused::class, '[email]');
+    DB::transaction(function () use ($bob): void {
+        $id = AuditLog::audit('invite.sent', null, ['email' => 'old@example.com'], whose: ['email' => $bob]);
+        expect(fn () => AuditLog::correct($id, ['email' => 'new@example.com']))->toThrow(AuditRefused::class, '[email]');
+    });
+});
+
+it('says how to write a key that contains a dot', function (): void {
+    auditApp()->actor = Actor::person('user', '7');
+    $bob = Subject::of('user', '8');
+    expect(fn () => AuditLog::audit('n.1', null, ['guest.note' => 'v'], whose: ['guest.note' => $bob]))->toThrow(AuditRefused::class, "'guest\.note'");
+    AuditLog::audit('n.1', null, ['guest.note' => 'about Bob'], whose: ['guest\.note' => $bob]);
+    AuditLog::erasePerson('user', '8');
+    expect(auditEverything())->not->toContain('about Bob');
+});
+
+it('refuses an owner that is not one', function (mixed $owner): void {
+    auditApp()->actor = Actor::person('user', '7');
+    try {
+        AuditLog::audit('n.1', null, ['email' => 'bob@example.com'], whose: ['email' => $owner]);
+        $this->fail('nothing was thrown');
+    } catch (FancyAuditLog\AuditException $e) {
+        expect($e)->toBeInstanceOf(AuditRefused::class)->and($e->getMessage())->toContain('Subject::of')->not->toContain('planted');
+    }
+})->with(['user:planted', 8, null, [['planted']]]);

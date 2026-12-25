@@ -9,7 +9,7 @@ use FancyHashChain\HashChain;
 use stdClass;
 
 /**
- * Reads stored chains back and names the first problem in each. It trusts no
+ * Reads stored chains back and names the problems in each, the worst first. It trusts no
  * column: a hash is taken over the stored text, and every repeated column is
  * compared with that text.
  *
@@ -61,7 +61,26 @@ final class Verifier
     public const MOVED = 'moved_during_run';
 
     /** Problems beside a chain that is itself good. */
-    private const WAITING = [self::WAITING_REFUSED, self::WAITING_TOO_LONG];
+    public const WAITING = [self::WAITING_REFUSED, self::WAITING_TOO_LONG];
+
+    /**
+     * From the least serious to the most. What is not listed is a chain that does not agree with itself, and comes between
+     * the two parts. A report names everything that was found, so this only decides what is said first.
+     */
+    private const LESS = [
+        // Perhaps nothing but a key that is no longer listed.
+        self::NOT_VERIFIABLE,
+        self::WAITING_TOO_LONG,
+        self::WAITING_REFUSED,
+        self::MOVED,
+        // Often a restored backup.
+        self::ERASURE_UNDONE,
+        // Written by a newer version of this package, usually. Its hash is good.
+        self::UNKNOWN_VERSION,
+    ];
+
+    /** A chain that was deleted. What is stored now may be good, and is not the whole of it. */
+    private const MORE = [self::OPENING_MISSING, self::CHAIN_MISSING];
 
     public function __construct(
         private readonly Store $store,
@@ -69,6 +88,18 @@ final class Verifier
         private readonly Clock $clock,
         private readonly Limits $limits,
     ) {}
+
+    public static function seriousness(string $problem): int
+    {
+        $less = array_search($problem, self::LESS, true);
+        $more = array_search($problem, self::MORE, true);
+
+        return match (true) {
+            $less !== false => $less,
+            $more !== false => count(self::LESS) + 1 + $more,
+            default => count(self::LESS),
+        };
+    }
 
     /**
      * Every chain there is, and every chain the platform chain says was opened.
@@ -122,7 +153,10 @@ final class Verifier
                 break;
             } catch (MovedDuringRun) {
                 if ($try > $this->limits->verifyRestarts) {
-                    return new VerificationReport($chain)->failed(self::MOVED, null);
+                    // Nothing can be said about its entries. What is beside them is still looked at.
+                    $report = new VerificationReport($chain)->failed(self::MOVED, null);
+                    $report->full = false;
+                    break;
                 }
             }
         }
@@ -137,9 +171,9 @@ final class Verifier
             // Never opened, and nothing of it stored: rows in the inbox are all there is.
             if ($times === 0 && $chain !== Chains::PLATFORM && $this->store->lastSeq($chain) === 0 && $this->store->strayPersonal($chain, 0, 0) === null
                 && ($report->waiting > 0 || $this->store->refused($chain, null, 1) !== [])) {
-                [$report->ok, $report->problem] = [true, null];
+                $report->forget();
             }
-        } elseif ($report->ok && $times !== 1) {
+        } elseif ($times !== 1) {
             // Opened twice is a chain that was deleted and started again.
             $report->failed($times === 0 ? self::OPENING_MISSING : self::CHAIN_MISSING, null);
         }
@@ -159,13 +193,11 @@ final class Verifier
                 break;
             }
         }
-        if (! $report->ok) {
-            return;
-        }
         $longest = Text::time($this->clock->now()->sub(new DateInterval("PT{$this->limits->waitingMinutes}M")));
         if ($report->refused !== []) {
             $report->failed(self::WAITING_REFUSED, null);
-        } elseif ($report->oldestWaiting !== null && $report->oldestWaiting < $longest) {
+        }
+        if ($report->oldestWaiting !== null && $report->oldestWaiting < $longest) {
             $report->failed(self::WAITING_TOO_LONG, null);
         }
     }
@@ -219,7 +251,6 @@ final class Verifier
         $gone = Erasures::read($this->store, $chain, $base, $head->seq, $this->limits->verifyPage);
         $erasures = [];
         $lastSealed = '';
-        $unproven = null;
         for ($after = $base; $after < $head->seq; $after = $base) {
             $rows = $this->store->page($chain, $after, min($this->limits->verifyPage, $head->seq - $after));
             if ($rows === []) {
@@ -241,21 +272,36 @@ final class Verifier
                     Entry::hash($previous, (string) $row['body']) !== $row['hash'] => self::HASH_MISMATCH,
                     default => null,
                 };
-                if ($problem === null) {
-                    $body = Entry::known((string) $row['body']);
-                    $problem = $body === null ? self::UNKNOWN_VERSION : ($this->columnProblem($row, $body)
+                $body = $problem === null ? Entry::known((string) $row['body']) : null;
+                if ($body !== null) {
+                    $problem = ($this->columnProblem($row, $body)
                         ?? (($twice[$seq] ?? false) ? self::PERSONAL_MISMATCH : null)
                         ?? $this->personalProblem($chain, $seq, $body, $personal[$seq] ?? [], $head->seq, $gone, $erasures, $report));
                 }
-                if ($problem !== null) {
+                if ($problem !== null && $problem !== self::ERASURE_UNDONE) {
                     return $this->unlessMoved($head, $report->failed($problem, $seq));
                 }
-                $report->clockWentBack += $body->sealedAt < $lastSealed ? 1 : 0;
-                $lastSealed = $body->sealedAt;
-                $unproven ??= $this->keys->entryIsValid($chain, $seq, (string) $row['hash'], (string) ($row['mac'] ?? '')) ? null : $seq;
-                $report->checked++;
+                // These say nothing about the entries after this one, so the walk goes on: something worse may follow.
+                $milder = array_filter([
+                    $problem,
+                    $body === null ? self::UNKNOWN_VERSION : null,
+                    $this->keys->entryIsValid($chain, $seq, (string) $row['hash'], (string) ($row['mac'] ?? '')) ? null : self::NOT_VERIFIABLE,
+                ]);
+                foreach ($milder as $found) {
+                    if (! in_array($found, array_column($report->problems, 'problem'), true)) {
+                        $report->failed($found, $seq);
+                    }
+                }
+                if ($body !== null) {
+                    $report->clockWentBack += $body->sealedAt < $lastSealed ? 1 : 0;
+                    $lastSealed = $body->sealedAt;
+                }
                 [$base, $previous] = [$seq, (string) $row['hash']];
-                [$report->headSeq, $report->headHash] = [$base, $previous];
+                if ($report->ok) {
+                    // The next short run starts here, so never after a problem.
+                    $report->checked++;
+                    [$report->headSeq, $report->headHash] = [$base, $previous];
+                }
             }
         }
 
@@ -270,8 +316,7 @@ final class Verifier
             return $this->unlessMoved($head, $report->failed(self::PERSONAL_MISMATCH, $stray));
         }
 
-        // Last, so that it hides nothing worse.
-        return $unproven === null ? $report : $report->failed(self::NOT_VERIFIABLE, $unproven);
+        return $report;
     }
 
     /** @param array<string, mixed> $row */
@@ -296,6 +341,7 @@ final class Verifier
     private function personalProblem(string $chain, int $seq, stdClass $body, array $rows, int $end, Erasures $gone, array &$erasures, VerificationReport $report): ?string
     {
         $digests = Entry::digests($body);
+        $undone = null;
         foreach ($digests as $slot => $digest) {
             $row = $rows[$slot] ?? null;
             if ($row === null) {
@@ -314,17 +360,22 @@ final class Verifier
 
                 continue;
             }
-            if ($gone->cover(PersonalValue::group($slot), $seq)) {
-                return self::ERASURE_UNDONE;
+            if ($row['salt'] === null || $row['entry_id'] !== $body->id
+                || ! hash_equals($digest, PersonalValue::digest($slot, (string) $row['value'], (string) $row['salt']))) {
+                return self::PERSONAL_MISMATCH;
             }
-            if ($row['salt'] === null || $row['erased_by'] !== null || $row['entry_id'] !== $body->id
-                || ! hash_equals($digest, PersonalValue::digest($slot, (string) $row['value'], (string) $row['salt']))
-                || $this->owner($body, $slot, $rows) !== [$row['person_type'], $row['person_id']]) {
+            if ($gone->cover(PersonalValue::group($slot), $seq)) {
+                // The value that names its owner may still be erased, so that is not compared.
+                $undone = self::ERASURE_UNDONE;
+
+                continue;
+            }
+            if ($row['erased_by'] !== null || $this->owner($body, $slot, $rows) !== [$row['person_type'], $row['person_id']]) {
                 return self::PERSONAL_MISMATCH;
             }
         }
 
-        return array_diff_key($rows, $digests) === [] ? null : self::PERSONAL_MISMATCH;
+        return array_diff_key($rows, $digests) === [] ? $undone : self::PERSONAL_MISMATCH;
     }
 
     /**
@@ -388,7 +439,7 @@ final class Verifier
         }
         $now = Text::time($this->clock->now());
         $fullAt = $before !== null && $this->keys->stateIsValid($report->chain, $before) ? $before->fullAt : null;
-        $state = new VerifiedState($report->headSeq, $report->headHash, $now, $report->full && ($report->ok || in_array($report->problem, self::WAITING, true)) ? $now : $fullAt, $report->problem, $report->problemSeq);
+        $state = new VerifiedState($report->headSeq, $report->headHash, $now, $report->full && $report->chainIsGood() ? $now : $fullAt, $report->problem, $report->problemSeq);
         $this->store->saveVerified($report->chain, $state->withMac($this->keys->state($report->chain, $state)));
     }
 }

@@ -167,7 +167,7 @@ final class DatabaseStore implements Store
 
     public function inboxRow(int $position): ?array
     {
-        $row = $this->table(self::INBOX)->where('position', $position)->first();
+        $row = $this->current($this->table(self::INBOX)->where('position', $position))->first();
 
         return $row === null ? null : (array) $row;
     }

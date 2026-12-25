@@ -100,7 +100,8 @@ final class Redactor
         foreach (array_map(strval(...), array_keys($left)) as $path) {
             // Under a redacted key there is nothing left to belong to anybody.
             if (! array_any($paths, static fn (string $gone): bool => $path === $gone || str_starts_with($path, $gone.'.'))) {
-                throw new AuditRefused('The payload has no value of its own at ['.(self::looksSecret($path) ? self::REDACTED : Text::shown($path)).'], so nobody can be named as its owner. A value under a personal key, such as `address`, is kept whole: name the owner of that.');
+                throw new AuditRefused('The payload has no value of its own at ['.self::shown($path).'], so nobody can be named as its owner. A value under a personal key, such as `address`, is kept whole: name the owner of that. '
+                    ."A dot joins keys; a dot that is part of a key has a backslash before it: 'guest\\.note' is the key `guest.note`.");
             }
         }
         sort($paths, SORT_STRING);
@@ -285,6 +286,12 @@ final class Redactor
         }
 
         return $list ? array_values($out) : (object) $out;
+    }
+
+    /** A path as a message may show it. */
+    public static function shown(#[\SensitiveParameter] string $path): string
+    {
+        return self::looksSecret($path) ? self::REDACTED : Text::shown($path);
     }
 
     /** Keys joined with dots; a dot or a backslash inside a key gets a backslash before it. */

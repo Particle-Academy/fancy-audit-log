@@ -167,3 +167,40 @@ it('refuses nothing when somebody else sealed the first entry a moment ago', fun
     expect($armed)->toBeFalse()->and(auditEvents())->toBe(['n.1'])->and(TestApp::$reported->all)->toBe([])
         ->and(array_filter(auditProblems()))->toBe([]);
 });
+
+it('records nothing about a row that somebody else dealt with a moment ago', function (bool $good, bool $delete): void {
+    auditApp();
+    AuditLog::audit('n.1');
+    if ($good) {
+        leaveWaiting(fn () => AuditLog::audit('n.2'));
+        DB::table('audit_log_inbox')->update(['refused' => 'not_ours']);
+    } else {
+        unreadable(['refused' => 'not_ours']);
+    }
+    $row = (string) DB::table('audit_log_inbox')->value('position');
+    $armed = true;
+    // The other run comes right after this one read the row.
+    DB::listen(function (QueryExecuted $q) use (&$armed, $row): void {
+        if ($armed && str_starts_with($q->sql, 'select') && str_contains($q->sql, 'audit_log_inbox') && ! str_contains($q->sql, 'order by')) {
+            $armed = false;
+            auditCommand(RESOLVE, ['row' => $row, '--delete' => true]);
+        }
+    });
+    [$code, $text] = auditCommand(RESOLVE, ['row' => $row] + ($delete ? ['--delete' => true] : []));
+
+    expect($armed)->toBeFalse()->and($code)->toBe(1)->and($text)->toContain('somebody else')
+        ->and(auditEvents())->toBe($good ? ['n.1', 'n.2'] : ['n.1'])
+        ->and(DB::table('audit_log_entries')->where('event', 'audit_log.waiting_refused')->count())->toBe($good ? 0 : 1)
+        ->and(auditCommand(VerifyCommand::class)[0])->toBe(0);
+})->with(['good row' => [true], 'bad row' => [false]])->with(['deleting' => [true], 'keeping' => [false]]);
+
+it('records a decision about a row once', function (): void {
+    auditApp();
+    AuditLog::audit('n.1');
+    $row = (string) unreadable(['refused' => 'not_ours']);
+    expect(auditCommand(RESOLVE, ['row' => $row])[0])->toBe(0)->and(auditCommand(RESOLVE, ['row' => $row])[0])->toBe(0)
+        ->and(DB::table('audit_log_entries')->where('event', 'audit_log.waiting_refused')->count())->toBe(1);
+    auditCommand(RESOLVE, ['row' => $row, '--delete' => true]);
+    expect(DB::table('audit_log_entries')->where('event', 'audit_log.waiting_refused')->count())->toBe(2)
+        ->and(DB::table('audit_log_inbox')->count())->toBe(0);
+});

@@ -21,9 +21,11 @@ use FancyAuditLog\Erasure;
 use FancyAuditLog\HeadKeys;
 use FancyAuditLog\InvalidAuditConfiguration;
 use FancyAuditLog\Outcome;
+use FancyAuditLog\Owners;
 use FancyAuditLog\PersonalValue;
 use FancyAuditLog\Reader;
 use FancyAuditLog\RedactionRuleFailed;
+use FancyAuditLog\Redactor;
 use FancyAuditLog\StoreFailed;
 use FancyAuditLog\Subject;
 use FancyAuditLog\TenantResolver;
@@ -108,7 +110,10 @@ final class AuditLogManager
         };
 
         // A correction of a correction is one more correction of the original.
-        return $this->record(Act::Correction, $fields->event, $subject, $payload, Outcome::Succeeded, corrects: $fields->corrects ?? $entryId, chain: $chain, whose: $whose);
+        $first = $fields->corrects ?? $entryId;
+        $owned = StoreFailed::guard('looking for the entry to correct', fn (): array => $this->ownedPaths($chain, $first, $fields));
+
+        return $this->record(Act::Correction, $fields->event, $subject, $payload, Outcome::Succeeded, corrects: $first, chain: $chain, whose: $whose, owned: $owned);
     }
 
     /** Starts a read of one tenant. */
@@ -158,6 +163,7 @@ final class AuditLogManager
     /**
      * @param  array<array-key, mixed>  $payload
      * @param  array<array-key, Subject|Model>  $whose
+     * @param  list<string>  $owned  paths whose values belonged to a named person in the entry that is corrected
      */
     private function record(
         Act $act,
@@ -172,6 +178,7 @@ final class AuditLogManager
         ?string $onRollback = null,
         ?string $onFailure = null,
         #[\SensitiveParameter] array $whose = [],
+        array $owned = [],
     ): ?string {
         $onRollback ??= $this->settings->onRollback($event);
         $onFailure ??= $this->settings->onFailure($event);
@@ -180,7 +187,12 @@ final class AuditLogManager
             $this->writer->assertPossible($event, $onRollback, $onFailure);
             $draft = $this->builder->build($id, $chain ?? $this->chain(), $act, $event, $this->people->subject($subject), $payload, Outcome::of($outcome),
                 $actor ?? $this->actor(), $this->network->current(), $this->clock->now(), $approval, $corrects,
-                array_map(fn (Subject|Model $person): Subject => $this->people->subject($person) ?? throw new AuditRefused('The owner of a payload value is of a kind this log cannot name. See fancy-audit-log.person_types.'), $whose));
+                array_map(fn (mixed $person): mixed => $person instanceof Subject || $person instanceof Model
+                    ? $this->people->subject($person) ?? throw new AuditRefused('The owner of a payload value is of a kind this log cannot name. See fancy-audit-log.person_types.') : $person, $whose));
+            $lost = Owners::lost($draft->fields, $owned);
+            if ($lost !== null) {
+                throw new AuditRefused('The value at ['.Redactor::shown($lost).'] was recorded as belonging to a person. Say whose the new one is: name its owner in `whose`.');
+            }
             if ($draft->ruleFailure !== null) {
                 $this->reporter->trouble(new RedactionRuleFailed("The redaction rule threw {$draft->ruleFailure}, so the payload of audit entry {$id} was replaced."));
             }
@@ -231,6 +243,23 @@ final class AuditLogManager
 
             return Chains::UNASSIGNED;
         }
+    }
+
+    /**
+     * The payload paths that had a named owner in an entry, in the one it corrects, or in any other correction of that.
+     *
+     * @return list<string>
+     */
+    private function ownedPaths(string $chain, string $first, object $fields): array
+    {
+        $owned = Owners::paths($fields);
+        foreach ([$first, ...$this->store->correctionsOf($chain, $first, PHP_INT_MAX)] as $id) {
+            $row = $this->store->find($chain, $id);
+            $body = $row === null ? null : Entry::known((string) $row['body']);
+            $owned = [...$owned, ...($body === null ? [] : Owners::paths($body))];
+        }
+
+        return array_values(array_unique($owned));
     }
 
     /**
