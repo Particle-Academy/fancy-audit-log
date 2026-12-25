@@ -1,0 +1,25 @@
+{
+    "$schema": "../../../schema/suite-manifest.schema.json",
+    "suite": "audit/personal",
+    "title": "The salted digest that stands for a personal value",
+    "since": "0.70.0",
+    "caseFormat": "table",
+    "cases": "cases.json",
+    "contract": {
+        "summary": "digest = HMAC-SHA256(key = the 32 salt bytes, message = slot + LF + canonical JSON of the value), lowercase hex. Slots: actor, onBehalfOf, subject, ip, userAgent, payload:<path>. In a path, keys are joined with dots; a dot or a backslash inside a key is preceded by a backslash.",
+        "functions": {
+            "digest": "{slot, value (JSON text), salt (hex)} -> hex"
+        },
+        "reference": "authored",
+        "referenceNote": "Authored from the fancy-audit-log/1 contract. Bodies are typed out; hashes and HMACs were computed by the Python standard library from the typed text, never by an implementation.",
+        "implementations": [
+            {
+                "language": "php",
+                "package": "particle-academy/fancy-audit-log"
+            }
+        ]
+    },
+    "notes": [
+        "Every digest in this table is different on purpose."
+    ]
+}

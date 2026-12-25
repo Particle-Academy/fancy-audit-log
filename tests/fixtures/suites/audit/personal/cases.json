@@ -1,0 +1,158 @@
+{
+    "$schema": "../../../schema/case-table.schema.json",
+    "suite": "audit/personal",
+    "cases": [
+        {
+            "id": "0001-actor",
+            "title": "the person behind the actor",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "actor",
+                "value": "{\"id\":\"7\",\"name\":\"Ada Example\",\"type\":\"user\"}",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "d1e3b5122420ff512448305a814c91c467d94dc20327a01d81791f969a1884fd"
+        },
+        {
+            "id": "0002-on-behalf-of",
+            "title": "the same person behind onBehalfOf has another digest",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "onBehalfOf",
+                "value": "{\"id\":\"7\",\"name\":\"Ada Example\",\"type\":\"user\"}",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "9e5eeb288906af7de18440b8ba00ea67350c2d5b84d85ede5e84fce8ca1cbf99"
+        },
+        {
+            "id": "0003-subject",
+            "title": "a person as the subject",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "subject",
+                "value": "{\"id\":\"9\",\"type\":\"user\"}",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "a73c795f64e007c74867137e9d8eeec0945293dedab9ec86d4aa14fb355e718d"
+        },
+        {
+            "id": "0004-ip",
+            "title": "an IPv4 address",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "ip",
+                "value": "\"203.0.113.7\"",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "34a6009d91050737846fd506100f0f80a45376c5be4610196498045d74f6c167"
+        },
+        {
+            "id": "0005-ip-other-salt",
+            "title": "the same address under another salt",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "ip",
+                "value": "\"203.0.113.7\"",
+                "salt": "0202020202020202020202020202020202020202020202020202020202020202"
+            },
+            "expected": "9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196",
+            "notes": "Equal values must not have equal digests."
+        },
+        {
+            "id": "0006-ip-in-user-agent",
+            "title": "the same address moved to the user agent slot",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "userAgent",
+                "value": "\"203.0.113.7\"",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "832384b65878be69db15cba17cfadc78697a1a43f8376adb094147197032848e",
+            "notes": "The slot is part of the message, so a value cannot be moved."
+        },
+        {
+            "id": "0007-ipv6",
+            "title": "an IPv6 address",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "ip",
+                "value": "\"2001:db8::1\"",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "a21e01f3cbc043c407b935a1940ed1dbe2c6cafcc645a864cd4df7cad84395cd"
+        },
+        {
+            "id": "0008-payload",
+            "title": "a payload value, by its path",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "payload:customer.email",
+                "value": "\"ada@example.com\"",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "d41066eb24f8add86c83a51812511873007aae2f83aeba515b926a81f0fe08e3"
+        },
+        {
+            "id": "0009-payload-object",
+            "title": "a payload object is digested as canonical JSON",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "payload:address",
+                "value": "{\"town\":\"Example\",\"line\":[\"1 Test Street\"]}",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "526754f284c7b0735ba1cc3046c17062a4b94b11b156c5f89b7157c8f46cec4f"
+        },
+        {
+            "id": "0010-non-latin",
+            "title": "text outside Latin is UTF-8, not escaped",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "digest",
+            "input": {
+                "slot": "payload:name",
+                "value": "\"\\u1019\\u103c\\u1014\\u103a\"",
+                "salt": "0101010101010101010101010101010101010101010101010101010101010101"
+            },
+            "expected": "4af7c7c2e9b81bb2db4d5a6e4e9374406850ee1e301e82ad3468a4d336d0568c"
+        }
+    ]
+}

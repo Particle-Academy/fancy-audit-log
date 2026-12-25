@@ -1,0 +1,25 @@
+{
+    "$schema": "../../../schema/suite-manifest.schema.json",
+    "suite": "audit/redact",
+    "title": "Redaction, personal keys and size limits",
+    "since": "0.70.0",
+    "caseFormat": "table",
+    "cases": "cases.json",
+    "contract": {
+        "summary": "Order: normalise, redact, measure, take personal values out. A key is compared in lower case with everything but a-z and 0-9 removed, and is secret if it CONTAINS a listed word. A string that contains a known secret shape is replaced whole, under any key. Default limits: 8192 bytes, 8 levels, 100 members in total, 2048 characters in one string.",
+        "functions": {
+            "redact": "{payload (JSON text), notSecret} -> {payload (canonical JSON text), redacted (sorted paths), personal (canonical JSON text by path)}"
+        },
+        "reference": "authored",
+        "referenceNote": "Authored from the fancy-audit-log/1 contract. Bodies are typed out; hashes and HMACs were computed by the Python standard library from the typed text, never by an implementation.",
+        "implementations": [
+            {
+                "language": "php",
+                "package": "particle-academy/fancy-audit-log"
+            }
+        ]
+    },
+    "notes": [
+        "Invalid UTF-8 cannot be written in JSON, so it is tested natively."
+    ]
+}

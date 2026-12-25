@@ -1,0 +1,25 @@
+{
+    "$schema": "../../../schema/suite-manifest.schema.json",
+    "suite": "audit/verify",
+    "title": "Checking stored chains, and naming the first problem in each",
+    "since": "0.70.0",
+    "caseFormat": "table",
+    "cases": "cases.json",
+    "contract": {
+        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash). A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
+        "functions": {
+            "verify": "{key (hex app key), chains, entries, personal} -> [{chain, ok, checked, problem, seq}]"
+        },
+        "reference": "authored",
+        "referenceNote": "Authored from the fancy-audit-log/1 contract. Bodies are typed out; hashes and HMACs were computed by the Python standard library from the typed text, never by an implementation.",
+        "implementations": [
+            {
+                "language": "php",
+                "package": "particle-academy/fancy-audit-log"
+            }
+        ]
+    },
+    "notes": [
+        "checked counts the rows that passed before the problem."
+    ]
+}

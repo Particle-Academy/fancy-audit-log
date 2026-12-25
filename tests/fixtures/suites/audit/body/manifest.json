@@ -1,0 +1,25 @@
+{
+    "$schema": "../../../schema/suite-manifest.schema.json",
+    "suite": "audit/body",
+    "title": "The hashed body of an audit entry, and its chain hash",
+    "since": "0.70.0",
+    "caseFormat": "table",
+    "cases": "cases.json",
+    "contract": {
+        "summary": "Contract fancy-audit-log/1. The body is canonical JSON (UTF-8 byte-sorted keys, no whitespace, nothing escaped that need not be, no floats); hash = sha256(previous + LF + body). The person behind actor, onBehalfOf or subject, an IP, a user agent and a personal payload value appear only as digests.",
+        "functions": {
+            "body": "{id, chain, seq, previous, at, sealedAt, act, event, outcome, actor, onBehalfOf, subject, personTypes, network, payload (JSON text), approval, corrects, salts (hex by slot)} -> {body, hash}"
+        },
+        "reference": "authored",
+        "referenceNote": "Authored from the fancy-audit-log/1 contract. Bodies are typed out; hashes and HMACs were computed by the Python standard library from the typed text, never by an implementation.",
+        "implementations": [
+            {
+                "language": "php",
+                "package": "particle-academy/fancy-audit-log"
+            }
+        ]
+    },
+    "notes": [
+        "payload is JSON text so that {\"0\": x} and [x], and {} and [], stay apart in every loader."
+    ]
+}

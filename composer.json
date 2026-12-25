@@ -1,0 +1,80 @@
+{
+    "name": "particle-academy/fancy-audit-log",
+    "description": "An append-only record of security and business events for PHP and Laravel: who did what, to what, for which tenant. One hash chain per tenant, erasable personal values, redaction, scheduled verification, pruning, and reads that are refused until a policy is set.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "audit-log",
+        "audit-trail",
+        "hash-chain",
+        "security",
+        "gdpr",
+        "multi-tenant",
+        "laravel",
+        "particle-academy"
+    ],
+    "homepage": "https://github.com/Particle-Academy/fancy-audit-log",
+    "support": {
+        "issues": "https://github.com/Particle-Academy/fancy-audit-log/issues",
+        "source": "https://github.com/Particle-Academy/fancy-audit-log"
+    },
+    "authors": [
+        {
+            "name": "Particle Academy",
+            "homepage": "https://github.com/Particle-Academy"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "particle-academy/fancy-hash-chain": ">=0.1.0 <2.0"
+    },
+    "require-dev": {
+        "laravel/framework": "^13.30",
+        "particle-academy/fancy-compliance": "^0.1.2",
+        "particle-academy/fancy-conformance": ">=0.68.0 <1.0",
+        "pestphp/pest": "^5.0"
+    },
+    "conflict": {
+        "laravel/framework": "<13.0",
+        "illuminate/support": "<13.0"
+    },
+    "suggest": {
+        "illuminate/support": "For the Laravel bridge: tables, facade, commands, listeners. Laravel ^13.0. The plain core needs none of it.",
+        "particle-academy/fancy-compliance": "Personal values in the log are exported and erased with the rest of a person's data.",
+        "particle-academy/fancy-passkeys": "Passkey sign-ins, registrations and clone warnings can be recorded by the optional listener."
+    },
+    "autoload": {
+        "psr-4": {
+            "FancyAuditLog\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FancyAuditLog\\Tests\\": "tests/",
+            "FancyPasskeys\\": "tests/Stubs/FancyPasskeys/"
+        }
+    },
+    "scripts": {
+        "test": "pest --fail-on-warning --fail-on-risky --fail-on-deprecation --fail-on-notice"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "FancyAuditLog\\Laravel\\AuditLogServiceProvider"
+            ],
+            "aliases": {
+                "AuditLog": "FancyAuditLog\\Laravel\\AuditLog"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

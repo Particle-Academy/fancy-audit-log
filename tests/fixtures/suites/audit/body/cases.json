@@ -1,0 +1,790 @@
+{
+    "$schema": "../../../schema/case-table.schema.json",
+    "suite": "audit/body",
+    "cases": [
+        {
+            "id": "0001-smallest",
+            "title": "the smallest entry: a named job, no subject, empty payload is an empty object",
+            "since": "0.70.0",
+            "tags": [
+                "control"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "732c7e44dc98d150c921260a674da8130bf373190670913ba9bcf1f46996cf85"
+            }
+        },
+        {
+            "id": "0002-every-field",
+            "title": "every field filled",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 18,
+                "previous": "abababababababababababababababababababababababababababababababab",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "correction",
+                "event": "invoice.voided",
+                "outcome": "failed",
+                "actor": {
+                    "kind": "person",
+                    "type": "user",
+                    "id": "7",
+                    "name": "Ada Example"
+                },
+                "onBehalfOf": null,
+                "subject": {
+                    "type": "user",
+                    "id": "9"
+                },
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "recorded",
+                        "value": "203.0.113.7"
+                    },
+                    "userAgent": {
+                        "state": "recorded",
+                        "value": "Example/1.0"
+                    }
+                },
+                "payload": "{\"reason\":\"Duplicate\",\"email\":\"grace@example.com\",\"card\":{\"apiKey\":\"abc\"}}",
+                "approval": {
+                    "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "status": "verified",
+                    "reason": null
+                },
+                "corrects": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "salts": {
+                    "actor": "0101010101010101010101010101010101010101010101010101010101010101",
+                    "subject": "0202020202020202020202020202020202020202020202020202020202020202",
+                    "ip": "0303030303030303030303030303030303030303030303030303030303030303",
+                    "userAgent": "0404040404040404040404040404040404040404040404040404040404040404",
+                    "payload:email": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+            },
+            "expected": {
+                "body": "{\"act\":\"correction\",\"actor\":{\"digest\":\"d1e3b5122420ff512448305a814c91c467d94dc20327a01d81791f969a1884fd\",\"id\":null,\"kind\":\"person\"},\"approval\":{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"reason\":null,\"status\":\"verified\"},\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":\"e1e8687f6b33742ffe2a8772f9e40a55d553b33e80c2fcec0372fc7b6e0d0bf4\",\"state\":\"recorded\"}},\"onBehalfOf\":null,\"outcome\":\"failed\",\"payload\":{\"card\":{\"apiKey\":\"[redacted]\"},\"email\":\"[personal]\",\"reason\":\"Duplicate\"},\"payloadPersonal\":{\"email\":\"39638df100177f17d6345a9dc499b5e6e5cd3d4ab073a9815c60c7a0405d099e\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[\"card.apiKey\"],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":18,\"subject\":{\"digest\":\"7b02e11115dd7d20ee7e60081f971c42a389d3916f3a75593bbaf1a2f108f629\",\"id\":null,\"type\":\"user\"},\"v\":1}",
+                "hash": "bf20e3700c5b359d795723b9e3b92befab753226ec2ecf57ad564df7faa2f654"
+            }
+        },
+        {
+            "id": "0003-actor-person",
+            "title": "a person is a digest; the id is not in the body",
+            "since": "0.70.0",
+            "tags": [
+                "actor"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "person",
+                    "type": "user",
+                    "id": "7",
+                    "name": null
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {
+                    "actor": "0101010101010101010101010101010101010101010101010101010101010101"
+                }
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"1d7d603d80d31b8b64a833c9c5ec59ab2845aa01dfb456232731948c19335d20\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "851fcfedcb68c9a1197b3f7544a08966fdb0cea529ab02ddc17baad2f6f7952b"
+            }
+        },
+        {
+            "id": "0004-actor-unknown",
+            "title": "nobody could be named",
+            "since": "0.70.0",
+            "tags": [
+                "actor"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "unknown"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":null,\"kind\":\"unknown\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "a4f8c77c16746129a0dd3d68329a96d9c35f2652736d7180413de0a0d0135089"
+            }
+        },
+        {
+            "id": "0005-actor-resolver-failed",
+            "title": "the resolver threw, so the reason is recorded",
+            "since": "0.70.0",
+            "tags": [
+                "actor"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "unknown",
+                    "reason": "resolver_failed"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":null,\"kind\":\"unknown\",\"reason\":\"resolver_failed\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "0696231d59d15e37f65eb3d808dc60021014d95fc22fc7eb454f257d78fdc358"
+            }
+        },
+        {
+            "id": "0006-agent-for-person",
+            "title": "an agent in clear, the person it acts for as a digest",
+            "since": "0.70.0",
+            "tags": [
+                "actor"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "agent",
+                    "id": "agent-3"
+                },
+                "onBehalfOf": {
+                    "kind": "person",
+                    "type": "user",
+                    "id": "7",
+                    "name": null
+                },
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {
+                    "onBehalfOf": "0606060606060606060606060606060606060606060606060606060606060606"
+                }
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"agent-3\",\"kind\":\"agent\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":{\"digest\":\"094f0205a6ebabc336c29fbfaea4d49aca789d0da3d0a8793fbbad1cc64c57b3\",\"id\":null,\"kind\":\"person\"},\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "4c4bef95aa24dde4c2986672eeb1824142d26fc9e58f3474dd47cf7d5982e6dd"
+            }
+        },
+        {
+            "id": "0007-agent-for-account",
+            "title": "an agent acting for an account, which is not a person",
+            "since": "0.70.0",
+            "tags": [
+                "actor"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "agent",
+                    "id": "agent-3"
+                },
+                "onBehalfOf": {
+                    "kind": "account",
+                    "id": "acme"
+                },
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"agent-3\",\"kind\":\"agent\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":{\"digest\":null,\"id\":\"acme\",\"kind\":\"account\"},\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "ec94a3b1f0fdf6e1448cf51e96b3e4431312fae1da8073bb8fd614f0a9921901"
+            }
+        },
+        {
+            "id": "0008-agent-for-unknown",
+            "title": "an agent whose resolver names nobody acts for unknown, not for null",
+            "since": "0.70.0",
+            "tags": [
+                "actor"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "agent",
+                    "id": "agent-3"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"agent-3\",\"kind\":\"agent\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":{\"digest\":null,\"id\":null,\"kind\":\"unknown\"},\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "a00c4bd0f0ba545d27e618fd3e884fd5b4401c7129bc80a091b806cffffcb2ee"
+            }
+        },
+        {
+            "id": "0009-network-off",
+            "title": "switched off is not the same fact as no request",
+            "since": "0.70.0",
+            "tags": [
+                "network"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "off",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "off",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"off\"},\"userAgent\":{\"digest\":null,\"state\":\"off\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "75f6d7730d2a1d60492ff1c6a30eafd0863fd0581ff82baf38c571b43119817b"
+            }
+        },
+        {
+            "id": "0010-subject-thing",
+            "title": "a subject that is not a person stays in clear",
+            "since": "0.70.0",
+            "tags": [
+                "control"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": {
+                    "type": "invoice",
+                    "id": "981"
+                },
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":{\"digest\":null,\"id\":\"981\",\"type\":\"invoice\"},\"v\":1}",
+                "hash": "bae3d72b4f223b923c399ea8050ad777f156a4781e2b179ff2c6bc208ba15c17"
+            }
+        },
+        {
+            "id": "0011-hostile-keys",
+            "title": "keys named like body fields are ordinary payload data",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"actor\":\"root\",\"seq\":99,\"hash\":\"x\",\"approval\":\"y\",\"__proto__\":{\"admin\":true},\"0\":\"a\",\"\":\"b\"}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"\":\"b\",\"0\":\"a\",\"__proto__\":{\"admin\":true},\"actor\":\"root\",\"approval\":\"y\",\"hash\":\"x\",\"seq\":99},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "aa4c300eca195b45efa9b206131490620d908caeb07f9857bb3abb6958a68ae4"
+            }
+        },
+        {
+            "id": "0012-numeric-keys",
+            "title": "an object with the keys 0 and 1 is an object; a list is a list; an empty object is not an empty list",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"o\":{\"0\":\"a\",\"1\":\"b\"},\"l\":[\"a\",\"b\"],\"eo\":{},\"el\":[]}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"el\":[],\"eo\":{},\"l\":[\"a\",\"b\"],\"o\":{\"0\":\"a\",\"1\":\"b\"}},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "17d5ee14efc419372857391e3e3a38f3733926d61d4274a7161fb26664301c7f"
+            }
+        },
+        {
+            "id": "0013-hidden-characters",
+            "title": "direction controls, tag characters and line separators are kept and not escaped",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"note\": \"a\\u202eb\\udb40\\udc41c\\u2028d\\ufe0f\"}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"note\":\"a\u202eb\udb40\udc41c\u2028d\ufe0f\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "e05bc3d01a9c5730455ebdad311e1e06b20213016eb3f75172010a7ae0bb0cd3"
+            }
+        },
+        {
+            "id": "0014-nul-in-value",
+            "title": "a NUL in a value is escaped by JSON",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"note\":\"a\\u0000b\"}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"note\":\"a\\u0000b\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "bec336d34871bd4163e7ed0104ad38d1587af0737d310a5d286dadc1f2d70008"
+            }
+        },
+        {
+            "id": "0015-nul-in-key",
+            "title": "a NUL in a key becomes U+FFFD, and two keys that become equal are both kept",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"\\u0000k\":1,\"\\ufffdk\":2}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"\ufffdk\":1,\"\ufffdk~2\":2},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "74d0a291f8b1fe8cf4b90fc0fae6f56852748629a6197ec964e5cea146730f44"
+            }
+        },
+        {
+            "id": "0016-numbers",
+            "title": "a decimal or an integer beyond 2^53 - 1 becomes a string; the largest safe integer does not",
+            "since": "0.70.0",
+            "tags": [
+                "numbers"
+            ],
+            "fn": "body",
+            "input": {
+                "id": "5f0c1e2d3b4a59687766554433221100",
+                "chain": "t:42",
+                "seq": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "at": "2026-12-24T10:15:30.123456Z",
+                "sealedAt": "2026-12-24T10:15:30.140210Z",
+                "act": "action",
+                "event": "invoice.voided",
+                "outcome": "succeeded",
+                "actor": {
+                    "kind": "system",
+                    "id": "nightly-billing"
+                },
+                "onBehalfOf": null,
+                "subject": null,
+                "personTypes": [
+                    "user"
+                ],
+                "network": {
+                    "ip": {
+                        "state": "none",
+                        "value": null
+                    },
+                    "userAgent": {
+                        "state": "none",
+                        "value": null
+                    }
+                },
+                "payload": "{\"a\":1.5,\"b\":9007199254740991,\"c\":9007199254740993,\"d\":-9007199254740992,\"e\":0.1,\"f\":1e21,\"g\":1e-7,\"h\":123456.789}",
+                "approval": null,
+                "corrects": null,
+                "salts": {}
+            },
+            "expected": {
+                "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"nightly-billing\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:15:30.123456Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.voided\",\"id\":\"5f0c1e2d3b4a59687766554433221100\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"a\":\"1.5\",\"b\":9007199254740991,\"c\":\"9007199254740993\",\"d\":\"-9007199254740992\",\"e\":\"0.1\",\"f\":\"1e+21\",\"g\":\"1e-7\",\"h\":\"123456.789\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:15:30.140210Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                "hash": "91d48b05b97dbe715a2126ad3ea989e602babcb49d9aafe9ceb29e9e3e89fdac"
+            },
+            "notes": "Decimals are printed as ECMAScript's Number::toString prints them, so a Node port gets the same bytes."
+        }
+    ]
+}
