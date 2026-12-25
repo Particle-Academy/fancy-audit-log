@@ -141,6 +141,11 @@ final class InMemoryStore implements Store
         return array_slice($this->sorted(static fn (array $e): bool => $e['chain'] === $chain && $e['seq'] > $after), 0, $limit);
     }
 
+    public function entriesAt(string $chain, array $seqs): array
+    {
+        return $this->sorted(static fn (array $e): bool => $e['chain'] === $chain && in_array($e['seq'], $seqs, true));
+    }
+
     public function lastSeq(string $chain): int
     {
         return max([0, ...array_column($this->page($chain, 0, PHP_INT_MAX), 'seq')]);

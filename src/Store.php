@@ -65,6 +65,12 @@ interface Store
      */
     public function page(string $chain, int $after, int $limit): array;
 
+    /**
+     * @param  list<int>  $seqs
+     * @return list<array<string, mixed>> exactly these entries, in `seq` order
+     */
+    public function entriesAt(string $chain, array $seqs): array;
+
     /** The highest `seq` stored, whatever the chain row says. */
     public function lastSeq(string $chain): int;
 

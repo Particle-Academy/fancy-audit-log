@@ -14,6 +14,8 @@ final class EntryBuilder
     /** Event names under this belong to the package, so an app cannot fake a pruning entry. */
     public const RESERVED = 'audit_log.';
 
+    private const EVENT_NAME = '/^[A-Za-z0-9][A-Za-z0-9_.:-]*\z/';
+
     /** @var Closure(string): string */
     private readonly Closure $salts;
 
@@ -165,9 +167,15 @@ final class EntryBuilder
         return $actor->reason === null ? $field : $field + ['reason' => $actor->reason];
     }
 
+    /** The event name for a message, when it is one. Anything else could be a value put in the wrong place. */
+    public static function nameable(string $event): string
+    {
+        return preg_match(self::EVENT_NAME, $event) === 1 && strlen($event) <= 191 && ! Redactor::looksSecret($event) ? $event : 'not an event name';
+    }
+
     private function assertEvent(string $event, Act $act): void
     {
-        if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_.:-]*\z/', $event) !== 1 || strlen($event) > $this->limits->event) {
+        if (preg_match(self::EVENT_NAME, $event) !== 1 || Redactor::looksSecret($event) || strlen($event) > $this->limits->event) {
             throw new AuditRefused("An event name is 1 to {$this->limits->event} letters, digits, dots, dashes, colons or underscores, such as invoice.voided.");
         }
         if ($act !== Act::Maintenance && str_starts_with(strtolower($event), self::RESERVED)) {

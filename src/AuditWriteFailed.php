@@ -19,7 +19,7 @@ final class AuditWriteFailed extends AuditException
 
     public static function because(string $entryId, string $event, Throwable $cause): self
     {
-        return new self($entryId, $event, self::describe($cause));
+        return new self($entryId, $event, $cause instanceof AuditRefused ? rtrim($cause->getMessage(), '.') : self::describe($cause));
     }
 
     /** The class and the SQL state. Never the message: a query exception's message holds the values. */
