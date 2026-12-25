@@ -8,7 +8,7 @@ use Closure;
 use DateTimeInterface;
 use DateTimeImmutable;
 
-/** A read that the policy has allowed. Immutable: each filter returns a new query, and no filter can widen the chain. */
+/** A read that the policy has allowed. Each filter returns a new query, and no filter can widen the chain. */
 final readonly class AuditQuery
 {
     /**

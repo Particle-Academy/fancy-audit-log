@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to `particle-academy/fancy-audit-log` are recorded here, in
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
+
+**Pre-1.0: breaking changes may land in a MINOR release.** Every one is marked
+BREAKING and says what a consumer must do.
+
+## [Unreleased]
+
+First version.
+
+### Added
+
+- `AuditLog::audit()`, `approve()` and `correct()`: entries with a server-resolved
+  actor, tenant, address and time, in one hash chain per tenant.
+- Two settings per event: whether a failed write stops the action, and whether an
+  entry outlives a rollback.
+- Redaction before the first insert, and a limit on everything an app can send.
+- Personal values beside the chain, `AuditLog::erasePerson()`, and a registrant for
+  `particle-academy/fancy-compliance`.
+- Reads that are refused until an `AuditReadPolicy` is bound.
+- `audit-log:verify` and `audit-log:prune`.
+- Optional listeners for Laravel's sign-in events and for
+  `particle-academy/fancy-passkeys`.

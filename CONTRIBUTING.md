@@ -1,0 +1,81 @@
+# Contributing to particle-academy/fancy-audit-log (PHP)
+
+Notes for anyone, human or agent, working ON this package's code. How to USE the
+package is in [AGENTS.md](./AGENTS.md); what it is, is in [README.md](./README.md).
+`CLAUDE.md` is a symlink to this file, so Claude Code reads these notes when it
+works in this repo.
+
+This file describes **this repository's code**: its invariants and its traps.
+Process rules (release lifecycle, publishing, version policy, backports) live in
+the envelope's `RULES.md` and are never copied here.
+
+## Layout
+
+| Where | What |
+|---|---|
+| `src/EntryBuilder.php` | the only place where a body's fields are decided |
+| `src/Redactor.php` | normalise, redact, measure, then take personal values out |
+| `src/Entry.php` | the stored body, its hash, its columns and its digests |
+| `src/Sealer.php` | gives waiting entries a number and a hash, one chain at a time |
+| `src/Verifier.php`, `src/HeadKeys.php` | the walk, and the keyed check on each chain's end |
+| `src/Pruner.php`, `src/Eraser.php` | the two operations that remove something, each with an entry of its own |
+| `src/Reader.php`, `src/AuditQuery.php`, `src/Presenter.php` | reads, all behind the policy |
+| `src/Store.php`, `src/InMemoryStore.php` | the storage contract, and one for tests |
+| `src/Laravel/` | tables, the two-step write, facade, commands, listeners, registrant |
+
+## Invariants
+
+- **No third-party code.** A new dependency is an approval request, never a
+  `require`.
+- **The body is a contract, `fancy-audit-log/1`.** Any new, renamed or removed
+  key needs a new version, and version 1 must keep verifying. `audit/body` pins it.
+- **Hash the stored text, never a re-encoding of it.** `body` is a text column
+  because a JSON column may reorder keys.
+- **Write the chain row before reading it** (`DatabaseStore::locked()`). On SQLite
+  a transaction that reads first cannot wait for its turn to write. The unique key
+  on `(chain, seq)` is the net under the lock, not a replacement for it.
+- **Never seal inside the app's transaction.** It would hold the tenant's chain
+  until that transaction ends. `Writer` saves to the inbox and seals afterwards.
+- **A tenant's chain is locked first and `platform` second,** always. The other
+  order can deadlock.
+- **A chain whose end fails its keyed check is not appended to,** pruned or erased
+  from. One more entry would write a valid check value over the evidence.
+- **Redaction comes before the first insert,** and the inbox counts as one.
+- **No payload value in any exception, log line or stack trace.** A query
+  exception's message holds the bindings, so only its class and SQL state are
+  used, and it is never attached as the previous exception. The facade's write
+  methods are written out because `__callStatic` cannot mark an argument
+  `#[\SensitiveParameter]`.
+- **Columns are for searching.** Reads show the body, and verification compares
+  every column with it.
+- **An erased value needs an erasure entry that covers that entry and that kind
+  of value.** Anything less lets somebody delete an address and call it an erasure.
+- **Prune only the oldest unbroken run,** with its entry in the same transaction.
+- **A null or empty tenant is refused,** in every read.
+- **Wording.** `ClaimsTest` scans the docs, the config and the source for claims
+  that the log cannot support.
+
+## Tests
+
+`composer test` uses SQLite. The kernel is built by hand
+(`tests/Support/TestApp.php`), without testbench.
+
+- **Conformance** (`tests/fixtures/suites/audit`) is in the format of
+  fancy-conformance, so that it can move there. `generate.py` computes every
+  answer with Python's standard library and never runs this package. If a case
+  fails, the code or the contract is wrong: do not regenerate to make it pass.
+  `python3 tests/fixtures/generate.py --check` finds drift.
+- **PostgreSQL and MySQL:** set `AUDIT_TEST_DRIVER` (`pgsql` or `mysql`), `_HOST`,
+  `_PORT`, `_DATABASE`, `_USERNAME` and `_PASSWORD`. **The tests drop tables,** so
+  they refuse any database not named `fancy_audit_log_test_*`. Create one for the
+  run and drop it afterwards.
+- **`ConcurrencyTest` starts real processes** and allows no retry, so that a
+  missing lock cannot hide behind one.
+- **`tests/Stubs`** copies the shape of two packages that are not installed.
+  fancy-passkeys would bring third-party packages with it. fancy-compliance has no
+  release with data rights yet; when it has one, require it for development and
+  delete its stubs.
+
+## Changelog
+
+Update `CHANGELOG.md` in the same commit as the change.
