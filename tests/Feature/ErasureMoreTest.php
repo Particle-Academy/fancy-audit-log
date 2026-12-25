@@ -15,22 +15,6 @@ use FancyCompliance\DataRights\SubjectKeys;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 
-/** Everything an error tracker would send: messages, causes and arguments. */
-function everythingIn(Throwable $e): string
-{
-    $text = '';
-    for (; $e !== null; $e = $e->getPrevious()) {
-        $text .= $e;
-        foreach ($e->getTrace() as $frame) {
-            foreach ($frame['args'] ?? [] as $arg) {
-                $text .= $arg instanceof Throwable ? $arg->getMessage() : (is_object($arg) ? '' : json_encode($arg, JSON_PARTIAL_OUTPUT_ON_ERROR));
-            }
-        }
-    }
-
-    return $text;
-}
-
 /** Makes the next matching statement fail as a database does: with every value in the message. */
 function breakOn(string $verb, string $table): void
 {

@@ -93,3 +93,31 @@ function auditCommand(string $class, array $input = []): array
 
     return [$code, $output->fetch()];
 }
+
+/** Leaves one real entry waiting, as a crash between the commit and the sealing does. */
+function leaveWaiting(Closure $audit): array
+{
+    DB::beginTransaction();
+    $audit();
+    $row = (array) DB::table('audit_log_inbox')->orderByDesc('position')->first();
+    DB::rollBack();
+    DB::table('audit_log_inbox')->insert($row);
+
+    return $row;
+}
+
+/** Everything an error tracker would send: messages, causes and arguments. */
+function everythingIn(Throwable $e): string
+{
+    $text = '';
+    for (; $e !== null; $e = $e->getPrevious()) {
+        $text .= $e;
+        foreach ($e->getTrace() as $frame) {
+            foreach ($frame['args'] ?? [] as $arg) {
+                $text .= $arg instanceof Throwable ? $arg->getMessage() : (is_object($arg) ? '' : json_encode($arg, JSON_PARTIAL_OUTPUT_ON_ERROR));
+            }
+        }
+    }
+
+    return $text;
+}

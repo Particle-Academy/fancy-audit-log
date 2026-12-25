@@ -46,18 +46,6 @@ function forgedPerson(): array
         ['slot' => 'actor', 'value' => $value, 'salt' => $salt, 'personType' => 'user', 'personId' => '1']];
 }
 
-/** Leaves one real entry waiting, as a crash between the commit and the sealing does. */
-function leaveWaiting(Closure $audit): array
-{
-    DB::beginTransaction();
-    $audit();
-    $row = (array) DB::table('audit_log_inbox')->orderByDesc('position')->first();
-    DB::rollBack();
-    DB::table('audit_log_inbox')->insert($row);
-
-    return $row;
-}
-
 it('does not believe an approval that was put in the inbox', function (): void {
     auditApp();
     AuditLog::audit('n.1');

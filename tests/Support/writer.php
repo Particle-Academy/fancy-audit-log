@@ -31,8 +31,10 @@ for ($waited = 0; ! is_file($go); $waited++) {
 
 $ids = [];
 for ($n = 1; $n <= (int) $entries; $n++) {
-    // A new tenant now and then, so that both writers also race to open its chain.
-    $acting->tenant = $n % 10 === 0 ? "new-{$n}" : '42';
+    // A new tenant now and then: one that every writer races to open, and one of this writer's own.
+    $acting->tenant = match ($n % 10) {
+        0 => "new-{$n}", 5 => "new-{$n}-{$name}", default => '42'
+    };
     $ids[] = $n % 2 === 0
         ? AuditLog::audit("writer.{$name}", payload: ['n' => $n])
         : DB::transaction(function () use ($name, $n): ?string {

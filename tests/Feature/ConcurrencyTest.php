@@ -5,6 +5,12 @@ declare(strict_types=1);
 use FancyAuditLog\Tests\Support\TestApp;
 use Illuminate\Support\Facades\DB;
 
+/** How often MySQL had to end a transaction to undo a deadlock. The other databases do not say so at once. */
+function deadlocks(): int
+{
+    return TestApp::driver() === 'mysql' ? (int) DB::table('information_schema.innodb_metrics')->where('name', 'lock_deadlocks')->value('count') : 0;
+}
+
 it('gives every entry one number when several processes write at once', function (): void {
     [$writers, $entries] = [4, 40];
     $dir = sys_get_temp_dir();
@@ -26,6 +32,7 @@ it('gives every entry one number when several processes write at once', function
         foreach ($running as [, $out, $errors]) {
             expect(fgets($out))->toBe("ready\n", (string) file_get_contents($errors));
         }
+        $deadlocks = deadlocks();
         touch($go);
         $ids = [];
         foreach ($running as [$process, $out, $errors]) {
@@ -37,6 +44,8 @@ it('gives every entry one number when several processes write at once', function
             $ids = [...$ids, ...$said['ids']];
         }
 
+        // A retry hides a deadlock from the app, and not from here.
+        expect(deadlocks())->toBe($deadlocks);
         expect($ids)->toHaveCount($writers * $entries)->not->toContain(null)
             ->and(DB::table('audit_log_inbox')->count())->toBe(0)
             ->and(DB::table('audit_log_entries')->where('event', 'like', 'writer.%')->pluck('id')->all())->toEqualCanonicalizing($ids);
@@ -44,7 +53,7 @@ it('gives every entry one number when several processes write at once', function
             $seqs = array_map(intval(...), DB::table('audit_log_entries')->where('chain', $chain)->orderBy('seq')->pluck('seq')->all());
             expect($seqs)->toBe(range(1, count($seqs)));
         }
-        expect(auditProblems())->toHaveCount(6)->and(array_filter(auditProblems()))->toBe([]);
+        expect(auditProblems())->toHaveCount(6 + 4 * $writers)->and(array_filter(auditProblems()))->toBe([]);
     } finally {
         foreach ($running as [$process, , $errors]) {
             if (is_resource($process)) {
