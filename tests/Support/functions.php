@@ -121,3 +121,14 @@ function everythingIn(Throwable $e): string
 
     return $text;
 }
+
+/** The app starts again with these application keys. */
+function auditKeys(string $current, array $previous): void
+{
+    $line = static fn (string $key): string => 'base64:'.base64_encode($key);
+    config(['app.key' => $line($current), 'app.previous_keys' => array_map($line, $previous)]);
+    foreach (['Keys', 'HeadKeys', 'Inbox', 'InboxDesk', 'Sealer', 'Verifier', 'Eraser', 'Laravel\Writer', 'Laravel\AuditLogManager'] as $class) {
+        app()->forgetInstance("FancyAuditLog\\{$class}");
+    }
+    Illuminate\Support\Facades\Facade::clearResolvedInstances();
+}

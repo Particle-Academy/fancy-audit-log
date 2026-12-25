@@ -10,6 +10,8 @@ use FancyAuditLog\Subject;
 use FancyAuditLog\Tests\Support\TestApp;
 use Illuminate\Container\Container;
 use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Schema;
@@ -124,11 +126,7 @@ it('seals what waited under the previous application key', function (bool $liste
     auditApp();
     AuditLog::audit('n.1');
     $row = leaveWaiting(fn () => AuditLog::audit('n.2'));
-    config(['app.key' => 'base64:'.base64_encode(str_repeat('n', 32)), 'app.previous_keys' => $listed ? ['base64:'.base64_encode(TestApp::KEY)] : []]);
-    foreach (['Keys', 'HeadKeys', 'Inbox', 'Sealer', 'Verifier', 'Eraser', 'Laravel\Writer', 'Laravel\AuditLogManager'] as $class) {
-        app()->forgetInstance("FancyAuditLog\\{$class}");
-    }
-    Facade::clearResolvedInstances();
+    auditKeys(str_repeat('n', 32), $listed ? [TestApp::KEY] : []);
     AuditLog::audit('n.3');
 
     expect(auditEvents())->toBe($listed ? ['n.1', 'n.2', 'n.3'] : ['n.1']);
@@ -160,3 +158,53 @@ it('never stops a sign-in, even when the log itself cannot be made', function ()
 
     expect(TestApp::$reported->all)->toHaveCount(1);
 });
+
+it('puts a row back that an older process refused, once its check is good, and never otherwise', function (bool $changed): void {
+    auditApp();
+    [$old, $new] = [TestApp::KEY, str_repeat('n', 32)];
+    AuditLog::audit('n.1');
+    auditKeys($new, [$old]);
+    leaveWaiting(fn () => AuditLog::audit('n.2'));
+    // A worker that was not restarted knows only the old key.
+    auditKeys($old, []);
+    AuditLog::audit('n.3');
+    expect(auditEvents())->toBe(['n.1', 'n.3']);
+    if ($changed) {
+        DB::table('audit_log_inbox')->update(['saved_at' => '2020-01-01T00:00:00.000000Z']);
+    }
+    auditKeys($new, [$old]);
+    $row = (string) DB::table('audit_log_inbox')->value('position');
+    [$code, $text] = auditCommand(FancyAuditLog\Laravel\Console\ResolveCommand::class, ['row' => $row]);
+
+    expect($code)->toBe(0)->and(auditEvents())->toBe($changed ? ['n.1', 'n.3'] : ['n.1', 'n.3', 'n.2'])
+        ->and(str_contains($text, 'put back and sealed'))->toBe(! $changed)
+        ->and(array_filter(auditProblems()))->toBe([]);
+})->with(['good' => [false], 'changed' => [true]]);
+
+it('records no address when the proxy headers contradict each other', function (): void {
+    auditApp();
+    $request = Request::create('/invoices', 'POST', server: ['REMOTE_ADDR' => '203.0.113.7', 'HTTP_USER_AGENT' => 'Example/1.0',
+        'HTTP_FORWARDED' => 'for=198.51.100.1', 'HTTP_X_FORWARDED_FOR' => '198.51.100.2']);
+    $request->setRouteResolver(static fn (): Route => new Route('POST', '/invoices', static fn () => null));
+    app()->instance('request', $request);
+    Request::setTrustedProxies(['203.0.113.7'], Request::HEADER_FORWARDED | Request::HEADER_X_FORWARDED_FOR);
+    try {
+        AuditLog::audit('n.1');
+        AuditLog::audit('n.2');
+    } finally {
+        Request::setTrustedProxies([], -1);
+    }
+
+    expect(auditEvents())->toBe(['n.1', 'n.2'])
+        ->and(DB::table('audit_log_personal')->pluck('slot')->unique()->values()->all())->toBe(['userAgent'])
+        ->and(TestApp::$reported->all)->toBe([]);
+});
+
+it('never takes two redacted subjects for one', function (string $type): void {
+    $acting = auditApp();
+    $acting->actor = Actor::person('user', 7);
+    $approval = AuditLog::approve('key.revoked', Subject::of($type, 'whsec_planted_one'));
+
+    expect(auditBody(AuditLog::audit('key.revoked', Subject::of($type, 'whsec_planted_two'), approval: $approval))->approval)
+        ->status->toBe('rejected')->reason->toBe('other_subject');
+})->with(['key', 'user']);

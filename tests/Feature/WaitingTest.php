@@ -148,3 +148,22 @@ it('never reads from a replica', function (): void {
         ->and(AuditLog::erasePerson('user', 7)->values)->toBe(2)
         ->and(app(FancyAuditLog\Pruner::class)->prune('t:42', 1)->problem)->toBeNull();
 });
+
+it('refuses nothing when somebody else sealed the first entry a moment ago', function (): void {
+    auditApp();
+    leaveWaiting(fn () => AuditLog::audit('n.1'));
+    $armed = true;
+    DB::listen(function (QueryExecuted $q) use (&$armed): void {
+        if ($armed && str_starts_with($q->sql, 'select') && str_contains($q->sql, 'audit_log_inbox') && str_contains($q->sql, 'order by')) {
+            $armed = false;
+            $mine = app(FancyAuditLog\Sealer::class);
+            app()->forgetInstance(FancyAuditLog\Sealer::class);
+            app(FancyAuditLog\Sealer::class)->seal('t:42');
+            app()->instance(FancyAuditLog\Sealer::class, $mine);
+        }
+    });
+    app(FancyAuditLog\Sealer::class)->seal('t:42');
+
+    expect($armed)->toBeFalse()->and(auditEvents())->toBe(['n.1'])->and(TestApp::$reported->all)->toBe([])
+        ->and(array_filter(auditProblems()))->toBe([]);
+});
