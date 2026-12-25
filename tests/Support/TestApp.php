@@ -39,6 +39,8 @@ final class TestApp
 
     public static ?Reported $reported = null;
 
+    private static ?Application $previous = null;
+
     /**
      * @param  array<string, mixed>  $config  dotted keys merged over the defaults
      * @param  bool  $fresh  false joins tables that are already there, for a second process
@@ -50,7 +52,8 @@ final class TestApp
         if (! is_dir($base.'/config')) {
             mkdir($base.'/config', 0777, true);
         }
-        $app = new Application($base);
+        self::close();
+        $app = self::$previous = new Application($base);
         $app->useConfigPath($base.'/config');
         Container::setInstance($app);
         Facade::clearResolvedInstances();
@@ -93,6 +96,17 @@ final class TestApp
         $app->boot();
 
         return $app;
+    }
+
+    /** Closes the last kernel's connections. A database server allows only so many, and other apps need them too. */
+    public static function close(): void
+    {
+        if (self::$previous?->resolved('db')) {
+            foreach (self::$previous['db']->getConnections() as $connection) {
+                $connection->disconnect();
+            }
+        }
+        self::$previous = null;
     }
 
     /** Our own tables and one of an app's. Only ever in memory or in a throwaway database. */
