@@ -205,7 +205,8 @@ it('clears an entry that is committed while its person is being erased', functio
     DB::table('audit_log_inbox')->delete();
     $armed = true;
     DB::listen(function (QueryExecuted $q) use (&$armed, $row, $during): void {
-        if ($armed && str_starts_with($q->sql, 'select') && str_contains($q->sql, $during)) {
+        // MySQL quotes a column with backticks, the others with double quotes.
+        if ($armed && str_starts_with($q->sql, 'select') && str_contains(strtr($q->sql, '`', '"'), $during)) {
             $armed = false;
             DB::table('audit_log_inbox')->insert($row);
         }
