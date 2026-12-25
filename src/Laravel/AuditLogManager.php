@@ -13,18 +13,21 @@ use FancyAuditLog\AuditRefused;
 use FancyAuditLog\AuditWriteFailed;
 use FancyAuditLog\Chains;
 use FancyAuditLog\Clock;
+use FancyAuditLog\Draft;
 use FancyAuditLog\Entry;
 use FancyAuditLog\EntryBuilder;
 use FancyAuditLog\Eraser;
 use FancyAuditLog\Erasure;
+use FancyAuditLog\HeadKeys;
 use FancyAuditLog\InvalidAuditConfiguration;
 use FancyAuditLog\Outcome;
 use FancyAuditLog\PersonalValue;
 use FancyAuditLog\Reader;
 use FancyAuditLog\RedactionRuleFailed;
+use FancyAuditLog\StoreFailed;
 use FancyAuditLog\Subject;
 use FancyAuditLog\TenantResolver;
-use Illuminate\Contracts\Container\Container;
+use Illuminate\Container\Container;
 use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
@@ -35,8 +38,8 @@ use Throwable;
 final class AuditLogManager
 {
     public function __construct(
-        private readonly Container $app,
         private readonly DatabaseStore $store,
+        private readonly HeadKeys $keys,
         private readonly EntryBuilder $builder,
         private readonly Writer $writer,
         private readonly EventSettings $settings,
@@ -87,7 +90,7 @@ final class AuditLogManager
     public function correct(string $entryId, #[\SensitiveParameter] array $payload): ?string
     {
         $chain = $this->chain();
-        [$fields, $personId] = EntryBuilder::isId($entryId) ? $this->original($chain, $entryId) : [null, null];
+        [$fields, $personId] = EntryBuilder::isId($entryId) ? StoreFailed::guard('looking for the entry to correct', fn (): array => $this->original($chain, $entryId)) : [null, null];
         if ($fields === null) {
             throw new AuditRefused('There is no such entry in the current tenant\'s audit log.');
         }
@@ -108,28 +111,32 @@ final class AuditLogManager
     /** Starts a read of one tenant. */
     public function forTenant(string|int|null $tenant): AuditQuery
     {
-        return $this->app->make(Reader::class)->forTenant($this->actor(), $tenant);
+        return Container::getInstance()->make(Reader::class)->forTenant($this->actor(), $tenant);
     }
 
     /** Starts a read of the entries no tenant could be found for. */
     public function unassigned(): AuditQuery
     {
-        return $this->app->make(Reader::class)->unassigned($this->actor());
+        return Container::getInstance()->make(Reader::class)->unassigned($this->actor());
     }
 
     /** Starts a read across every tenant. */
     public function acrossTenants(): AuditQuery
     {
-        return $this->app->make(Reader::class)->acrossTenants($this->actor());
+        return Container::getInstance()->make(Reader::class)->acrossTenants($this->actor());
     }
 
     /**
      * Clears a person's values from every chain, for an app without
      * particle-academy/fancy-compliance. Safe to repeat.
+     *
+     * @throws \FancyAuditLog\ErasureIncomplete when any chain could not be cleared
      */
-    public function erasePerson(string $type, string|int $id, ?string $requestId = null): Erasure
+    public function erasePerson(string $type, #[\SensitiveParameter] string|int $id, ?string $requestId = null): Erasure
     {
-        return $this->app->make(Eraser::class)->erase($type, (string) $id, requestId: $requestId);
+        $type = StoreFailed::guard('looking for a kind of person', fn (): string => $this->people->known($type, $this->store));
+
+        return Container::getInstance()->make(Eraser::class)->erase($type, (string) $id, requestId: $requestId);
     }
 
     /**
@@ -192,7 +199,9 @@ final class AuditLogManager
     private function actor(): Actor
     {
         try {
-            return $this->builder->actor($this->app->make(ActorResolver::class)->resolve());
+            return $this->builder->actor(Container::getInstance()->make(ActorResolver::class)->resolve()->typed($this->people->canonical(...)));
+        } catch (InvalidAuditConfiguration $e) {
+            throw $e;
         } catch (Throwable $e) {
             $this->reporter->trouble($e);
 
@@ -206,7 +215,7 @@ final class AuditLogManager
             return Chains::tenant($this->singleTenant);
         }
         try {
-            $tenant = $this->app->make(TenantResolver::class)->resolve();
+            $tenant = Container::getInstance()->make(TenantResolver::class)->resolve();
 
             return $tenant === null || $tenant === '' ? Chains::UNASSIGNED : Chains::tenant($tenant);
         } catch (Throwable $e) {
@@ -231,7 +240,8 @@ final class AuditLogManager
             return [$body, $subject === null || $subject['value'] === null ? null : (string) $subject['person_id']];
         }
         // Written a moment ago in this very transaction, perhaps.
-        $draft = $this->store->findWaiting($chain, $id);
+        $row = $this->store->findWaiting($chain, $id);
+        $draft = $row !== null && $this->keys->inboxIsValid($row) ? Draft::fromRow($row) : null;
         $subject = $draft === null ? null : array_find($draft->personal, static fn (PersonalValue $p): bool => $p->slot === PersonalValue::SUBJECT);
 
         return [$draft === null ? null : (object) $draft->fields, $subject?->personId];

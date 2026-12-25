@@ -127,7 +127,7 @@ it('joins fancy-compliance, unless switched off', function (bool $on): void {
 
 it('counts, exports and erases for fancy-compliance', function (): void {
     twoPeople();
-    $registrant = new AuditLogRegistrant(app());
+    $registrant = new AuditLogRegistrant();
     $keys = SubjectKeys::of(['user' => 'person-7001']);
     expect($registrant->holds($keys))->toBe(13)->and($registrant->holds(SubjectKeys::of(['member' => 'person-7001'])))->toBe(0)
         ->and($registrant->version())->toBeString()->not->toBe('');
@@ -147,10 +147,10 @@ it('counts, exports and erases for fancy-compliance', function (): void {
 it('exports a person\'s entries with nobody else\'s values', function (): void {
     twoPeople();
     $writer = new ExportWriter();
-    new AuditLogRegistrant(app())->export(SubjectKeys::of(['user' => 'person-7001']), $writer);
+    new AuditLogRegistrant()->export(SubjectKeys::of(['user' => 'person-7001']), $writer);
     $text = json_encode($writer->sections, JSON_UNESCAPED_SLASHES);
 
-    expect($writer->sections['entries'])->toHaveCount(4);
+    expect(array_merge(...array_values($writer->sections)))->toHaveCount(4);
     expect($text)->toContain('person-7001')->toContain('ada@example.com')->toContain('203.0.113.77')
         ->not->toContain('person-7002')->not->toContain('grace@example.com');
 });

@@ -7,7 +7,7 @@ namespace FancyAuditLog\Laravel;
 use FancyAuditLog\AuditException;
 use FancyAuditLog\AuditWriteFailed;
 use FancyAuditLog\Laravel\Events\EntryNotSaved;
-use Illuminate\Contracts\Container\Container;
+use Illuminate\Container\Container;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Throwable;
 
@@ -16,22 +16,22 @@ final class FailureReporter
 {
     private bool $busy = false;
 
-    public function __construct(private readonly Container $app, private readonly ?string $channel) {}
+    public function __construct(private readonly ?string $channel) {}
 
     public function notSaved(AuditWriteFailed $e): void
     {
         $this->tell($e, ['entry' => $e->entryId, 'event' => $e->event],
-            fn () => $this->app->make('events')->dispatch(new EntryNotSaved($e->entryId, $e->event, $e->reason)));
+            fn () => Container::getInstance()->make('events')->dispatch(new EntryNotSaved($e->entryId, $e->event, $e->reason)));
     }
 
     /** Trouble that did not cost an entry: a resolver that threw, a chain that could not be sealed. */
-    public function trouble(Throwable $e): void
+    public function trouble(#[\SensitiveParameter] Throwable $e): void
     {
         $this->tell($e, []);
     }
 
     /** @param array<string, string> $context */
-    private function tell(Throwable $e, array $context, ?callable $also = null): void
+    private function tell(#[\SensitiveParameter] Throwable $e, array $context, ?callable $also = null): void
     {
         if ($this->busy) {
             // A listener that audits the failure to audit would come back here for ever.
@@ -41,8 +41,8 @@ final class FailureReporter
         }
         $this->busy = true;
         $ways = [
-            fn () => $this->app->make(ExceptionHandler::class)->report($e),
-            $this->channel === null ? null : fn () => $this->app->make('log')->channel($this->channel)->error($e->getMessage(), $context),
+            fn () => Container::getInstance()->make(ExceptionHandler::class)->report($e),
+            $this->channel === null ? null : fn () => Container::getInstance()->make('log')->channel($this->channel)->error($e->getMessage(), $context),
             $also,
         ];
         try {
@@ -58,7 +58,7 @@ final class FailureReporter
         }
     }
 
-    private static function lastResort(Throwable $e): void
+    private static function lastResort(#[\SensitiveParameter] Throwable $e): void
     {
         // Only this package's messages are known to hold no values.
         error_log('fancy-audit-log: '.str_replace(["\r", "\n"], ' ', $e instanceof AuditException ? $e->getMessage() : AuditWriteFailed::describe($e)));

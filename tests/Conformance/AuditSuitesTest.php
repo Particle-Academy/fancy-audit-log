@@ -28,7 +28,7 @@ use ParticleAcademy\Conformance\Conformance;
 const AUDIT_FIXTURES = __DIR__.'/../fixtures';
 
 /** Exact row counts, so a row lost on the way to the loader fails. */
-const AUDIT_ROWS = ['audit/body' => 16, 'audit/personal' => 10, 'audit/redact' => 44, 'audit/verify' => 37];
+const AUDIT_ROWS = ['audit/body' => 16, 'audit/personal' => 10, 'audit/redact' => 51, 'audit/verify' => 46];
 
 /** @return array<string, array{array<string, mixed>}> */
 function auditCases(string $suite): array

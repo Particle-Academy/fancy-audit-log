@@ -37,6 +37,12 @@ final class Text
         return mb_substr(self::plain(substr($text, 0, $characters * 4)), 0, $characters, 'UTF-8');
     }
 
+    /** Untrusted text for a terminal or a log line: one line, cut, and with every hidden character shown as its number. */
+    public static function shown(string $text, int $characters = 200): string
+    {
+        return (string) preg_replace_callback('/[\p{C}\p{Zl}\p{Zp}]/u', static fn (array $m): string => sprintf('[U+%04X]', mb_ord($m[0], 'UTF-8')), self::cut($text, $characters));
+    }
+
     /** The one time format: UTC, six decimals. Fixed width, so text order is time order. */
     public static function time(DateTimeImmutable $at): string
     {

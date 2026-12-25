@@ -81,9 +81,19 @@ return [
     /*
     | Subject types whose id names a person, so it is kept beside the chain and
     | can be erased. The models of your auth providers are always on the list:
-    | the default guard's as `user`, any other under its provider's name.
+    | the default guard's as `user`, any other under its provider's name. Only
+    | the exact class counts: a subclass goes by its own class name, because it
+    | may have ids of its own. When it shares them, say so here:
+    | [App\Models\Staff::class => 'user'].
     */
     'person_types' => ['user'],
+
+    /*
+    | The auth provider whose users are called `user`. Null takes the one behind
+    | `auth.defaults.guard`, as it is when the app boots. Name it here when your
+    | default guard has no provider and you have more than one.
+    */
+    'user_provider' => null,
 
     /*
     | Redaction works by key name and by a few known value shapes. It misses a
@@ -151,8 +161,9 @@ return [
         'payload_depth' => 8,
         'payload_keys' => 100,
         'payload_string' => 2048,
-        // Characters. The first two can be at most 191, the width of their columns.
+        // Characters. The first three can be at most 191, the width of their columns.
         'event' => 96,
+        'subject_type' => 191,
         'subject_id' => 191,
         'name' => 191,
         'user_agent' => 512,
@@ -171,5 +182,9 @@ return [
         'verify_restarts' => 3,
         // Days before a verification counts as old.
         'stale_days' => 7,
+        // Minutes an entry may wait to join its chain before audit-log:verify fails. Nothing in a healthy app waits this long.
+        'waiting_minutes' => 60,
+        // Ids of corrections listed with an entry, newest ones kept. The entry says how many there are.
+        'corrections' => 20,
     ],
 ];

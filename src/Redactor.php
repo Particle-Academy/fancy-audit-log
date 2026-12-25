@@ -24,12 +24,14 @@ final class Redactor
     /** A key is secret when, in lower case and with separators removed, it contains one of these. */
     public const SECRET_WORDS = [
         'password', 'passwd', 'passphrase', 'secret', 'token', 'apikey', 'authorization', 'cookie', 'credential',
-        'privatekey', 'signingkey', 'sessionid', 'otp', 'recoverycode', 'cvv', 'cardnumber',
+        'privatekey', 'signingkey', 'sessionid', 'otp', 'recoverycode', 'cvv', 'cvc', 'cardnumber',
+        'pwd', 'passcode', 'accesskey', 'encryptionkey', 'securitycode',
     ];
 
-    /** A key is personal when it is one of these, or ends with one that starts with `*`. */
+    /** A key is personal when it is one of these, or ends with one that starts with `*`, in the singular or the plural. */
     public const PERSONAL_KEYS = [
-        'name', 'ip', 'dob', '*firstname', '*middlename', '*lastname', '*fullname', '*displayname', '*surname', '*username',
+        'name', 'ip', 'dob', '*customername', '*contactname', '*clientname', '*recipientname', '*ownername', '*billingname', '*shippingname',
+        '*legalname', '*givenname', '*familyname', '*maidenname', '*nickname', '*clientip', '*customerip', '*remoteip', '*sourceip', '*userip', '*loginip', '*firstname', '*middlename', '*lastname', '*fullname', '*displayname', '*surname', '*username',
         '*email', '*phone', '*phonenumber', '*telephone', '*mobile', '*address', '*postcode', '*postalcode', '*zipcode',
         '*dateofbirth', '*birthdate', '*birthday', '*nationalid', '*useragent', '*passkeyid',
     ];
@@ -222,9 +224,13 @@ final class Redactor
     private function isPersonalKey(string $key): bool
     {
         $squashed = self::squash($key);
+        // `emails` and `addresses` hold what `email` and `address` hold.
+        $forms = [$squashed, ...(str_ends_with($squashed, 's') ? [substr($squashed, 0, -1)] : []), ...(str_ends_with($squashed, 'es') ? [substr($squashed, 0, -2)] : [])];
         foreach ($this->personalKeys as $known) {
-            if ($known[0] === '*' ? str_ends_with($squashed, substr($known, 1)) : $squashed === $known) {
-                return true;
+            foreach ($forms as $form) {
+                if ($known[0] === '*' ? str_ends_with($form, substr($known, 1)) : $form === $known) {
+                    return true;
+                }
             }
         }
 

@@ -32,6 +32,9 @@ final class VerificationReport
     /** Entries sealed at an earlier clock time than the one before. A note, not a problem. */
     public int $clockWentBack = 0;
 
+    /** @var list<int> inbox rows that were refused and that no operator has dealt with */
+    public array $refused = [];
+
     public function __construct(
         public readonly string $chain,
         /** Entries saved but not yet part of the chain, so not protected by it. */

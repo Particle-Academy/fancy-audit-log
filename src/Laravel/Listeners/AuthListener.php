@@ -4,13 +4,8 @@ declare(strict_types=1);
 
 namespace FancyAuditLog\Laravel\Listeners;
 
-use FancyAuditLog\Actor;
-use FancyAuditLog\Laravel\AuditLogManager;
-use FancyAuditLog\Laravel\FailureReporter;
-use FancyAuditLog\Laravel\PersonTypes;
 use FancyAuditLog\Outcome;
 use Illuminate\Contracts\Auth\Authenticatable;
-use Throwable;
 
 /**
  * Laravel's sign-in events. The actor comes from the event and not from the
@@ -19,6 +14,8 @@ use Throwable;
  */
 final readonly class AuthListener
 {
+    use RecordsFacts;
+
     /** @var array<string, string> */
     public const EVENTS = [
         'Illuminate\Auth\Events\Login' => 'signedIn',
@@ -28,11 +25,9 @@ final readonly class AuthListener
         'Illuminate\Auth\Events\PasswordReset' => 'passwordReset',
     ];
 
-    public function __construct(private AuditLogManager $log, private PersonTypes $people, private FailureReporter $reporter) {}
-
     public function signedIn(object $event): void
     {
-        $this->record('auth.signed_in', $event->user, $event->user, Outcome::Succeeded, ['guard' => (string) $event->guard]);
+        $this->withGuard('auth.signed_in', $event->user, $event, Outcome::Succeeded);
     }
 
     /**
@@ -41,33 +36,27 @@ final readonly class AuthListener
      */
     public function failed(object $event): void
     {
-        $this->record('auth.sign_in_failed', null, $event->user, Outcome::Refused, ['guard' => (string) $event->guard]);
+        $this->withGuard('auth.sign_in_failed', null, $event, Outcome::Refused);
     }
 
     public function signedOut(object $event): void
     {
-        $this->record('auth.signed_out', $event->user, $event->user, Outcome::Succeeded, ['guard' => (string) $event->guard]);
+        $this->withGuard('auth.signed_out', $event->user, $event, Outcome::Succeeded);
     }
 
     /** The event holds the request, with what was typed. None of it is recorded. */
     public function lockedOut(object $event): void
     {
-        $this->record('auth.locked_out', null, null, Outcome::Refused, []);
+        $this->record('auth.locked_out', null, null, [], Outcome::Refused);
     }
 
     public function passwordReset(object $event): void
     {
-        $this->record('auth.password_reset', $event->user, $event->user, Outcome::Succeeded, []);
+        $this->record('auth.password_reset', $event->user, $event->user, [], Outcome::Succeeded);
     }
 
-    /** @param array<string, string> $payload */
-    private function record(string $name, ?Authenticatable $actor, ?Authenticatable $subject, Outcome $outcome, array $payload): void
+    private function withGuard(string $name, ?Authenticatable $actor, object $event, Outcome $outcome): void
     {
-        try {
-            $this->log->fact($name, $actor === null ? Actor::unknown() : $this->people->actor($actor), $this->people->subject($subject), $payload, $outcome);
-        } catch (Throwable $e) {
-            // A full audit disk must not lock out the person who could fix it.
-            $this->reporter->trouble($e);
-        }
+        $this->record($name, $actor, $event->user, ['guard' => (string) $event->guard], $outcome, (string) $event->guard);
     }
 }

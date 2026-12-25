@@ -43,7 +43,7 @@ final readonly class PersonalValue
     /** The slot is in the message, so an IP cannot be moved into the user agent's place. */
     public static function digest(string $slot, string $value, string $salt): string
     {
-        return hash_hmac('sha256', $slot."\n".$value, (string) hex2bin($salt));
+        return hash_hmac('sha256', $slot."\n".$value, strlen($salt) === 64 && ctype_xdigit($salt) ? (string) hex2bin($salt) : '');
     }
 
     public static function encode(mixed $value): string

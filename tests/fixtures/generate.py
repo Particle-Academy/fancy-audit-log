@@ -35,9 +35,9 @@ def digest(salt_hex, slot, value_text):
     return hmac.new(bytes.fromhex(salt_hex), (slot + "\n" + value_text).encode("utf-8"), hashlib.sha256).hexdigest()
 
 
-def head_mac(chain, seq, head, key=APP_KEY):
+def head_mac(chain, seq, head, pruned=0, key=APP_KEY):
     derived = hmac.new(key, b"fancy-audit-log.head", hashlib.sha256).digest()
-    return hmac.new(derived, f"{chain}\n{seq}\n{head}".encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.new(derived, f"{chain}\n{seq}\n{head}\n{pruned}".encode("utf-8"), hashlib.sha256).hexdigest()
 
 
 def salt(n):
@@ -248,6 +248,11 @@ def redact_suite():
         "recoverycode": ("recoveryCodes", "recovery_code", "recovery-code", "RECOVERYCODE"),
         "cvv": ("cardCvv", "card_cvv", "card-cvv", "CVV"),
         "cardnumber": ("cardNumber", "card_number", "card-number", "CARDNUMBER"),
+        "cvc": ("cardCvc", "card_cvc", "card-cvc", "CVC"),
+        "pwd": ("userPwd", "db_pwd", "db-pwd", "PWD"),
+        "accesskey": ("accessKey", "aws_access_key_id", "access-keys", "ACCESSKEY"),
+        "encryptionkey": ("encryptionKey", "encryption_key", "encryption-keys", "ENCRYPTIONKEY"),
+        "passcode": ("passcode", "door_passcode", "door-passcode", "PASSCODES"),
     }
     for word, keys in words.items():
         add(f"key-{word}", f"{word}: camel, snake, kebab and upper case", {k: "x" for k in keys}, {k: "[redacted]" for k in keys}, sorted(keys))
@@ -273,6 +278,11 @@ def redact_suite():
     add("personal", "personal keys leave a marker and come out as values", {"name": "Ada", "billingAddress": {"town": "Example"}, "filename": "a.pdf", "email": None},
         {"name": "[personal]", "billingAddress": "[personal]", "filename": "a.pdf", "email": None},
         personal={"billingAddress": '{"town":"Example"}', "name": '"Ada"'}, tags=["personal"])
+    plural = ["emails", "phones", "Addresses", "names", "ips", "customer_name", "contactName", "client_ip", "remoteIp", "nick-names"]
+    add("personal-variants", "plurals, and the usual names for a person or an address", {k: ["x"] for k in plural}, {k: "[personal]" for k in plural},
+        personal={k: '["x"]' for k in sorted(plural)}, tags=["personal"])
+    near = {"zip": "x", "tooltip": "x", "filenames": "x", "membership": "x", "eventName": "x"}
+    add("personal-near-misses", "keys that only look like them are left alone", near, near, tags=["personal"])
     add("personal-redacted-inside", "a secret inside a personal value is redacted before it is taken out", {"address": {"token": "x", "town": "Example"}},
         {"address": "[personal]"}, ["address.token"], personal={"address": '{"token":"[redacted]","town":"Example"}'}, tags=["personal"])
     add("too-long-string", "one string over the limit replaces the payload", {"note": "a" * 2049}, '"[too large: string of 2049 bytes, limit 2048 characters]"', tags=["limit"])
@@ -351,20 +361,23 @@ class World:
 
     def head(self, chain, seq, value, key=APP_KEY):
         row = next(r for r in self.chains if r["chain"] == chain)
-        row.update(last_seq=seq, last_hash=value, mac=head_mac(chain, seq, value, key))
+        row.update(last_seq=seq, last_hash=value, mac=head_mac(chain, seq, value, row["pruned_seq"], key))
 
     def rows(self, chain):
         return [r for r in self.entries if r["chain"] == chain]
 
-    def erase(self, chain, person, covers=None):
+    def erase(self, chain, person, covers=None, act="maintenance", pseudonym="cc" * 32):
         gone = [p for p in self.personal if p["chain"] == chain and p["person_id"] == person]
         seqs = {}
         for p in gone:
             seqs.setdefault(p["slot"].split(":")[0], set()).add(p["seq"])
         ranges = covers if covers is not None else {k: spans(v) for k, v in seqs.items()}
-        entry = self.add(chain, "audit_log.personal_erased", act="maintenance", payload={"request": None, "seqs": ranges, "values": len(gone)})
+        coming = format(self.count + 1, "032x")
+        filed = None if pseudonym is None else hashlib.sha256((coming + "\n" + pseudonym).encode("utf-8")).hexdigest()
+        entry = self.add(chain, "audit_log.personal_erased", act=act, payload={"filedUnder": filed, "request": None, "seqs": ranges, "values": len(gone)})
+        assert entry["id"] == coming
         for p in gone:
-            p.update(value=None, salt=None, person_type="erased", person_id="cc" * 32, erased_by=entry["id"])
+            p.update(value=None, salt=None, person_type="erased", person_id=pseudonym, erased_by=entry["id"])
 
     def prune(self, chain, up_to):
         head = next(r for r in self.chains if r["chain"] == chain)
@@ -374,6 +387,7 @@ class World:
         self.entries = [r for r in self.entries if r["chain"] != chain or r["seq"] > up_to]
         self.personal = [p for p in self.personal if p["chain"] != chain or p["seq"] > up_to]
         head["pruned_seq"] = up_to
+        self.head(chain, head["last_seq"], head["last_hash"])
 
 
 def spans(seqs):
@@ -491,7 +505,7 @@ def verify_suite():
     w = small()
     w.chains = [c for c in w.chains if c["chain"] != "platform"]
     w.entries = [r for r in w.entries if r["chain"] != "platform"]
-    add("platform-missing", "the platform chain itself deleted", w, (4, None, None), (0, "chain_missing", None))
+    add("platform-missing", "the platform chain itself deleted: nothing says any more that this chain was ever opened", w, (4, "opening_missing", None), (0, "chain_missing", None))
 
     w = small()
     w.add("t:42", "invoice.later", over={"v": 2})
@@ -514,6 +528,35 @@ def verify_suite():
     stray = next(p for p in w.personal if p["seq"] == 3 and p["slot"] == "ip")
     stray.update(value=None, salt=None, person_type="erased", person_id="cc" * 32, erased_by=w.rows("t:42")[-1]["id"])
     add("erased-stray", "another person's value cleared and blamed on a real erasure", w, (2, "personal_missing", 3), tags=("erasure", "hostile"))
+
+    w = small()
+    w.erase("t:42", "7", pseudonym=None)
+    add("erased-no-pseudonym", "a person erased with nothing kept to file them under", w, (5, None, None), tags=("erasure",))
+
+    for slug, change in (("pseudonym", {"person_id": "somebody"}), ("type", {"person_type": "user"}), ("salt", {"salt": salt(9)}), ("entry", {"entry_id": "f" * 32})):
+        w = small()
+        w.erase("t:42", "7")
+        next(p for p in w.personal if p["seq"] == 1 and p["slot"] == "ip").update(change)
+        add(f"erased-{slug}-changed", "an erased row that no longer says what its erasure says", w, (0, "personal_mismatch", 1), tags=("erasure", "hostile"))
+
+    w = small()
+    w.erase("t:42", "7", act="action")
+    add("erased-by-an-action", "an entry with the right event name that the log did not write about itself", w, (0, "personal_missing", 1), tags=("erasure", "hostile"))
+
+    w = small()
+    early = w.add("t:42", "audit_log.personal_erased", act="maintenance", payload={
+        "filedUnder": hashlib.sha256((format(w.count + 1, "032x") + "\n" + "cc" * 32).encode()).hexdigest(), "request": None, "seqs": {"ip": "6"}, "values": 1})
+    w.add("t:42", "invoice.later", actor="7", ip="203.0.113.7")
+    next(p for p in w.personal if p["seq"] == 6 and p["slot"] == "ip").update(value=None, salt=None, person_type="erased", person_id="cc" * 32, erased_by=early["id"])
+    add("erased-before", "an erasure entry cannot cover an entry that came after it", w, (5, "personal_missing", 6), tags=("erasure", "hostile"))
+
+    w = small()
+    w.personal.append(dict(next(p for p in w.personal if p["seq"] == 2 and p["slot"] == "ip")))
+    add("personal-twice", "two rows for one value", w, (1, "personal_mismatch", 2), tags=("hostile",))
+
+    w = small()
+    w.personal.append({**next(p for p in w.personal if p["seq"] == 2 and p["slot"] == "ip"), "seq": 99})
+    add("personal-stray", "a personal row of an entry that is not there", w, (4, "personal_mismatch", 99), tags=("hostile",))
 
     w = small()
     w.prune("t:42", 2)
@@ -554,7 +597,7 @@ def verify_suite():
     add("corrected-then-pruned", "the original pruned, its correction kept", w, (4, None, None), tags=("correction", "prune"))
 
     return write("verify", "Checking stored chains, and naming the first problem in each", {
-        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash). A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
+        "summary": "Every stored chain, plus every chain the platform chain says was opened, in byte order of its name. Per row: sequence_gap, broken_link, hash_mismatch (over the stored body text), unknown_version, column_mismatch, personal_missing, personal_mismatch. Then the end of the chain against the chain row: head_mismatch. mac = HMAC-SHA256(HMAC-SHA256(app key, 'fancy-audit-log.head'), chain + LF + seq + LF + hash + LF + pruned_seq). A chain other than platform must have been opened exactly once there: opening_missing when never, chain_missing when more than once. An entry has one personal row per digest and no other, and no personal row stands without its entry. A cleared row names a maintenance entry audit_log.personal_erased after its own entry whose seqs cover it, has no salt, has person_type 'erased', and sha256(id of that entry + LF + person_id) is that entry's filedUnder, which is null when person_id is null. A chain starts after the newest audit_log.pruned entry's upTo and lastHash, else at 1.",
         "functions": {"verify": "{key (hex app key), chains, entries, personal} -> [{chain, ok, checked, problem, seq}]"},
     }, rows, ["checked counts the rows that passed before the problem."])
 

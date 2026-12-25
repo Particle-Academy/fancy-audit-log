@@ -24,7 +24,8 @@ final class Pruner
         private readonly bool $verifyFirst = true,
     ) {}
 
-    public function prune(string $chain, int $days, bool $dryRun = false): Pruning
+    /** @param Openings|null $openings the same for every chain, so read it once when pruning many */
+    public function prune(string $chain, int $days, bool $dryRun = false, ?Openings $openings = null): Pruning
     {
         if ($days < 1) {
             throw new InvalidAuditConfiguration('An audit log is pruned after at least 1 day.');
@@ -32,6 +33,12 @@ final class Pruner
         if ($chain === Chains::PLATFORM) {
             throw new AuditRefused('The platform chain is never pruned: it is what shows that a whole chain went missing.');
         }
+
+        return StoreFailed::guard('pruning', fn (): Pruning => $this->run($chain, $days, $dryRun, $openings));
+    }
+
+    private function run(string $chain, int $days, bool $dryRun, ?Openings $openings): Pruning
+    {
         $cutoff = Text::time($this->clock->now()->sub(new DateInterval("P{$days}D")));
         $head = $this->store->head($chain);
         $upTo = $head === null ? 0 : $this->boundary($chain, $cutoff, $head->seq);
@@ -39,8 +46,10 @@ final class Pruner
         if ($dryRun || $count === 0) {
             return new Pruning($chain, $count, $upTo, $cutoff);
         }
+        // What waits is older than this run, and verification would find that it waited too long.
+        $this->sealer->sealAll($chain);
         if ($this->verifyFirst) {
-            $report = $this->verifier->chain($chain);
+            $report = $this->verifier->chain($chain, openings: $openings);
             if (! $report->ok) {
                 return new Pruning($chain, 0, 0, $cutoff, $report->problem);
             }

@@ -8,12 +8,12 @@ use FancyAuditLog\AuditException;
 use FancyAuditLog\AuditWriteFailed;
 use FancyAuditLog\ChainDamaged;
 use FancyAuditLog\Draft;
+use FancyAuditLog\HeadKeys;
 use FancyAuditLog\InvalidAuditConfiguration;
 use FancyAuditLog\Limits;
 use FancyAuditLog\Sealer;
-use Illuminate\Contracts\Config\Repository;
+use Illuminate\Container\Container;
 use Illuminate\Database\Connection;
-use Illuminate\Database\DatabaseManager;
 use Throwable;
 
 /**
@@ -28,8 +28,7 @@ final class Writer
         private readonly Sealer $sealer,
         private readonly AfterTransaction $after,
         private readonly FailureReporter $reporter,
-        private readonly DatabaseManager $databases,
-        private readonly Repository $config,
+        private readonly HeadKeys $keys,
         private readonly Limits $limits,
         private readonly bool $keepOnMain,
     ) {}
@@ -48,7 +47,7 @@ final class Writer
         $db = $this->store->connection();
         $chain = $draft->chain;
         if ($db->transactionLevel() === 0) {
-            $this->store->save($draft);
+            $this->store->save($this->row($draft));
             $this->seal($chain);
 
             return;
@@ -58,7 +57,7 @@ final class Writer
             $draft->onlyAttempted();
         }
         if ($onRollback !== EventSettings::KEEP || $this->keepOnMain) {
-            $this->store->save($draft);
+            $this->store->save($this->row($draft));
             $db->afterCommit(fn () => $this->seal($chain));
 
             return;
@@ -68,7 +67,7 @@ final class Writer
 
             return;
         }
-        new DatabaseStore(fn (): Connection => $this->second($db), $this->limits)->save($draft);
+        new DatabaseStore(fn (): Connection => $this->second($db), $this->limits)->save($this->row($draft));
         $this->after->run($db, fn () => $this->seal($chain));
     }
 
@@ -87,13 +86,23 @@ final class Writer
     private function saveLate(Draft $draft): void
     {
         try {
-            $this->store->save($draft);
+            $this->store->save($this->row($draft));
         } catch (Throwable $e) {
             $this->reporter->notSaved(AuditWriteFailed::because($draft->id, $draft->event(), $e));
 
             return;
         }
         $this->seal($draft->chain);
+    }
+
+    /**
+     * Signed as late as this, because the outcome may have changed.
+     *
+     * @return array<string, string>
+     */
+    private function row(Draft $draft): array
+    {
+        return $this->keys->signed($draft->toRow());
     }
 
     private function isSqlite(): bool
@@ -107,10 +116,11 @@ final class Writer
         $settings = $db->getConfig();
         unset($settings['name']);
         $name = 'audit_log_keep_'.substr(hash('sha256', serialize($settings)), 0, 12);
-        if ($this->config->get("database.connections.{$name}") === null) {
-            $this->config->set("database.connections.{$name}", $settings);
+        $app = Container::getInstance();
+        if ($app['config']->get("database.connections.{$name}") === null) {
+            $app['config']->set("database.connections.{$name}", $settings);
         }
 
-        return $this->databases->connection($name);
+        return $app['db']->connection($name);
     }
 }

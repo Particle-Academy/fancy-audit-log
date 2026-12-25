@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace FancyAuditLog\Laravel\Console;
 
+use FancyAuditLog\AuditWriteFailed;
 use FancyAuditLog\Chains;
 use FancyAuditLog\Limits;
 use FancyAuditLog\Sealer;
 use FancyAuditLog\Store;
+use FancyAuditLog\Text;
 use FancyAuditLog\VerificationReport;
 use FancyAuditLog\Verifier;
 use Illuminate\Console\Command;
+use Symfony\Component\Console\Formatter\OutputFormatter;
 use Throwable;
 
 /** Checks stored chains. Any problem at all is a non-zero exit, and what was visited is always printed. */
@@ -34,16 +37,18 @@ final class VerifyCommand extends Command
         $only = $tenant !== null ? Chains::tenant((string) $tenant) : ($this->option('unassigned') ? Chains::UNASSIGNED : null);
         $sinceLast = (bool) $this->option('since-last');
 
+        $unsealed = 0;
         foreach ($only === null ? $store->chainsWaiting() : array_intersect($store->chainsWaiting(), [$only]) as $chain) {
             try {
                 $sealer->sealAll($chain);
             } catch (Throwable $e) {
-                // Reported below as waiting entries, next to whatever the walk finds.
-                $this->warn("Waiting entries of [{$chain}] could not be sealed: ".get_debug_type($e).'.');
+                $unsealed++;
+                $this->warn('Waiting entries of ['.self::name($chain).'] could not be sealed: '.AuditWriteFailed::describe($e).'.');
             }
         }
 
-        $reports = $only === null ? $verifier->all($sinceLast) : [$verifier->chain($only, $sinceLast)];
+        // One tenant's verdict leans on the platform chain, so that one is always checked with it.
+        $reports = $only === null ? $verifier->all($sinceLast) : [$verifier->chain(Chains::PLATFORM, $sinceLast), $verifier->chain($only, $sinceLast)];
         foreach ($reports as $report) {
             $this->describe($report);
         }
@@ -58,15 +63,19 @@ final class VerifyCommand extends Command
             $this->line('Entries before the last good position were not rechecked. Schedule a run without --since-last as well.');
         }
 
-        return $failed === 0 ? self::SUCCESS : self::FAILURE;
+        return $failed + $unsealed === 0 ? self::SUCCESS : self::FAILURE;
     }
 
     private function describe(VerificationReport $r): void
     {
+        $name = self::name($r->chain);
         $where = $r->problemSeq === null ? '' : ' at entry '.number_format($r->problemSeq);
         $r->ok
-            ? $this->info("[{$r->chain}] verified to entry ".number_format($r->headSeq).", head {$r->headHash}".($r->full ? '' : ' (since the last run)'))
-            : $this->error("[{$r->chain}] FAILED{$where}: {$r->problem}. ".number_format($r->checked).' entries before it are good.');
+            ? $this->info("[{$name}] verified to entry ".number_format($r->headSeq).", head {$r->headHash}".($r->full ? '' : ' (since the last run)'))
+            : $this->error("[{$name}] FAILED{$where}: {$r->problem}. ".number_format($r->checked).' entries before it are good.');
+        foreach ($r->refused as $row) {
+            $this->warn("  inbox row {$row} was refused: this package did not write it, or it was changed. It is not part of the log. Look at it, then run audit-log:resolve {$row}.");
+        }
         if ($r->waiting > 0) {
             $this->warn("  {$r->waiting} entries wait to join the chain, the oldest since {$r->oldestWaiting}. The chain does not protect them yet.");
         }
@@ -76,5 +85,11 @@ final class VerifyCommand extends Command
         if ($r->clockWentBack > 0) {
             $this->line("  The clock moved backwards {$r->clockWentBack} times. The order of entries does not depend on it.");
         }
+    }
+
+    /** A name from the inbox can be anybody's text. */
+    private static function name(string $chain): string
+    {
+        return OutputFormatter::escape(Text::shown($chain));
     }
 }

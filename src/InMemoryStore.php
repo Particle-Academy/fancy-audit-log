@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FancyAuditLog;
 
+use Closure;
 use Throwable;
 
 /** The whole contract of {@see Store} in arrays: for tests, and for running the verifier over rows from elsewhere. */
@@ -12,8 +13,13 @@ final class InMemoryStore implements Store
     /** @var array<string, ChainHead> */
     private array $heads = [];
 
-    /** @var list<Draft> */
+    /** @var array<int, array<string, mixed>> by position */
     private array $inbox = [];
+
+    private int $position = 0;
+
+    /** @var array<string, array<string, mixed>> */
+    private array $erased = [];
 
     /** @var list<array<string, mixed>> */
     private array $entries = [];
@@ -40,21 +46,20 @@ final class InMemoryStore implements Store
         return $store;
     }
 
-    public function save(Draft $draft): void
+    public function save(array $row): void
     {
-        // Through its stored form, as a database would keep it.
-        $this->inbox[] = Draft::fromRow($draft->toRow());
+        $this->inbox[++$this->position] = ['position' => $this->position] + $row + ['refused' => null, 'resolved_by' => null];
     }
 
     public function locked(string $chain, callable $work): mixed
     {
-        $before = [array_map(static fn (ChainHead $h): ChainHead => clone $h, $this->heads), $this->inbox, $this->entries, $this->personal];
+        $before = [array_map(static fn (ChainHead $h): ChainHead => clone $h, $this->heads), $this->inbox, $this->entries, $this->personal, $this->erased];
         try {
             $created = ! isset($this->heads[$chain]);
 
             return $work($this->heads[$chain] ??= new ChainHead($chain), $created);
         } catch (Throwable $e) {
-            [$this->heads, $this->inbox, $this->entries, $this->personal] = $before;
+            [$this->heads, $this->inbox, $this->entries, $this->personal, $this->erased] = $before;
             throw $e;
         }
     }
@@ -84,35 +89,70 @@ final class InMemoryStore implements Store
         return $names;
     }
 
+    public function chainsStored(): array
+    {
+        $names = array_values(array_unique([...array_column($this->entries, 'chain'), ...array_column($this->personal, 'chain')]));
+        sort($names, SORT_STRING);
+
+        return $names;
+    }
+
     public function waiting(string $chain, int $limit): array
     {
-        return array_slice(array_values(array_filter($this->inbox, static fn (Draft $d): bool => $d->chain === $chain)), 0, $limit);
+        return array_slice(array_values(array_filter($this->inbox, static fn (array $r): bool => $r['chain'] === $chain && $r['refused'] === null)), 0, $limit);
     }
 
     public function chainsWaiting(): array
     {
-        return array_values(array_unique(array_map(static fn (Draft $d): string => $d->chain, $this->inbox)));
+        return array_values(array_unique(array_column(array_filter($this->inbox, static fn (array $r): bool => $r['refused'] === null), 'chain')));
     }
 
     public function waitingInfo(string $chain): array
     {
         $waiting = $this->waiting($chain, PHP_INT_MAX);
 
-        return ['count' => count($waiting), 'oldest' => $waiting === [] ? null : (string) $waiting[0]->fields['at']];
+        return ['count' => count($waiting), 'oldest' => $waiting === [] ? null : min(array_column($waiting, 'saved_at'))];
     }
 
-    public function claim(Draft $draft): bool
+    public function claim(int $position): bool
     {
-        $left = array_values(array_filter($this->inbox, static fn (Draft $d): bool => $d->id !== $draft->id));
-        $claimed = count($left) < count($this->inbox);
-        $this->inbox = $left;
+        $there = isset($this->inbox[$position]);
+        unset($this->inbox[$position]);
 
-        return $claimed;
+        return $there;
     }
 
-    public function findWaiting(string $chain, string $id): ?Draft
+    public function findWaiting(string $chain, string $id): ?array
     {
-        return array_find($this->inbox, static fn (Draft $d): bool => $d->chain === $chain && $d->id === $id);
+        return array_find($this->inbox, static fn (array $r): bool => $r['chain'] === $chain && $r['id'] === $id && $r['refused'] === null);
+    }
+
+    public function inboxRow(int $position): ?array
+    {
+        return $this->inbox[$position] ?? null;
+    }
+
+    public function refuse(int $position, ?string $problem): void
+    {
+        if (isset($this->inbox[$position])) {
+            $this->inbox[$position] = ['refused' => $problem, 'resolved_by' => null] + $this->inbox[$position];
+        }
+    }
+
+    public function resolve(int $position, string $entryId): void
+    {
+        $this->inbox[$position]['resolved_by'] = $entryId;
+    }
+
+    public function refused(?string $chain, int $after, int $limit): array
+    {
+        return array_slice(array_values(array_filter($this->inbox,
+            static fn (array $r): bool => $r['refused'] !== null && $r['position'] > $after && ($chain === null || $r['chain'] === $chain))), 0, $limit);
+    }
+
+    public function knows(string $id): bool
+    {
+        return array_any($this->entries, static fn (array $e): bool => $e['id'] === $id);
     }
 
     public function insert(array $row, array $personal): void
@@ -173,6 +213,20 @@ final class InMemoryStore implements Store
         return array_values(array_filter($this->personal, static fn (array $p): bool => $p['chain'] === $chain && in_array($p['seq'], $seqs, true)));
     }
 
+    public function strayPersonal(string $chain, int $low, int $high): ?int
+    {
+        $seqs = array_column($this->page($chain, 0, PHP_INT_MAX), 'seq');
+        $stray = array_filter(array_column(array_filter($this->personal, static fn (array $p): bool => $p['chain'] === $chain), 'seq'),
+            static fn (int $seq): bool => ($seq <= $low || $seq > $high) && ! in_array($seq, $seqs, true));
+
+        return $stray === [] ? null : min($stray);
+    }
+
+    public function hasPersonType(string $type): bool
+    {
+        return array_any($this->personal, static fn (array $p): bool => $p['person_type'] === $type);
+    }
+
     public function chainsOf(string $type, string $id): array
     {
         $chains = array_values(array_unique(array_column(array_filter($this->personal, self::ofPerson($type, $id)), 'chain')));
@@ -181,15 +235,40 @@ final class InMemoryStore implements Store
         return $chains;
     }
 
-    public function valuesOf(string $chain, string $type, string $id): array
+    public function valuesOf(string $chain, string $type, string $id, int $limit): array
     {
         $mine = self::ofPerson($type, $id);
         $values = array_map(static fn (array $p): array => ['seq' => $p['seq'], 'slot' => $p['slot']],
             array_values(array_filter($this->personal, static fn (array $p): bool => $p['chain'] === $chain && $mine($p))));
         usort($values, static fn (array $a, array $b): int => [$a['seq'], $a['slot']] <=> [$b['seq'], $b['slot']]);
 
-        return $values;
+        return array_slice($values, 0, $limit);
     }
+
+    public function seqsOf(string $chain, string $type, string $id, int $after, int $limit): array
+    {
+        $seqs = array_unique(array_column($this->valuesOf($chain, $type, $id, PHP_INT_MAX), 'seq'));
+
+        return array_slice(array_values(array_filter($seqs, static fn (int $seq): bool => $seq > $after)), 0, $limit);
+    }
+
+    public function countOf(string $type, string $id): int
+    {
+        return count(array_filter($this->personal, self::ofPerson($type, $id)));
+    }
+
+    public function rememberErased(array $row): void
+    {
+        $this->erased[$row['who']] = $row;
+    }
+
+    public function erased(array $who): array
+    {
+        return array_values(array_intersect_key($this->erased, array_flip($who)));
+    }
+
+    /** There are no transactions here that a caller could have open. */
+    public function whenCommitted(Closure $work): void {}
 
     public function clear(string $chain, array $values, string $erasedBy, ?string $pseudonym): void
     {
@@ -230,10 +309,22 @@ final class InMemoryStore implements Store
         return array_slice($found, 0, $limit);
     }
 
-    public function correctionsOf(array $ids): array
+    public function correctionCounts(array $ids): array
     {
-        return array_map(static fn (array $e): array => ['chain' => $e['chain'], 'corrects' => $e['corrects'], 'id' => $e['id']],
-            $this->sorted(static fn (array $e): bool => $e['corrects'] !== null && in_array($e['corrects'], $ids, true)));
+        $counts = [];
+        foreach ($this->entries as $e) {
+            if ($e['corrects'] !== null && in_array($e['corrects'], $ids, true)) {
+                $counts[$e['chain']."\n".$e['corrects']] ??= ['chain' => $e['chain'], 'corrects' => $e['corrects'], 'count' => 0];
+                $counts[$e['chain']."\n".$e['corrects']]['count']++;
+            }
+        }
+
+        return array_values($counts);
+    }
+
+    public function correctionsOf(string $chain, string $id, int $limit): array
+    {
+        return array_slice(array_column($this->sorted(static fn (array $e): bool => $e['chain'] === $chain && $e['corrects'] === $id), 'id'), -$limit);
     }
 
     /**

@@ -17,14 +17,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -254,14 +254,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -473,14 +473,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -692,14 +692,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -929,14 +929,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -1166,14 +1166,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -1403,14 +1403,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -1640,14 +1640,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -1877,14 +1877,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -2114,14 +2114,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -2351,14 +2351,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -2588,14 +2588,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -2825,14 +2825,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -3062,14 +3062,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -3288,14 +3288,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -3525,14 +3525,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -3762,14 +3762,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -3999,14 +3999,14 @@
                         "chain": "t:42",
                         "last_seq": 3,
                         "last_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
-                        "mac": "93088f8969e42c959d2572d06fc5c61f7d56182e72f0920b87a2ec398bb5abf5",
+                        "mac": "f0d474806fa058d0743b562c3724bc3aa702d6be88d96fd9563b614af1e0ea63",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -4218,14 +4218,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -4437,14 +4437,14 @@
                         "chain": "t:42",
                         "last_seq": 3,
                         "last_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
-                        "mac": "7faebd38c65d4bd695dfa6fa1b98b20c8c1da5771a2d60718a4ecc1ea1969594",
+                        "mac": "7e602c8f55150bd34b54349077f5ac49c69f0d25e2d267d8d1fdf02a21a00a12",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -4674,14 +4674,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "896ce15f923513f68b7eb39c466f7a32f9f355816c0b8ccb2f79d3285f1b5403",
-                        "mac": "afc1ccd46080b7dfe4611c54adeea99229a8baf1c66cf08852d7c5535c468a36",
+                        "mac": "2ee7a9eaeed51d328eec99b2535c680b52b81804b49765aea9c7ad9b179ea748",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -4911,7 +4911,7 @@
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -5069,14 +5069,14 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 2,
                         "last_hash": "4d4ccf41fc6a5a6ede4648cf1236e00db1cdd997dfae924a8aa0662750da4beb",
-                        "mac": "ee3fad3fa5c987cc4e2c7e85bd437ffeb2dbe1f538b63ed87b28a219bbc4ba37",
+                        "mac": "9c65e931ed100bc84cbe8449e02a7ef77e82ea354b688de3f5d31b3a5909cf36",
                         "pruned_seq": 0
                     }
                 ],
@@ -5311,7 +5311,7 @@
         },
         {
             "id": "0024-platform-missing",
-            "title": "the platform chain itself deleted",
+            "title": "the platform chain itself deleted: nothing says any more that this chain was ever opened",
             "since": "0.70.0",
             "tags": [
                 "problem"
@@ -5324,7 +5324,7 @@
                         "chain": "t:42",
                         "last_seq": 4,
                         "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "mac": "2740064e64ac2b1fe95d16a3ebde7bcdc85c037ac50a5d2a8cbf10f74fefbf14",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
                         "pruned_seq": 0
                     }
                 ],
@@ -5514,9 +5514,9 @@
                 },
                 {
                     "chain": "t:42",
-                    "ok": true,
+                    "ok": false,
                     "checked": 4,
-                    "problem": null,
+                    "problem": "opening_missing",
                     "seq": null
                 }
             ]
@@ -5536,14 +5536,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "a88a4ada2e3fdf0c5ebe154a8c1f9d9de69c62d585537351ec864bd127d949ad",
-                        "mac": "b4e88316e327cd534f4798de914e643272de272d354c1028d1f23e5a8927b9f1",
+                        "mac": "3266662e432df7c8cbdac9d59224b5140bf56558afdaad6ed55c02cec6886ead",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -5791,14 +5791,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "c8b5ce1176b12680af3f7a239c23d308072dd9e1bd4a4e95244b75d02c50ec28",
-                        "mac": "cd6b37c65307108d8ea0aad77f42f937670b4a2f7a278b86294bb5f3d41e9574",
+                        "mac": "d7989336c9793d01c96b76f20087db3786e0f7f73937b17e56ba0a30bc25505a",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -6045,15 +6045,15 @@
                     {
                         "chain": "t:42",
                         "last_seq": 5,
-                        "last_hash": "24411ea7d793a1940648828fb5e45a29e78bd7efcee83cbfff1f93e936b9ff97",
-                        "mac": "b245c1b1831a277e64bd219a0ff53404615a513fac100c9fefde1ff9aa4de139",
+                        "last_hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e",
+                        "mac": "2ed2b633a41f570f37813ced0dcdff89bf2ea563b922d3d98d8e3415dc6d159d",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -6162,9 +6162,9 @@
                         "subject_type": null,
                         "subject_id": null,
                         "corrects": null,
-                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
                         "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "hash": "24411ea7d793a1940648828fb5e45a29e78bd7efcee83cbfff1f93e936b9ff97"
+                        "hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e"
                     }
                 ],
                 "personal": [
@@ -6301,15 +6301,15 @@
                     {
                         "chain": "t:42",
                         "last_seq": 5,
-                        "last_hash": "aff692b1cbc48ec47b2f1e23b011bf7c4010083e7f2ec8776eb21728786fe070",
-                        "mac": "8f5150013becb6e6b7a684405d7ed0f55908eae69385a0375b5207865ca7f74d",
+                        "last_hash": "1f9b2f581cf276580466273770f8b89aed638a4453182f8e177ed50da4b3a2c4",
+                        "mac": "4eabcbb1f1a7e983d4e3d313d77e0add3ab78b74678962a9dfbdd11cce2bff93",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -6418,9 +6418,9 @@
                         "subject_type": null,
                         "subject_id": null,
                         "corrects": null,
-                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
                         "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "hash": "aff692b1cbc48ec47b2f1e23b011bf7c4010083e7f2ec8776eb21728786fe070"
+                        "hash": "1f9b2f581cf276580466273770f8b89aed638a4453182f8e177ed50da4b3a2c4"
                     }
                 ],
                 "personal": [
@@ -6557,15 +6557,15 @@
                     {
                         "chain": "t:42",
                         "last_seq": 5,
-                        "last_hash": "24411ea7d793a1940648828fb5e45a29e78bd7efcee83cbfff1f93e936b9ff97",
-                        "mac": "b245c1b1831a277e64bd219a0ff53404615a513fac100c9fefde1ff9aa4de139",
+                        "last_hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e",
+                        "mac": "2ed2b633a41f570f37813ced0dcdff89bf2ea563b922d3d98d8e3415dc6d159d",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -6674,9 +6674,9 @@
                         "subject_type": null,
                         "subject_id": null,
                         "corrects": null,
-                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
                         "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
-                        "hash": "24411ea7d793a1940648828fb5e45a29e78bd7efcee83cbfff1f93e936b9ff97"
+                        "hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e"
                     }
                 ],
                 "personal": [
@@ -6799,7 +6799,2334 @@
             ]
         },
         {
-            "id": "0030-pruned-once",
+            "id": "0030-erased-no-pseudonym",
+            "title": "a person erased with nothing kept to file them under",
+            "since": "0.70.0",
+            "tags": [
+                "erasure"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 5,
+                        "last_hash": "3e153bd6616a7a49e57b23ac21e1cb6e43620fd188d3c6ef8f4b4275ecdd3e73",
+                        "mac": "7a068ec16bd5ff29e992c3d83328f6f052fe25dfe714ffa40c0aee95bfeffad0",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "maintenance",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":null,\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "3e153bd6616a7a49e57b23ac21e1cb6e43620fd188d3c6ef8f4b4275ecdd3e73"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": null,
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": true,
+                    "checked": 5,
+                    "problem": null,
+                    "seq": null
+                }
+            ]
+        },
+        {
+            "id": "0031-erased-pseudonym-changed",
+            "title": "an erased row that no longer says what its erasure says",
+            "since": "0.70.0",
+            "tags": [
+                "erasure",
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 5,
+                        "last_hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e",
+                        "mac": "2ed2b633a41f570f37813ced0dcdff89bf2ea563b922d3d98d8e3415dc6d159d",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "maintenance",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "somebody",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 0,
+                    "problem": "personal_mismatch",
+                    "seq": 1
+                }
+            ]
+        },
+        {
+            "id": "0032-erased-type-changed",
+            "title": "an erased row that no longer says what its erasure says",
+            "since": "0.70.0",
+            "tags": [
+                "erasure",
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 5,
+                        "last_hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e",
+                        "mac": "2ed2b633a41f570f37813ced0dcdff89bf2ea563b922d3d98d8e3415dc6d159d",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "maintenance",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "user",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 0,
+                    "problem": "personal_mismatch",
+                    "seq": 1
+                }
+            ]
+        },
+        {
+            "id": "0033-erased-salt-changed",
+            "title": "an erased row that no longer says what its erasure says",
+            "since": "0.70.0",
+            "tags": [
+                "erasure",
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 5,
+                        "last_hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e",
+                        "mac": "2ed2b633a41f570f37813ced0dcdff89bf2ea563b922d3d98d8e3415dc6d159d",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "maintenance",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": "0909090909090909090909090909090909090909090909090909090909090909",
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 0,
+                    "problem": "personal_mismatch",
+                    "seq": 1
+                }
+            ]
+        },
+        {
+            "id": "0034-erased-entry-changed",
+            "title": "an erased row that no longer says what its erasure says",
+            "since": "0.70.0",
+            "tags": [
+                "erasure",
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 5,
+                        "last_hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e",
+                        "mac": "2ed2b633a41f570f37813ced0dcdff89bf2ea563b922d3d98d8e3415dc6d159d",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "maintenance",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "dd064de121da27398745dc0d7cba53cd8285dda2b4ef75077c515dd6c9d3bf9e"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "ffffffffffffffffffffffffffffffff",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 0,
+                    "problem": "personal_mismatch",
+                    "seq": 1
+                }
+            ]
+        },
+        {
+            "id": "0035-erased-by-an-action",
+            "title": "an entry with the right event name that the log did not write about itself",
+            "since": "0.70.0",
+            "tags": [
+                "erasure",
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 5,
+                        "last_hash": "c1e9873ac5a952d4ea089a2e4848766244c18a779093ad1d032ea76effb27591",
+                        "mac": "4b40d81e50df93b5f901c4d9b081cc2a851a44068d7d01c671d3becba9dc6732",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "action",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"actor\":\"1-2,4\",\"ip\":\"1-2,4\",\"payload\":\"2\"},\"values\":7},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "c1e9873ac5a952d4ea089a2e4848766244c18a779093ad1d032ea76effb27591"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 0,
+                    "problem": "personal_missing",
+                    "seq": 1
+                }
+            ]
+        },
+        {
+            "id": "0036-erased-before",
+            "title": "an erasure entry cannot cover an entry that came after it",
+            "since": "0.70.0",
+            "tags": [
+                "erasure",
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 6,
+                        "last_hash": "c292870856606c02b3606331cbd35f91383b905f215fcaa70886f1c6efe862f8",
+                        "mac": "a0813907a3916e3e09ad76cb140b7d031fb1c5f9d366749d62ecc0586035eea9",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 5,
+                        "id": "00000000000000000000000000000006",
+                        "act": "maintenance",
+                        "event": "audit_log.personal_erased",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:06.000000Z",
+                        "sealed_at": "2026-12-24T10:00:06.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:06.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"audit_log.personal_erased\",\"id\":\"00000000000000000000000000000006\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"filedUnder\":\"e661e6c8935acee82aed125431137f219be2dac8016dbaed5ad76762c6d10836\",\"request\":null,\"seqs\":{\"ip\":\"6\"},\"values\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:06.500000Z\",\"seq\":5,\"subject\":null,\"v\":1}",
+                        "prev_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "hash": "e905530a411c2ff02abc74604a951ee37631c313287781662ecdfc942c991fc5"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 6,
+                        "id": "00000000000000000000000000000007",
+                        "act": "action",
+                        "event": "invoice.later",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:07.000000Z",
+                        "sealed_at": "2026-12-24T10:00:07.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"7b9e226fd78d1e98d9827e93ccdfaa2a6e0e2e0d7baca89af963b2eda992645a\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:07.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.later\",\"id\":\"00000000000000000000000000000007\",\"network\":{\"ip\":{\"digest\":\"ac32e5117931cf52e4b253cd29f4c69e5b4a2afe237de4bf6286dfd4731c49a4\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:07.500000Z\",\"seq\":6,\"subject\":null,\"v\":1}",
+                        "prev_hash": "e905530a411c2ff02abc74604a951ee37631c313287781662ecdfc942c991fc5",
+                        "hash": "c292870856606c02b3606331cbd35f91383b905f215fcaa70886f1c6efe862f8"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0202020202020202020202020202020202020202020202020202020202020202",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0202020202020202020202020202020202020202020202020202020202020202",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": "\"ada@example.com\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0505050505050505050505050505050505050505050505050505050505050505",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0505050505050505050505050505050505050505050505050505050505050505",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 6,
+                        "entry_id": "00000000000000000000000000000007",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0707070707070707070707070707070707070707070707070707070707070707",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 6,
+                        "entry_id": "00000000000000000000000000000007",
+                        "slot": "ip",
+                        "value": null,
+                        "salt": null,
+                        "person_type": "erased",
+                        "person_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                        "erased_by": "00000000000000000000000000000006"
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 5,
+                    "problem": "personal_missing",
+                    "seq": 6
+                }
+            ]
+        },
+        {
+            "id": "0037-personal-twice",
+            "title": "two rows for one value",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 4,
+                        "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0202020202020202020202020202020202020202020202020202020202020202",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0202020202020202020202020202020202020202020202020202020202020202",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": "\"ada@example.com\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0505050505050505050505050505050505050505050505050505050505050505",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0505050505050505050505050505050505050505050505050505050505050505",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 1,
+                    "problem": "personal_mismatch",
+                    "seq": 2
+                }
+            ]
+        },
+        {
+            "id": "0038-personal-stray",
+            "title": "a personal row of an entry that is not there",
+            "since": "0.70.0",
+            "tags": [
+                "hostile"
+            ],
+            "fn": "verify",
+            "input": {
+                "key": "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b",
+                "chains": [
+                    {
+                        "chain": "t:42",
+                        "last_seq": 4,
+                        "last_hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122",
+                        "mac": "5ff1644ad808d5016a19444202e4a119c2e5d329f96e6c919ca9b13a27993bec",
+                        "pruned_seq": 0
+                    },
+                    {
+                        "chain": "platform",
+                        "last_seq": 1,
+                        "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
+                        "pruned_seq": 0
+                    }
+                ],
+                "entries": [
+                    {
+                        "chain": "platform",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000001",
+                        "act": "maintenance",
+                        "event": "audit_log.chain_opened",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:01.000000Z",
+                        "sealed_at": "2026-12-24T10:00:01.500000Z",
+                        "actor_kind": "system",
+                        "actor_id": "fancy-audit-log",
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"maintenance\",\"actor\":{\"digest\":null,\"id\":\"fancy-audit-log\",\"kind\":\"system\"},\"approval\":null,\"at\":\"2026-12-24T10:00:01.000000Z\",\"chain\":\"platform\",\"corrects\":null,\"event\":\"audit_log.chain_opened\",\"id\":\"00000000000000000000000000000001\",\"network\":{\"ip\":{\"digest\":null,\"state\":\"none\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"chain\":\"t:42\"},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:01.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "id": "00000000000000000000000000000002",
+                        "act": "action",
+                        "event": "invoice.created",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:02.000000Z",
+                        "sealed_at": "2026-12-24T10:00:02.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"3dedb5d90017c66f578ac4973ca1a2eda311ed5f9398e25aa74546eda4e4e434\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:02.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.created\",\"id\":\"00000000000000000000000000000002\",\"network\":{\"ip\":{\"digest\":\"9973f1ea50646ff07a878efb18c4bfe79a693e0c96f891f04d124251bf924196\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"n\":1},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:02.500000Z\",\"seq\":1,\"subject\":null,\"v\":1}",
+                        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                        "hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "id": "00000000000000000000000000000003",
+                        "act": "action",
+                        "event": "invoice.sent",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:03.000000Z",
+                        "sealed_at": "2026-12-24T10:00:03.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"9c35b8d36cfcfd334930856fd98398eec3a650cbda460d5bd0e67fb43dd67e8c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:03.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.sent\",\"id\":\"00000000000000000000000000000003\",\"network\":{\"ip\":{\"digest\":\"a0e0bf1527f43a0c6504f0b39781e69eced81b18e5d96488520bc98d6756c673\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{\"email\":\"[personal]\"},\"payloadPersonal\":{\"email\":\"80efbeb0e6ad5dd0314d90952a236209cf624c553e61db958d9dd100f6c6229c\"},\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:03.500000Z\",\"seq\":2,\"subject\":null,\"v\":1}",
+                        "prev_hash": "94691cc636e7eefb5ca706539927910e7367eb6516e43ea514038fd9be3da45f",
+                        "hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "id": "00000000000000000000000000000004",
+                        "act": "action",
+                        "event": "invoice.viewed",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:04.000000Z",
+                        "sealed_at": "2026-12-24T10:00:04.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"58ba4ba7df708105a781efc58ca27bc7c49de1834502d494768494f543e06902\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:04.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.viewed\",\"id\":\"00000000000000000000000000000004\",\"network\":{\"ip\":{\"digest\":\"778a0a57e1c313e8c967bffd7a115196106d9b08b46075ebec05abbad4c71252\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:04.500000Z\",\"seq\":3,\"subject\":null,\"v\":1}",
+                        "prev_hash": "5f23bff306be4e3e284978a1085b99426b770bfe3205a7f394476449c9e0be14",
+                        "hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb"
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "id": "00000000000000000000000000000005",
+                        "act": "action",
+                        "event": "invoice.paid",
+                        "outcome": "succeeded",
+                        "at": "2026-12-24T10:00:05.000000Z",
+                        "sealed_at": "2026-12-24T10:00:05.500000Z",
+                        "actor_kind": "person",
+                        "actor_id": null,
+                        "subject_type": null,
+                        "subject_id": null,
+                        "corrects": null,
+                        "body": "{\"act\":\"action\",\"actor\":{\"digest\":\"74586a0f8826d0c63eebd4fe624f2d5947f36cdc7212f50a919f51c47e3aee0c\",\"id\":null,\"kind\":\"person\"},\"approval\":null,\"at\":\"2026-12-24T10:00:05.000000Z\",\"chain\":\"t:42\",\"corrects\":null,\"event\":\"invoice.paid\",\"id\":\"00000000000000000000000000000005\",\"network\":{\"ip\":{\"digest\":\"efe2daaccd86134c2d06c5f0840a4c426c1b2fc156a0fb5e251fad38f5b22b42\",\"state\":\"recorded\"},\"userAgent\":{\"digest\":null,\"state\":\"none\"}},\"onBehalfOf\":null,\"outcome\":\"succeeded\",\"payload\":{},\"payloadPersonal\":null,\"purpose\":\"fancy-audit-log\",\"redacted\":[],\"sealedAt\":\"2026-12-24T10:00:05.500000Z\",\"seq\":4,\"subject\":null,\"v\":1}",
+                        "prev_hash": "9c393c81116c94e36278377d8dc8ac03d241e1d01b22b7b1a360f0da9745bdcb",
+                        "hash": "02a3b34b83fd97184d30dbdacfc2409f405b1c030c1e4b701de3466c5dd51122"
+                    }
+                ],
+                "personal": [
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0202020202020202020202020202020202020202020202020202020202020202",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 1,
+                        "entry_id": "00000000000000000000000000000002",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0202020202020202020202020202020202020202020202020202020202020202",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 2,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "payload:email",
+                        "value": "\"ada@example.com\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "actor",
+                        "value": "{\"id\":\"9\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 3,
+                        "entry_id": "00000000000000000000000000000004",
+                        "slot": "ip",
+                        "value": "\"203.0.113.9\"",
+                        "salt": "0404040404040404040404040404040404040404040404040404040404040404",
+                        "person_type": "user",
+                        "person_id": "9",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "actor",
+                        "value": "{\"id\":\"7\",\"name\":null,\"type\":\"user\"}",
+                        "salt": "0505050505050505050505050505050505050505050505050505050505050505",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 4,
+                        "entry_id": "00000000000000000000000000000005",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0505050505050505050505050505050505050505050505050505050505050505",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    },
+                    {
+                        "chain": "t:42",
+                        "seq": 99,
+                        "entry_id": "00000000000000000000000000000003",
+                        "slot": "ip",
+                        "value": "\"203.0.113.7\"",
+                        "salt": "0303030303030303030303030303030303030303030303030303030303030303",
+                        "person_type": "user",
+                        "person_id": "7",
+                        "erased_by": null
+                    }
+                ]
+            },
+            "expected": [
+                {
+                    "chain": "platform",
+                    "ok": true,
+                    "checked": 1,
+                    "problem": null,
+                    "seq": null
+                },
+                {
+                    "chain": "t:42",
+                    "ok": false,
+                    "checked": 4,
+                    "problem": "personal_mismatch",
+                    "seq": 99
+                }
+            ]
+        },
+        {
+            "id": "0039-pruned-once",
             "title": "the oldest two entries pruned",
             "since": "0.70.0",
             "tags": [
@@ -6813,14 +9140,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "216fca778e578affcb8ed65cc9bc9ad169181d30ba81a9eeb82068266965e4dc",
-                        "mac": "da999a51dbb7468f8aabdb3b7b8e961660555ff3dd33aa3cf0f3c155c0190e27",
+                        "mac": "75c6101068b7465053c459905f6c6520329a98c33c449b6c455c9cf52f826972",
                         "pruned_seq": 2
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -6963,7 +9290,7 @@
             ]
         },
         {
-            "id": "0031-pruned-twice",
+            "id": "0040-pruned-twice",
             "title": "pruned twice: the newest pruning entry counts",
             "since": "0.70.0",
             "tags": [
@@ -6977,14 +9304,14 @@
                         "chain": "t:42",
                         "last_seq": 6,
                         "last_hash": "9b42089d2c39f416a4b73a5744c78ac5ef9106d67ad1be0453a12ebe91428d2d",
-                        "mac": "c1dd1b2b62049e53c0754a37514b815f4d5952d36e578cee79a4b4613bdab61c",
+                        "mac": "b2f7d3b87fedcd9761788040c965629d87a3ffb82e51e91a2e8b1310ab79e771",
                         "pruned_seq": 3
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -7105,7 +9432,7 @@
             ]
         },
         {
-            "id": "0032-pruned-all",
+            "id": "0041-pruned-all",
             "title": "everything pruned still leaves the pruning entry",
             "since": "0.70.0",
             "tags": [
@@ -7119,14 +9446,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "5eb788b040421b413b65e05552b6af28fed929092c07f1e90dbd1f2e2cb25e31",
-                        "mac": "1f0525b451d1ed3fef7f098574e2b3d1ab8586e836e8ffae06362ad1335b31db",
+                        "mac": "f0b58120bab665f5062c5e0b48f9a2c3c012d0220635300e0586b8c78b9edfef",
                         "pruned_seq": 4
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -7188,7 +9515,7 @@
             ]
         },
         {
-            "id": "0033-prune-too-much",
+            "id": "0042-prune-too-much",
             "title": "more removed than the pruning entry says",
             "since": "0.70.0",
             "tags": [
@@ -7202,14 +9529,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "216fca778e578affcb8ed65cc9bc9ad169181d30ba81a9eeb82068266965e4dc",
-                        "mac": "da999a51dbb7468f8aabdb3b7b8e961660555ff3dd33aa3cf0f3c155c0190e27",
+                        "mac": "75c6101068b7465053c459905f6c6520329a98c33c449b6c455c9cf52f826972",
                         "pruned_seq": 2
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -7334,7 +9661,7 @@
             ]
         },
         {
-            "id": "0034-prune-too-little",
+            "id": "0043-prune-too-little",
             "title": "an entry the pruning entry says is gone",
             "since": "0.70.0",
             "tags": [
@@ -7348,14 +9675,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "216fca778e578affcb8ed65cc9bc9ad169181d30ba81a9eeb82068266965e4dc",
-                        "mac": "da999a51dbb7468f8aabdb3b7b8e961660555ff3dd33aa3cf0f3c155c0190e27",
+                        "mac": "75c6101068b7465053c459905f6c6520329a98c33c449b6c455c9cf52f826972",
                         "pruned_seq": 2
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -7516,7 +9843,7 @@
             ]
         },
         {
-            "id": "0035-prune-column",
+            "id": "0044-prune-column",
             "title": "the chain row says another pruning point",
             "since": "0.70.0",
             "tags": [
@@ -7530,14 +9857,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "216fca778e578affcb8ed65cc9bc9ad169181d30ba81a9eeb82068266965e4dc",
-                        "mac": "da999a51dbb7468f8aabdb3b7b8e961660555ff3dd33aa3cf0f3c155c0190e27",
+                        "mac": "75c6101068b7465053c459905f6c6520329a98c33c449b6c455c9cf52f826972",
                         "pruned_seq": 1
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -7680,7 +10007,7 @@
             ]
         },
         {
-            "id": "0036-corrected",
+            "id": "0045-corrected",
             "title": "a correction is one more entry",
             "since": "0.70.0",
             "tags": [
@@ -7694,14 +10021,14 @@
                         "chain": "t:42",
                         "last_seq": 5,
                         "last_hash": "fc5dcfe358582a62f6025a37578d842e7a2e935874ae23265f0e5200f901b314",
-                        "mac": "82e5c3f84dadcd4ee0ea5713433bf867ce824a1f06578b174133cb270f9c32f8",
+                        "mac": "d699f29ad59f5d39ff983ffa65a2d99d66982e91fb371175d33a4b80ea09fce0",
                         "pruned_seq": 0
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],
@@ -7935,7 +10262,7 @@
             ]
         },
         {
-            "id": "0037-corrected-then-pruned",
+            "id": "0046-corrected-then-pruned",
             "title": "the original pruned, its correction kept",
             "since": "0.70.0",
             "tags": [
@@ -7950,14 +10277,14 @@
                         "chain": "t:42",
                         "last_seq": 6,
                         "last_hash": "7dd1cfd10ead9c181b63f4b03ac193b026e8622c529d202cae591041574cc7dc",
-                        "mac": "f737ff7308226d9fca3126984e681f141e1d357d86f6effa8d50f5f7f598acaa",
+                        "mac": "36f7ac5c24183f21f47bdc2052da242ef49ec7a6ffebb0b6e2f4d6179da0681b",
                         "pruned_seq": 2
                     },
                     {
                         "chain": "platform",
                         "last_seq": 1,
                         "last_hash": "680134594c7a0a031f1fff60bc47f4d73f1744c7f10f2fc75ddb10a5d358443f",
-                        "mac": "b15de105d3ee4d70555e39aeef21f2817013d120c701cd5ca265b1ae076b3c6c",
+                        "mac": "3c4d77e7a9d80680bb4bcefe34642586683be7b3a4f7e20cfc49ca5206a339f6",
                         "pruned_seq": 0
                     }
                 ],

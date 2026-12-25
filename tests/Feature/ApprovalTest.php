@@ -70,6 +70,10 @@ it('rejects a link to a later entry', function (): void {
     foreach (['id' => $later, 'fields' => str_replace($approval, $later, DB::table('audit_log_inbox')->where('id', $approval)->value('fields'))] as $column => $value) {
         DB::table('audit_log_inbox')->whereIn('id', [$approval, $later])->where('id', '!=', $action)->update([$column => $value]);
     }
+    // Signed again, as if the package had written it so: what is tested here is the order.
+    $row = (array) DB::table('audit_log_inbox')->where('id', $later)->first();
+    unset($row['mac']);
+    DB::table('audit_log_inbox')->where('id', $later)->update(['mac' => app(FancyAuditLog\HeadKeys::class)->signed($row)['mac']]);
     DB::commit();
 
     expect(auditBody($later)->act)->toBe('approval')->and(auditBody($action)->approval->reason)->toBe('not_found');

@@ -173,7 +173,7 @@ it('exits non-zero for any problem, and always says what it visited', function (
 
     entry(2)->update(['body' => '{}']);
     [$code, $text] = auditCommand(VerifyCommand::class, ['--tenant' => '42']);
-    expect($code)->toBe(1)->and($text)->toContain('[t:42] FAILED at entry 2: hash_mismatch.')->toContain('Visited 1 chains');
+    expect($code)->toBe(1)->and($text)->toContain('[t:42] FAILED at entry 2: hash_mismatch.')->toContain('Visited 2 chains');
 
     expect(auditCommand(VerifyCommand::class, ['--tenant' => 'nobody'])[0])->toBe(1)
         ->and(auditCommand(VerifyCommand::class, ['--tenant' => '42', '--unassigned' => true])[0])->toBe(2)

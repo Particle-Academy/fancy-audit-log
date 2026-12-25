@@ -35,7 +35,11 @@ final class Draft
         return (string) $this->fields['event'];
     }
 
-    /** @return array{id: string, chain: string, saved_at: string, fields: string, personal: string} */
+    /**
+     * Its stored form, still without the keyed check that {@see HeadKeys::signed()} adds.
+     *
+     * @return array{id: string, chain: string, saved_at: string, fields: string, personal: string}
+     */
     public function toRow(): array
     {
         return [
@@ -47,8 +51,12 @@ final class Draft
         ];
     }
 
-    /** @param array<string, mixed> $row */
-    public static function fromRow(array $row): self
+    /**
+     * Only for a row whose keyed check was good.
+     *
+     * @param  array<string, mixed>  $row
+     */
+    public static function fromRow(#[\SensitiveParameter] array $row): self
     {
         $personal = json_decode((string) $row['personal'], true, 512, JSON_THROW_ON_ERROR);
 

@@ -8,15 +8,15 @@ use stdClass;
 
 /**
  * Turns stored rows into what a viewer gets: the body itself, with the
- * personal values that still exist filled in, plus `hash`, `correctedBy`,
- * `correctsPruned`, `erased`, `missing` and `damaged`.
+ * personal values that still exist filled in, plus `hash`, `correctedBy` (the
+ * newest ones), `correctionCount`, `correctsPruned`, `erased`, `missing` and `damaged`.
  *
  * Nothing shown comes from a search column. No text is escaped or cleaned
  * here: a viewer must treat all of it as untrusted and show hidden characters.
  */
 final class Presenter
 {
-    public function __construct(private readonly Store $store) {}
+    public function __construct(private readonly Store $store, private readonly int $corrections = Limits::DEFAULTS['corrections']) {}
 
     /**
      * @param  list<array<string, mixed>>  $rows
@@ -29,8 +29,8 @@ final class Presenter
             return [];
         }
         $corrections = [];
-        foreach ($this->store->correctionsOf(array_map(strval(...), array_column($rows, 'id'))) as $c) {
-            $corrections[$c['chain']][$c['corrects']][] = $c['id'];
+        foreach ($this->store->correctionCounts(array_map(strval(...), array_column($rows, 'id'))) as $c) {
+            $corrections[$c['chain']][$c['corrects']] = [$c['count'], $this->store->correctionsOf($c['chain'], $c['corrects'], $this->corrections)];
         }
         $personal = $this->personalOf($rows);
 
@@ -41,7 +41,7 @@ final class Presenter
                 return ['id' => $row['id'], 'chain' => $row['chain'], 'seq' => (int) $row['seq'], 'hash' => $row['hash'], 'damaged' => true];
             }
             $view = [];
-            $view['correctedBy'] = $corrections[$row['chain']][$row['id']] ?? [];
+            [$view['correctionCount'], $view['correctedBy']] = $corrections[$row['chain']][$row['id']] ?? [0, []];
             $view['correctsPruned'] = $body->corrects !== null && $this->store->find((string) $row['chain'], $body->corrects) === null;
             $view['erased'] = $view['missing'] = [];
             foreach (array_keys(Entry::digests($body)) as $slot) {

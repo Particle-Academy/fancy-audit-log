@@ -8,7 +8,6 @@ use Closure;
 use FancyAuditLog\AuditException;
 use FancyAuditLog\ChainHead;
 use FancyAuditLog\Criteria;
-use FancyAuditLog\Draft;
 use FancyAuditLog\Limits;
 use FancyAuditLog\PersonalValue;
 use FancyAuditLog\Store;
@@ -20,7 +19,7 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Throwable;
 
-/** The four tables, on SQLite, MySQL and PostgreSQL. */
+/** The five tables, on SQLite, MySQL and PostgreSQL. */
 final class DatabaseStore implements Store
 {
     private const CHAINS = 'audit_log_chains';
@@ -31,6 +30,11 @@ final class DatabaseStore implements Store
 
     private const PERSONAL = 'audit_log_personal';
 
+    private const ERASED = 'audit_log_erased';
+
+    /** How many chains are held right now, one inside the other. */
+    private int $holding = 0;
+
     /** @param Closure(): Connection $connection asked for each time, because a host may purge and reconnect */
     public function __construct(private readonly Closure $connection, private readonly Limits $limits) {}
 
@@ -39,10 +43,10 @@ final class DatabaseStore implements Store
         return ($this->connection)();
     }
 
-    public function save(Draft $draft): void
+    public function save(#[\SensitiveParameter] array $row): void
     {
         $db = $this->connection();
-        $insert = fn () => $this->table(self::INBOX)->insert($draft->toRow());
+        $insert = fn () => $this->table(self::INBOX)->insert($row);
         // Inside a transaction a savepoint goes round it: on PostgreSQL a failed insert would otherwise
         // end the app's own transaction, and an app that chose `report` was promised its action goes on.
         $db->transactionLevel() > 0 ? $db->transaction($insert) : $insert();
@@ -51,9 +55,10 @@ final class DatabaseStore implements Store
     public function locked(string $chain, callable $work): mixed
     {
         $db = $this->connection();
+        $holding = $this->holding;
         for ($try = 1; ; $try++) {
             try {
-                return $db->transaction(function () use ($chain, $work): mixed {
+                return $db->transaction(function () use ($chain, $work, $holding): mixed {
                     // The write comes before any read. SQLite then waits its turn instead of failing when a read
                     // turns into a write, MySQL reads what is newest, and PostgreSQL holds the row.
                     $created = false;
@@ -66,6 +71,8 @@ final class DatabaseStore implements Store
                     $row = $this->table(self::CHAINS)->where('chain', $chain)->lockForUpdate()->first()
                         ?? throw new AuditException('The audit chain row went away while it was held.');
 
+                    $this->holding = $holding + 1;
+
                     return $work(self::headOf($row), $created);
                 });
             } catch (Throwable $e) {
@@ -73,7 +80,10 @@ final class DatabaseStore implements Store
                 if ($try > $this->limits->sealRetries || $db->transactionLevel() > 0 || ! $this->canRetry($e)) {
                     throw $e;
                 }
+                $this->holding = $holding;
                 usleep($this->limits->sealRetryWaitMs * 1000 * $try);
+            } finally {
+                $this->holding = $holding;
             }
         }
     }
@@ -107,35 +117,77 @@ final class DatabaseStore implements Store
 
     public function waiting(string $chain, int $limit): array
     {
-        return $this->table(self::INBOX)->where('chain', $chain)->orderBy('position')->limit($limit)->get()
-            ->map(static fn (object $row): Draft => Draft::fromRow((array) $row))->all();
+        return $this->current($this->table(self::INBOX)->whereNull('refused')->where('chain', $chain)->orderBy('position')->limit($limit))->get()
+            ->map(static fn (object $row): array => (array) $row)->all();
+    }
+
+    public function chainsStored(): array
+    {
+        $names = [];
+        foreach ([self::ENTRIES, self::PERSONAL] as $table) {
+            // From one name to the next through the index: one short read per chain, however many rows each has.
+            for ($name = $this->table($table)->min('chain'); $name !== null; $name = $this->table($table)->where('chain', '>', $name)->min('chain')) {
+                $names[(string) $name] = (string) $name;
+            }
+        }
+
+        return self::sorted($names);
     }
 
     public function chainsWaiting(): array
     {
-        return self::sorted($this->table(self::INBOX)->distinct()->pluck('chain')->all());
+        return self::sorted($this->current($this->table(self::INBOX)->whereNull('refused')->distinct(), true)->pluck('chain')->all());
     }
 
     public function waitingInfo(string $chain): array
     {
-        $row = $this->table(self::INBOX)->where('chain', $chain)->selectRaw('count(*) as waiting, min(saved_at) as oldest')->first();
+        $row = $this->table(self::INBOX)->whereNull('refused')->where('chain', $chain)->selectRaw('count(*) as waiting, min(saved_at) as oldest')->first();
 
         return ['count' => (int) $row->waiting, 'oldest' => $row->oldest];
     }
 
-    public function claim(Draft $draft): bool
+    public function claim(int $position): bool
     {
-        return $this->table(self::INBOX)->where('id', $draft->id)->delete() === 1;
+        return $this->table(self::INBOX)->where('position', $position)->delete() === 1;
     }
 
-    public function findWaiting(string $chain, string $id): ?Draft
+    public function findWaiting(string $chain, string $id): ?array
     {
-        $row = $this->table(self::INBOX)->where('chain', $chain)->where('id', $id)->first();
+        $row = $this->table(self::INBOX)->whereNull('refused')->where('chain', $chain)->where('id', $id)->first();
 
-        return $row === null ? null : Draft::fromRow((array) $row);
+        return $row === null ? null : (array) $row;
     }
 
-    public function insert(array $row, array $personal): void
+    public function inboxRow(int $position): ?array
+    {
+        $row = $this->table(self::INBOX)->where('position', $position)->first();
+
+        return $row === null ? null : (array) $row;
+    }
+
+    public function refuse(int $position, ?string $problem): void
+    {
+        $this->table(self::INBOX)->where('position', $position)->update(['refused' => $problem, 'resolved_by' => null]);
+    }
+
+    public function resolve(int $position, string $entryId): void
+    {
+        $this->table(self::INBOX)->where('position', $position)->update(['resolved_by' => $entryId]);
+    }
+
+    public function refused(?string $chain, int $after, int $limit): array
+    {
+        return $this->current($this->table(self::INBOX)->whereNotNull('refused')->where('position', '>', $after)
+            ->when($chain !== null, static fn (Builder $q) => $q->where('chain', $chain))->orderBy('position')->limit($limit), true)
+            ->get()->map(static fn (object $row): array => (array) $row)->all();
+    }
+
+    public function knows(string $id): bool
+    {
+        return $this->current($this->table(self::ENTRIES)->where('id', $id)->limit(1))->get(['id'])->isNotEmpty();
+    }
+
+    public function insert(array $row, #[\SensitiveParameter] array $personal): void
     {
         $this->table(self::ENTRIES)->insert($row);
         if ($personal !== []) {
@@ -148,12 +200,12 @@ final class DatabaseStore implements Store
 
     public function find(string $chain, string $id): ?array
     {
-        return self::rows($this->table(self::ENTRIES)->where('chain', $chain)->where('id', $id)->limit(1))[0] ?? null;
+        return self::rows($this->current($this->table(self::ENTRIES)->where('chain', $chain)->where('id', $id)->limit(1)))[0] ?? null;
     }
 
     public function page(string $chain, int $after, int $limit): array
     {
-        return self::rows($this->table(self::ENTRIES)->where('chain', $chain)->where('seq', '>', $after)->orderBy('seq')->limit($limit));
+        return self::rows($this->current($this->table(self::ENTRIES)->where('chain', $chain)->where('seq', '>', $after)->orderBy('seq')->limit($limit)));
     }
 
     public function entriesAt(string $chain, array $seqs): array
@@ -174,7 +226,7 @@ final class DatabaseStore implements Store
 
     public function firstSeqFrom(string $chain, string $cutoff): ?int
     {
-        $seq = $this->table(self::ENTRIES)->where('chain', $chain)->where('at', '>=', $cutoff)->min('seq');
+        $seq = $this->current($this->table(self::ENTRIES)->where('chain', $chain)->where('at', '>=', $cutoff))->min('seq');
 
         return $seq === null ? null : (int) $seq;
     }
@@ -186,20 +238,66 @@ final class DatabaseStore implements Store
 
     public function personalAt(string $chain, array $seqs): array
     {
-        return self::rows($this->table(self::PERSONAL)->where('chain', $chain)->whereIntegerInRaw('seq', $seqs));
+        return self::rows($this->current($this->table(self::PERSONAL)->where('chain', $chain)->whereIntegerInRaw('seq', $seqs)));
     }
 
-    public function chainsOf(string $type, string $id): array
+    public function strayPersonal(string $chain, int $low, int $high): ?int
     {
-        return self::sorted($this->table(self::PERSONAL)->where('person_type', $type)->where('person_id', $id)->distinct()->pluck('chain')->all());
+        $seq = $this->table(self::PERSONAL)->where('chain', $chain)
+            ->where(static fn (Builder $q) => $q->where('seq', '<=', $low)->orWhere('seq', '>', $high))
+            // In one statement: an entry sealed a moment ago is there together with its values.
+            ->whereNotExists(static fn (Builder $q) => $q->from(self::ENTRIES)
+                ->whereColumn(self::ENTRIES.'.chain', self::PERSONAL.'.chain')->whereColumn(self::ENTRIES.'.seq', self::PERSONAL.'.seq'))
+            ->min('seq');
+
+        return $seq === null ? null : (int) $seq;
     }
 
-    public function valuesOf(string $chain, string $type, string $id): array
+    public function hasPersonType(string $type): bool
+    {
+        return $this->table(self::PERSONAL)->where('person_type', $type)->limit(1)->get(['id'])->isNotEmpty();
+    }
+
+    public function chainsOf(string $type, #[\SensitiveParameter] string $id): array
+    {
+        return self::sorted($this->current($this->table(self::PERSONAL)->where('person_type', $type)->where('person_id', $id)->distinct(), true)->pluck('chain')->all());
+    }
+
+    public function valuesOf(string $chain, string $type, #[\SensitiveParameter] string $id, int $limit): array
     {
         // A locking read, so that MySQL shows what was sealed after an outer transaction began.
         return $this->table(self::PERSONAL)->where('chain', $chain)->where('person_type', $type)->where('person_id', $id)
-            ->orderBy('seq')->orderBy('id')->lockForUpdate()->get(['seq', 'slot'])
+            ->orderBy('seq')->orderBy('id')->limit($limit)->lockForUpdate()->get(['seq', 'slot'])
             ->map(static fn (object $row): array => ['seq' => (int) $row->seq, 'slot' => (string) $row->slot])->all();
+    }
+
+    public function seqsOf(string $chain, string $type, #[\SensitiveParameter] string $id, int $after, int $limit): array
+    {
+        return array_map(intval(...), $this->table(self::PERSONAL)->where('chain', $chain)->where('person_type', $type)->where('person_id', $id)
+            ->where('seq', '>', $after)->distinct()->orderBy('seq')->limit($limit)->pluck('seq')->all());
+    }
+
+    public function countOf(string $type, #[\SensitiveParameter] string $id): int
+    {
+        return $this->table(self::PERSONAL)->where('person_type', $type)->where('person_id', $id)->count();
+    }
+
+    public function rememberErased(array $row): void
+    {
+        $this->table(self::ERASED)->upsert([$row], ['who'], ['erased_at', 'pseudonym', 'mac']);
+    }
+
+    public function erased(array $who): array
+    {
+        return $this->current($this->table(self::ERASED)->whereIn('who', $who), true)->get()->map(static fn (object $row): array => (array) $row)->all();
+    }
+
+    public function whenCommitted(Closure $work): void
+    {
+        $db = $this->connection();
+        if ($db->transactionLevel() > 0) {
+            $db->afterCommit($work);
+        }
     }
 
     public function clear(string $chain, array $values, string $erasedBy, ?string $pseudonym): void
@@ -221,7 +319,7 @@ final class DatabaseStore implements Store
         $this->table(self::ENTRIES)->where('chain', $chain)->where('seq', '<=', $seq)->delete();
     }
 
-    public function search(Criteria $criteria, int $limit): array
+    public function search(#[\SensitiveParameter] Criteria $criteria, int $limit): array
     {
         $c = $criteria;
         $query = $this->table(self::ENTRIES);
@@ -253,10 +351,15 @@ final class DatabaseStore implements Store
         return self::rows(($c->chain === null ? $query->orderByDesc('at')->orderByDesc('id') : $query->orderByDesc('seq'))->limit($limit));
     }
 
-    public function correctionsOf(array $ids): array
+    public function correctionCounts(array $ids): array
     {
-        return array_map(static fn (object $row): array => (array) $row,
-            $this->table(self::ENTRIES)->whereIn('corrects', $ids)->orderBy('seq')->get(['chain', 'corrects', 'id'])->all());
+        return $this->table(self::ENTRIES)->whereIn('corrects', $ids)->groupBy('chain', 'corrects')->selectRaw('chain, corrects, count(*) as times')->get()
+            ->map(static fn (object $row): array => ['chain' => (string) $row->chain, 'corrects' => (string) $row->corrects, 'count' => (int) $row->times])->all();
+    }
+
+    public function correctionsOf(string $chain, string $id, int $limit): array
+    {
+        return array_reverse($this->table(self::ENTRIES)->where('chain', $chain)->where('corrects', $id)->orderByDesc('seq')->limit($limit)->pluck('id')->all());
     }
 
     private function takeTurn(string $chain): int
@@ -268,6 +371,20 @@ final class DatabaseStore implements Store
     private function canRetry(Throwable $e): bool
     {
         return $e instanceof UniqueConstraintViolationException || new ConcurrencyErrorDetector()->causedByConcurrencyError($e);
+    }
+
+    /**
+     * The newest committed rows, also inside a transaction the app began
+     * earlier. MySQL answers a plain read there from a snapshot taken at the
+     * first read, and an entry sealed since would be missing. PostgreSQL at its
+     * default level and SQLite do not need it.
+     */
+    private function current(Builder $query, bool $always = false): Builder
+    {
+        $db = $this->connection();
+
+        return ($always || $this->holding > 0) && $db->transactionLevel() > 0 && in_array($db->getDriverName(), ['mysql', 'mariadb'], true)
+            ? $query->sharedLock() : $query;
     }
 
     /** Always the connection that writes: a replica that lags would look like a broken chain. */

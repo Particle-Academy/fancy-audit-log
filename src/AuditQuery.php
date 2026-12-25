@@ -15,6 +15,7 @@ final readonly class AuditQuery
      * @internal start one with forTenant(), unassigned() or acrossTenants()
      *
      * @param  Closure(): VerificationStatus  $verification
+     * @param  (Closure(string): string)|null  $typeOf
      */
     public function __construct(
         private Store $store,
@@ -23,6 +24,7 @@ final readonly class AuditQuery
         private Criteria $criteria,
         private Closure $verification,
         private ?int $size = null,
+        private ?Closure $typeOf = null,
     ) {}
 
     public function event(string $event): self
@@ -45,6 +47,8 @@ final readonly class AuditQuery
     /** By who did it. A person is found beside the chain, so an erased one is not found by their id. */
     public function actor(Actor $actor): self
     {
+        $actor = $this->typeOf === null ? $actor : $actor->typed($this->typeOf);
+
         return $actor->isPerson()
             ? $this->with(actorKind: $actor->kind, actorId: null, actorPerson: [(string) $actor->type, (string) $actor->id])
             : $this->with(actorKind: $actor->kind, actorId: $actor->id, actorPerson: null);
@@ -59,9 +63,9 @@ final readonly class AuditQuery
         return $this->with(actorKind: $kind, actorId: null, actorPerson: null);
     }
 
-    public function subject(string $type, string|int|null $id = null): self
+    public function subject(string $type, #[\SensitiveParameter] string|int|null $id = null): self
     {
-        return $this->with(subject: [$type, $id === null ? null : (string) $id]);
+        return $this->with(subject: [$this->typeOf === null ? $type : ($this->typeOf)($type), $id === null ? null : (string) $id]);
     }
 
     /** From this moment on, by when `audit()` was called. */
@@ -83,11 +87,16 @@ final readonly class AuditQuery
             throw new AuditRefused('A page holds at least 1 entry.');
         }
 
-        return new self($this->store, $this->presenter, $this->limits, $this->criteria, $this->verification, min($size, $this->limits->pageMax));
+        return new self($this->store, $this->presenter, $this->limits, $this->criteria, $this->verification, min($size, $this->limits->pageMax), $this->typeOf);
     }
 
     /** One page, newest first. `$cursor` is the previous page's `nextCursor`. */
     public function page(?string $cursor = null): AuditPage
+    {
+        return StoreFailed::guard('reading', fn (): AuditPage => $this->read($cursor));
+    }
+
+    private function read(?string $cursor): AuditPage
     {
         $size = $this->size ?? $this->limits->page;
         $rows = $this->store->search($cursor === null ? $this->criteria : $this->after($cursor), $size + 1);
@@ -102,9 +111,11 @@ final readonly class AuditQuery
     /** One entry of this chain, or null. */
     public function find(string $id): ?array
     {
-        $row = $this->criteria->chain === null || ! EntryBuilder::isId($id) ? null : $this->store->find($this->criteria->chain, $id);
+        return StoreFailed::guard('reading', function () use ($id): ?array {
+            $row = $this->criteria->chain === null || ! EntryBuilder::isId($id) ? null : $this->store->find($this->criteria->chain, $id);
 
-        return $row === null ? null : $this->presenter->present([$row])[0];
+            return $row === null ? null : $this->presenter->present([$row])[0];
+        });
     }
 
     /** What may be said about this chain. Verification is per chain, so there is no answer across tenants. */
@@ -114,7 +125,7 @@ final readonly class AuditQuery
             throw new AuditRefused('Each chain is verified on its own. Ask for one tenant, or use the report of audit-log:verify.');
         }
 
-        return ($this->verification)();
+        return StoreFailed::guard('reading', $this->verification);
     }
 
     private function after(string $cursor): Criteria
@@ -131,6 +142,6 @@ final readonly class AuditQuery
 
     private function with(mixed ...$changes): self
     {
-        return new self($this->store, $this->presenter, $this->limits, $this->criteria->with(...$changes), $this->verification, $this->size);
+        return new self($this->store, $this->presenter, $this->limits, $this->criteria->with(...$changes), $this->verification, $this->size, $this->typeOf);
     }
 }

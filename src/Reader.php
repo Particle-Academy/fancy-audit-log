@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FancyAuditLog;
 
+use Closure;
+
 /**
  * The only way into the log. A read starts by saying whose entries it wants,
  * and the app's policy answers before a query exists.
@@ -18,6 +20,8 @@ final class Reader
         private readonly HeadKeys $keys,
         private readonly Clock $clock,
         private readonly Limits $limits,
+        /** @var (Closure(string): string)|null the app's one word for each kind of person */
+        private readonly ?Closure $typeOf = null,
     ) {}
 
     /** One tenant's entries. A null or empty tenant is refused: it never means all of them. */
@@ -56,7 +60,7 @@ final class Reader
 
     private function query(?string $chain): AuditQuery
     {
-        return new AuditQuery($this->store, new Presenter($this->store), $this->limits, new Criteria($chain),
-            fn (): VerificationStatus => VerificationStatus::of($chain === null ? null : $this->store->head($chain), $this->keys, $this->clock->now(), $this->limits->staleDays));
+        return new AuditQuery($this->store, new Presenter($this->store, $this->limits->corrections), $this->limits, new Criteria($chain),
+            fn (): VerificationStatus => VerificationStatus::of($chain === null ? null : $this->store->head($chain), $this->keys, $this->clock->now(), $this->limits->staleDays), typeOf: $this->typeOf);
     }
 }

@@ -81,7 +81,7 @@ final class EntryBuilder
         if ($subject !== null) {
             $this->assertType($subject->type, 'subject');
             $subjectId = $subject->id === null ? null : $this->id($subject->id, 'subject');
-            $subjectIsPerson = $subjectId !== null && in_array($subject->type, $this->personTypes, true);
+            $subjectIsPerson = $subjectId !== null && ($subject->isPerson || in_array($subject->type, $this->personTypes, true));
             $subjectField = [
                 'digest' => $subjectIsPerson ? $keep(PersonalValue::SUBJECT, ['id' => $subjectId, 'type' => $subject->type], $subject->type, $subjectId) : null,
                 'id' => $subjectIsPerson ? null : $subjectId,
@@ -140,18 +140,23 @@ final class EntryBuilder
 
     private function cleaned(Actor $actor): Actor
     {
-        if ($actor->kind === Actor::UNKNOWN) {
-            return $actor;
-        }
         if ($actor->isPerson()) {
             $this->assertType((string) $actor->type, 'person');
         }
 
         return $actor->with(
-            $this->id((string) $actor->id, $actor->kind),
-            $actor->name === null ? null : $this->redactor->text(Text::cut($actor->name, $this->limits->name)),
+            $actor->kind === Actor::UNKNOWN ? null : $this->id((string) $actor->id, $actor->kind),
+            $actor->name === null ? null : $this->line($actor->name),
             $actor->onBehalfOf === null ? null : $this->cleaned($actor->onBehalfOf),
+            $actor->reason === null ? null : $this->line($actor->reason),
         );
+    }
+
+    /** A short text from the app: valid, at most as long as a name, and replaced when it has a secret's shape. */
+    public function line(#[\SensitiveParameter] string $text): string
+    {
+        // Looked at before it is cut to size, so that the cut cannot leave the first half of a secret.
+        return Redactor::looksSecret(Text::cut($text, $this->limits->name * 4)) ? Redactor::REDACTED : Text::cut($text, $this->limits->name);
     }
 
     /**
@@ -185,8 +190,8 @@ final class EntryBuilder
 
     private function assertType(string $type, string $what): void
     {
-        if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_.:\\\\-]{0,63}\z/', $type) !== 1 || $type === PersonalValue::ERASED) {
-            throw new AuditRefused("A {$what} type is 1 to 64 letters, digits, dots, dashes, colons, underscores or backslashes, and not \"".PersonalValue::ERASED.'".');
+        if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_.:\\\\-]*\z/', $type) !== 1 || strlen($type) > $this->limits->subjectType || $type === PersonalValue::ERASED) {
+            throw new AuditRefused("A {$what} type is 1 to {$this->limits->subjectType} letters, digits, dots, dashes, colons, underscores or backslashes, and not \"".PersonalValue::ERASED.'".');
         }
     }
 

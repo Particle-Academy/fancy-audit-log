@@ -17,6 +17,7 @@ final readonly class Limits
         'payload_keys' => 100,
         'payload_string' => 2048,
         'event' => 96,
+        'subject_type' => 191,
         'subject_id' => 191,
         'name' => 191,
         'user_agent' => 512,
@@ -30,10 +31,12 @@ final readonly class Limits
         'verify_page' => 500,
         'verify_restarts' => 3,
         'stale_days' => 7,
+        'waiting_minutes' => 60,
+        'corrections' => 20,
     ];
 
     /** The width of the column behind the limit. A larger value could not be stored. */
-    private const CEILINGS = ['event' => 191, 'subject_id' => 191];
+    private const CEILINGS = ['event' => 191, 'subject_type' => 191, 'subject_id' => 191];
 
     private function __construct(
         public int $payloadBytes,
@@ -41,6 +44,7 @@ final readonly class Limits
         public int $payloadKeys,
         public int $payloadString,
         public int $event,
+        public int $subjectType,
         public int $subjectId,
         public int $name,
         public int $userAgent,
@@ -54,6 +58,8 @@ final readonly class Limits
         public int $verifyPage,
         public int $verifyRestarts,
         public int $staleDays,
+        public int $waitingMinutes,
+        public int $corrections,
     ) {}
 
     /** @param array<string, mixed> $given merged over the defaults */

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FancyAuditLog;
 
+use DateInterval;
 use FancyHashChain\HashChain;
 use stdClass;
 
@@ -38,6 +39,21 @@ final class Verifier
 
     public const PRUNE_MISMATCH = 'prune_mismatch';
 
+    /** The chain is there, and the platform chain does not know it: the platform chain was deleted and began again. */
+    public const OPENING_MISSING = 'opening_missing';
+
+    /** The inbox holds rows that this package did not write, or that were changed. They are not part of the chain. */
+    public const WAITING_REFUSED = 'waiting_refused';
+
+    /** Entries have waited longer than the limit, so sealing does not work. */
+    public const WAITING_TOO_LONG = 'waiting_too_long';
+
+    /** No verdict: the chain was pruned or erased from again and again while it was read. */
+    public const MOVED = 'moved_during_run';
+
+    /** Problems beside a chain that is itself good. */
+    private const WAITING = [self::WAITING_REFUSED, self::WAITING_TOO_LONG];
+
     public function __construct(
         private readonly Store $store,
         private readonly HeadKeys $keys,
@@ -52,61 +68,98 @@ final class Verifier
      */
     public function all(bool $sinceLast = false): array
     {
-        $opened = array_count_values($this->opened());
-        $names = $this->store->chains();
-        if ($names !== [] || $opened !== []) {
-            $names = array_unique([...$names, ...array_map(strval(...), array_keys($opened)), Chains::PLATFORM]);
-        }
-        sort($names, SORT_STRING);
+        return StoreFailed::guard('verifying', function () use ($sinceLast): array {
+            // The chains first and their openings second: a chain that begins in between is then in both or only in the second.
+            $names = [...$this->store->chains(), ...$this->store->chainsStored(), ...$this->store->chainsWaiting()];
+            for ($after = 0; $rows = $this->store->refused(null, $after, $this->limits->verifyPage); $after = (int) $rows[array_key_last($rows)]['position']) {
+                foreach ($rows as $row) {
+                    if (! in_array($row['chain'], $names, true) && ! InboxDesk::isResolved($this->store, $row)) {
+                        $names[] = (string) $row['chain'];
+                    }
+                }
+            }
+            $openings = $this->openings();
+            $names = [...$names, ...$openings->chains()];
+            $names = $names === [] ? [] : array_unique([...$names, Chains::PLATFORM]);
+            sort($names, SORT_STRING);
 
-        return array_map(fn (string $chain): VerificationReport => $this->chain($chain, $sinceLast, $opened[$chain] ?? 0), array_values($names));
+            return array_map(fn (string $chain): VerificationReport => $this->chain($chain, $sinceLast, $openings), array_values($names));
+        });
     }
 
-    /** @param int|null $opened how often the platform chain says it was opened; looked up when null */
-    public function chain(string $chain, bool $sinceLast = false, ?int $opened = null): VerificationReport
+    public function openings(): Openings
     {
-        $opened ??= array_count_values($this->opened())[$chain] ?? 0;
+        return Openings::read($this->store, $this->limits->verifyPage);
+    }
+
+    /**
+     * One chain. Whether it was deleted and started again is known from the
+     * platform chain, so verify that one as well.
+     *
+     * @param  Openings|null  $openings  read when null
+     */
+    public function chain(string $chain, bool $sinceLast = false, ?Openings $openings = null): VerificationReport
+    {
+        return StoreFailed::guard('verifying', fn (): VerificationReport => $this->check($chain, $sinceLast, $openings));
+    }
+
+    private function check(string $chain, bool $sinceLast, ?Openings $openings): VerificationReport
+    {
         $before = $this->store->head($chain)?->verified;
         for ($try = 1; ; $try++) {
             try {
                 $report = $this->walk($chain, $sinceLast ? $this->resumable($chain, $before) : null);
                 break;
-            } catch (MovedDuringRun $moved) {
+            } catch (MovedDuringRun) {
                 if ($try > $this->limits->verifyRestarts) {
-                    throw $moved;
+                    return new VerificationReport($chain)->failed(self::MOVED, null);
                 }
             }
         }
-        if ($report->ok && $opened > 1) {
+        $times = $chain === Chains::PLATFORM ? 1 : ($openings ?? $this->openings())->of($chain);
+        if ($this->store->head($chain) === null) {
+            // Never opened, and nothing of it stored: rows in the inbox are all there is.
+            if ($times === 0 && $chain !== Chains::PLATFORM && $this->store->lastSeq($chain) === 0 && $this->store->strayPersonal($chain, 0, 0) === null
+                && ($report->waiting > 0 || $this->store->refused($chain, 0, 1) !== [])) {
+                [$report->ok, $report->problem] = [true, null];
+            }
+        } elseif ($report->ok && $times !== 1) {
             // Opened twice is a chain that was deleted and started again.
-            $report = $report->failed(self::CHAIN_MISSING, null);
+            $report->failed($times === 0 ? self::OPENING_MISSING : self::CHAIN_MISSING, null);
         }
+        $this->lookAtInbox($report);
         $this->remember($report, $before);
 
         return $report;
     }
 
-    /** @return list<string> */
-    private function opened(): array
+    private function lookAtInbox(VerificationReport $report): void
     {
-        $names = [];
-        for ($after = 0; $rows = $this->store->page(Chains::PLATFORM, $after, $this->limits->verifyPage); $after = (int) $rows[array_key_last($rows)]['seq']) {
+        for ($after = 0; $rows = $this->store->refused($report->chain, $after, $this->limits->verifyPage); $after = (int) $rows[array_key_last($rows)]['position']) {
             foreach ($rows as $row) {
-                // Read from the body, which the walk of the platform chain checks. Damaged text is reported there.
-                $body = json_decode((string) $row['body']);
-                if (($body->event ?? null) === Sealer::CHAIN_OPENED && is_string($body->payload->chain ?? null)) {
-                    $names[] = $body->payload->chain;
+                if (! InboxDesk::isResolved($this->store, $row)) {
+                    $report->refused[] = (int) $row['position'];
                 }
             }
+            if (count($report->refused) >= $this->limits->verifyPage) {
+                break;
+            }
         }
-
-        return $names;
+        if (! $report->ok) {
+            return;
+        }
+        $longest = Text::time($this->clock->now()->sub(new DateInterval("PT{$this->limits->waitingMinutes}M")));
+        if ($report->refused !== []) {
+            $report->failed(self::WAITING_REFUSED, null);
+        } elseif ($report->oldestWaiting !== null && $report->oldestWaiting < $longest) {
+            $report->failed(self::WAITING_TOO_LONG, null);
+        }
     }
 
     /** The last good position, when it can be believed. After a failure only a full run will do. */
     private function resumable(string $chain, ?VerifiedState $state): ?VerifiedState
     {
-        return $state !== null && $state->seq > 0 && $state->problem === null && $this->keys->stateIsValid($chain, $state) ? $state : null;
+        return $state !== null && $state->seq > 0 && ($state->problem === null || in_array($state->problem, self::WAITING, true)) && $this->keys->stateIsValid($chain, $state) ? $state : null;
     }
 
     private function walk(string $chain, ?VerifiedState $from): VerificationReport
@@ -147,8 +200,9 @@ final class Verifier
             if ($rows === []) {
                 break;
             }
-            $personal = [];
+            $personal = $twice = [];
             foreach ($this->store->personal($chain, (int) $rows[0]['seq'], (int) $rows[array_key_last($rows)]['seq']) as $value) {
+                $twice[(int) $value['seq']] = ($twice[(int) $value['seq']] ?? false) || isset($personal[(int) $value['seq']][(string) $value['slot']]);
                 $personal[(int) $value['seq']][(string) $value['slot']] = $value;
             }
             foreach ($rows as $row) {
@@ -165,6 +219,7 @@ final class Verifier
                 if ($problem === null) {
                     $body = Entry::known((string) $row['body']);
                     $problem = $body === null ? self::UNKNOWN_VERSION : ($this->columnProblem($row, $body)
+                        ?? (($twice[$seq] ?? false) ? self::PERSONAL_MISMATCH : null)
                         ?? $this->personalProblem($chain, $seq, $body, $personal[$seq] ?? [], $head->seq, $erasures, $report));
                 }
                 if ($problem !== null) {
@@ -183,6 +238,10 @@ final class Verifier
         }
         if ($stored > $head->seq) {
             return $report->failed(self::HEAD_MISMATCH, $stored);
+        }
+        $stray = $this->store->strayPersonal($chain, $head->prunedSeq, $head->seq);
+        if ($stray !== null) {
+            return $this->unlessMoved($head, $report->failed(self::PERSONAL_MISMATCH, $stray));
         }
 
         return $report;
@@ -216,8 +275,13 @@ final class Verifier
                 return self::PERSONAL_MISSING;
             }
             if ($row['value'] === null) {
-                if (! $this->erasedByEntry($chain, $seq, $slot, $row, $end, $erasures)) {
+                $erasure = $this->erasureOf($chain, $seq, $slot, $row, $end, $erasures);
+                if ($erasure === null) {
                     return self::PERSONAL_MISSING;
+                }
+                if ($row['salt'] !== null || $row['entry_id'] !== $body->id || $row['person_type'] !== PersonalValue::ERASED
+                    || Eraser::filedUnder($erasure->id, $row['person_id']) !== ($erasure->payload->filedUnder ?? null)) {
+                    return self::PERSONAL_MISMATCH;
                 }
                 $report->erased++;
 
@@ -248,24 +312,24 @@ final class Verifier
     }
 
     /**
-     * Whether a cleared value is covered by the erasure entry it names. Without
+     * The erasure entry a cleared value names, when that entry covers it. Without
      * this, anybody could delete an address and call it an erasure.
      *
      * @param  array<string, mixed>  $row
      * @param  array<string, stdClass|null>  $erasures
      */
-    private function erasedByEntry(string $chain, int $seq, string $slot, array $row, int $end, array &$erasures): bool
+    private function erasureOf(string $chain, int $seq, string $slot, array $row, int $end, array &$erasures): ?stdClass
     {
         $id = $row['erased_by'];
         if (! is_string($id)) {
-            return false;
+            return null;
         }
         if (! array_key_exists($id, $erasures)) {
             if (count($erasures) >= $this->limits->verifyPage) {
                 $erasures = [];
             }
             $entry = $this->store->find($chain, $id);
-            $body = $entry === null ? null : json_decode((string) $entry['body']);
+            $body = $entry === null ? null : Entry::known((string) $entry['body']);
             if (($body->seq ?? 0) > $end) {
                 throw new MovedDuringRun("Audit chain [{$chain}] had values erased during the run.");
             }
@@ -273,7 +337,7 @@ final class Verifier
         }
         $erasure = $erasures[$id];
 
-        return $erasure !== null && $erasure->seq > $seq && Eraser::covers($erasure->payload->seqs->{PersonalValue::group($slot)} ?? null, $seq);
+        return $erasure !== null && $erasure->seq > $seq && Eraser::covers($erasure->payload->seqs->{PersonalValue::group($slot)} ?? null, $seq) ? $erasure : null;
     }
 
     /** Pruning during a run moves the start under it. That is not a problem with the chain, so the run begins again. */
@@ -288,12 +352,12 @@ final class Verifier
 
     private function remember(VerificationReport $report, ?VerifiedState $before): void
     {
-        if ($report->problem === self::CHAIN_MISSING && $this->store->head($report->chain) === null) {
+        if ($this->store->head($report->chain) === null) {
             return;
         }
         $now = Text::time($this->clock->now());
         $fullAt = $before !== null && $this->keys->stateIsValid($report->chain, $before) ? $before->fullAt : null;
-        $state = new VerifiedState($report->headSeq, $report->headHash, $now, $report->ok && $report->full ? $now : $fullAt, $report->problem, $report->problemSeq);
+        $state = new VerifiedState($report->headSeq, $report->headHash, $now, $report->full && ($report->ok || in_array($report->problem, self::WAITING, true)) ? $now : $fullAt, $report->problem, $report->problemSeq);
         $this->store->saveVerified($report->chain, $state->withMac($this->keys->state($report->chain, $state)));
     }
 }

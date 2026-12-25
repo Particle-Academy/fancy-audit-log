@@ -76,8 +76,20 @@ final readonly class Actor
     }
 
     /** @internal */
-    public function with(string $id, ?string $name, ?self $onBehalfOf): self
+    public function with(?string $id, ?string $name, ?self $onBehalfOf, ?string $reason): self
     {
-        return new self($this->kind, $id, $this->type, $name, $onBehalfOf, $this->reason);
+        return new self($this->kind, $id, $this->type, $name, $onBehalfOf, $reason);
+    }
+
+    /**
+     * The same actor, with the app's one word for each kind of person.
+     *
+     * @internal
+     *
+     * @param  callable(string): string  $typeOf
+     */
+    public function typed(callable $typeOf): self
+    {
+        return new self($this->kind, $this->id, $this->type === null ? null : $typeOf($this->type), $this->name, $this->onBehalfOf?->typed($typeOf), $this->reason);
     }
 }

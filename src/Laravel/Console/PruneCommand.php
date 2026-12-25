@@ -8,6 +8,7 @@ use FancyAuditLog\Chains;
 use FancyAuditLog\Limits;
 use FancyAuditLog\Pruner;
 use FancyAuditLog\Store;
+use FancyAuditLog\Verifier;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Config\Repository;
 
@@ -20,11 +21,12 @@ final class PruneCommand extends Command
 
     protected $description = 'Remove audit entries older than the configured number of days';
 
-    public function handle(Store $store, Pruner $pruner, Repository $config): int
+    public function handle(Store $store, Pruner $pruner, Verifier $verifier, Repository $config): int
     {
         $tenant = $this->option('tenant');
         $chains = $tenant === null ? array_values(array_diff($store->chains(), [Chains::PLATFORM])) : [Chains::tenant((string) $tenant)];
         $dryRun = (bool) $this->option('dry-run');
+        $openings = $dryRun ? null : $verifier->openings();
         [$visited, $total, $failed] = [0, 0, 0];
         foreach ($chains as $chain) {
             $days = self::daysFor($config, $chain);
@@ -32,7 +34,7 @@ final class PruneCommand extends Command
                 continue;
             }
             $visited++;
-            $result = $pruner->prune($chain, $days, $dryRun);
+            $result = $pruner->prune($chain, $days, $dryRun, $openings);
             if ($result->problem !== null) {
                 $failed++;
                 $this->error("[{$chain}] was not pruned: it fails verification ({$result->problem}). Run audit-log:verify.");

@@ -371,7 +371,122 @@
             }
         },
         {
-            "id": "0017-nested",
+            "id": "0017-key-cvc",
+            "title": "cvc: camel, snake, kebab and upper case",
+            "since": "0.70.0",
+            "tags": [
+                "key"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"cardCvc\": \"x\", \"card_cvc\": \"x\", \"card-cvc\": \"x\", \"CVC\": \"x\"}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"CVC\":\"[redacted]\",\"card-cvc\":\"[redacted]\",\"cardCvc\":\"[redacted]\",\"card_cvc\":\"[redacted]\"}",
+                "redacted": [
+                    "CVC",
+                    "card-cvc",
+                    "cardCvc",
+                    "card_cvc"
+                ],
+                "personal": {}
+            }
+        },
+        {
+            "id": "0018-key-pwd",
+            "title": "pwd: camel, snake, kebab and upper case",
+            "since": "0.70.0",
+            "tags": [
+                "key"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"userPwd\": \"x\", \"db_pwd\": \"x\", \"db-pwd\": \"x\", \"PWD\": \"x\"}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"PWD\":\"[redacted]\",\"db-pwd\":\"[redacted]\",\"db_pwd\":\"[redacted]\",\"userPwd\":\"[redacted]\"}",
+                "redacted": [
+                    "PWD",
+                    "db-pwd",
+                    "db_pwd",
+                    "userPwd"
+                ],
+                "personal": {}
+            }
+        },
+        {
+            "id": "0019-key-accesskey",
+            "title": "accesskey: camel, snake, kebab and upper case",
+            "since": "0.70.0",
+            "tags": [
+                "key"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"accessKey\": \"x\", \"aws_access_key_id\": \"x\", \"access-keys\": \"x\", \"ACCESSKEY\": \"x\"}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"ACCESSKEY\":\"[redacted]\",\"access-keys\":\"[redacted]\",\"accessKey\":\"[redacted]\",\"aws_access_key_id\":\"[redacted]\"}",
+                "redacted": [
+                    "ACCESSKEY",
+                    "access-keys",
+                    "accessKey",
+                    "aws_access_key_id"
+                ],
+                "personal": {}
+            }
+        },
+        {
+            "id": "0020-key-encryptionkey",
+            "title": "encryptionkey: camel, snake, kebab and upper case",
+            "since": "0.70.0",
+            "tags": [
+                "key"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"encryptionKey\": \"x\", \"encryption_key\": \"x\", \"encryption-keys\": \"x\", \"ENCRYPTIONKEY\": \"x\"}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"ENCRYPTIONKEY\":\"[redacted]\",\"encryption-keys\":\"[redacted]\",\"encryptionKey\":\"[redacted]\",\"encryption_key\":\"[redacted]\"}",
+                "redacted": [
+                    "ENCRYPTIONKEY",
+                    "encryption-keys",
+                    "encryptionKey",
+                    "encryption_key"
+                ],
+                "personal": {}
+            }
+        },
+        {
+            "id": "0021-key-passcode",
+            "title": "passcode: camel, snake, kebab and upper case",
+            "since": "0.70.0",
+            "tags": [
+                "key"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"passcode\": \"x\", \"door_passcode\": \"x\", \"door-passcode\": \"x\", \"PASSCODES\": \"x\"}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"PASSCODES\":\"[redacted]\",\"door-passcode\":\"[redacted]\",\"door_passcode\":\"[redacted]\",\"passcode\":\"[redacted]\"}",
+                "redacted": [
+                    "PASSCODES",
+                    "door-passcode",
+                    "door_passcode",
+                    "passcode"
+                ],
+                "personal": {}
+            }
+        },
+        {
+            "id": "0022-nested",
             "title": "inside objects and lists",
             "since": "0.70.0",
             "tags": [
@@ -391,7 +506,7 @@
             }
         },
         {
-            "id": "0018-whole-subtree",
+            "id": "0023-whole-subtree",
             "title": "a redacted key hides everything under it, and null",
             "since": "0.70.0",
             "tags": [
@@ -412,7 +527,7 @@
             }
         },
         {
-            "id": "0019-path-escape",
+            "id": "0024-path-escape",
             "title": "a dot inside a key is escaped in the path",
             "since": "0.70.0",
             "tags": [
@@ -432,7 +547,7 @@
             }
         },
         {
-            "id": "0020-wide-match",
+            "id": "0025-wide-match",
             "title": "token_count is redacted by default",
             "since": "0.70.0",
             "tags": [
@@ -452,7 +567,7 @@
             }
         },
         {
-            "id": "0021-not-secret",
+            "id": "0026-not-secret",
             "title": "unless the app lists it, in any spelling",
             "since": "0.70.0",
             "tags": [
@@ -474,7 +589,7 @@
             }
         },
         {
-            "id": "0022-not-secret-value",
+            "id": "0027-not-secret-value",
             "title": "a listed key is still checked by value",
             "since": "0.70.0",
             "tags": [
@@ -496,7 +611,7 @@
             }
         },
         {
-            "id": "0023-value-whsec",
+            "id": "0028-value-whsec",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -516,7 +631,7 @@
             }
         },
         {
-            "id": "0024-value-sk-live",
+            "id": "0029-value-sk-live",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -536,7 +651,7 @@
             }
         },
         {
-            "id": "0025-value-sk-test",
+            "id": "0030-value-sk-test",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -556,7 +671,7 @@
             }
         },
         {
-            "id": "0026-value-rk-live",
+            "id": "0031-value-rk-live",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -576,7 +691,7 @@
             }
         },
         {
-            "id": "0027-value-ghp",
+            "id": "0032-value-ghp",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -596,7 +711,7 @@
             }
         },
         {
-            "id": "0028-value-github-pat",
+            "id": "0033-value-github-pat",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -616,7 +731,7 @@
             }
         },
         {
-            "id": "0029-value-xoxb",
+            "id": "0034-value-xoxb",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -636,7 +751,7 @@
             }
         },
         {
-            "id": "0030-value-xoxp",
+            "id": "0035-value-xoxp",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -656,7 +771,7 @@
             }
         },
         {
-            "id": "0031-value-pem",
+            "id": "0036-value-pem",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -676,7 +791,7 @@
             }
         },
         {
-            "id": "0032-value-bearer",
+            "id": "0037-value-bearer",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -696,7 +811,7 @@
             }
         },
         {
-            "id": "0033-value-jwt",
+            "id": "0038-value-jwt",
             "title": "a known secret shape under a harmless key",
             "since": "0.70.0",
             "tags": [
@@ -716,7 +831,7 @@
             }
         },
         {
-            "id": "0034-secret-key-name",
+            "id": "0039-secret-key-name",
             "title": "a secret used as a key is not kept either",
             "since": "0.70.0",
             "tags": [
@@ -736,7 +851,7 @@
             }
         },
         {
-            "id": "0035-free-text-limit",
+            "id": "0040-free-text-limit",
             "title": "a secret inside ordinary text IS KEPT: the documented limit",
             "since": "0.70.0",
             "tags": [
@@ -755,7 +870,7 @@
             "notes": "Redaction works by key name and known value shapes only."
         },
         {
-            "id": "0036-personal",
+            "id": "0041-personal",
             "title": "personal keys leave a marker and come out as values",
             "since": "0.70.0",
             "tags": [
@@ -776,7 +891,54 @@
             }
         },
         {
-            "id": "0037-personal-redacted-inside",
+            "id": "0042-personal-variants",
+            "title": "plurals, and the usual names for a person or an address",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"emails\": [\"x\"], \"phones\": [\"x\"], \"Addresses\": [\"x\"], \"names\": [\"x\"], \"ips\": [\"x\"], \"customer_name\": [\"x\"], \"contactName\": [\"x\"], \"client_ip\": [\"x\"], \"remoteIp\": [\"x\"], \"nick-names\": [\"x\"]}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"Addresses\":\"[personal]\",\"client_ip\":\"[personal]\",\"contactName\":\"[personal]\",\"customer_name\":\"[personal]\",\"emails\":\"[personal]\",\"ips\":\"[personal]\",\"names\":\"[personal]\",\"nick-names\":\"[personal]\",\"phones\":\"[personal]\",\"remoteIp\":\"[personal]\"}",
+                "redacted": [],
+                "personal": {
+                    "Addresses": "[\"x\"]",
+                    "client_ip": "[\"x\"]",
+                    "contactName": "[\"x\"]",
+                    "customer_name": "[\"x\"]",
+                    "emails": "[\"x\"]",
+                    "ips": "[\"x\"]",
+                    "names": "[\"x\"]",
+                    "nick-names": "[\"x\"]",
+                    "phones": "[\"x\"]",
+                    "remoteIp": "[\"x\"]"
+                }
+            }
+        },
+        {
+            "id": "0043-personal-near-misses",
+            "title": "keys that only look like them are left alone",
+            "since": "0.70.0",
+            "tags": [
+                "personal"
+            ],
+            "fn": "redact",
+            "input": {
+                "payload": "{\"zip\": \"x\", \"tooltip\": \"x\", \"filenames\": \"x\", \"membership\": \"x\", \"eventName\": \"x\"}",
+                "notSecret": []
+            },
+            "expected": {
+                "payload": "{\"eventName\":\"x\",\"filenames\":\"x\",\"membership\":\"x\",\"tooltip\":\"x\",\"zip\":\"x\"}",
+                "redacted": [],
+                "personal": {}
+            }
+        },
+        {
+            "id": "0044-personal-redacted-inside",
             "title": "a secret inside a personal value is redacted before it is taken out",
             "since": "0.70.0",
             "tags": [
@@ -798,7 +960,7 @@
             }
         },
         {
-            "id": "0038-too-long-string",
+            "id": "0045-too-long-string",
             "title": "one string over the limit replaces the payload",
             "since": "0.70.0",
             "tags": [
@@ -816,7 +978,7 @@
             }
         },
         {
-            "id": "0039-longest-string",
+            "id": "0046-longest-string",
             "title": "2,048 characters fit, whatever their bytes",
             "since": "0.70.0",
             "tags": [
@@ -834,7 +996,7 @@
             }
         },
         {
-            "id": "0040-too-deep",
+            "id": "0047-too-deep",
             "title": "nine levels",
             "since": "0.70.0",
             "tags": [
@@ -852,7 +1014,7 @@
             }
         },
         {
-            "id": "0041-deepest",
+            "id": "0048-deepest",
             "title": "eight levels fit",
             "since": "0.70.0",
             "tags": [
@@ -870,7 +1032,7 @@
             }
         },
         {
-            "id": "0042-too-many-keys",
+            "id": "0049-too-many-keys",
             "title": "101 keys, list items included",
             "since": "0.70.0",
             "tags": [
@@ -888,7 +1050,7 @@
             }
         },
         {
-            "id": "0043-too-many-bytes",
+            "id": "0050-too-many-bytes",
             "title": "over 8,192 bytes in all",
             "since": "0.70.0",
             "tags": [
@@ -906,7 +1068,7 @@
             }
         },
         {
-            "id": "0044-secret-does-not-count",
+            "id": "0051-secret-does-not-count",
             "title": "a long secret is redacted, so it is not too large",
             "since": "0.70.0",
             "tags": [

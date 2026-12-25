@@ -47,7 +47,13 @@ return new class extends Migration
             $t->string('saved_at', 32);
             $long($t, 'fields');
             $long($t, 'personal');
+            // Keyed, over everything above: this table is where an entry is still outside the chain.
+            $t->string('mac', 64);
+            // Why the sealer would not take it, and the entry that records what an operator did about it.
+            $t->string('refused', 32)->nullable();
+            $t->char('resolved_by', 32)->nullable();
             $t->index(['chain', 'position']);
+            $t->index(['refused', 'position']);
         });
 
         $schema->create('audit_log_entries', function (Blueprint $t) use ($text, $long): void {
@@ -61,13 +67,15 @@ return new class extends Migration
             $t->string('sealed_at', 32);
             $t->string('actor_kind', 16);
             $text($t, 'actor_id', 191)->nullable();
-            $text($t, 'subject_type', 64)->nullable();
+            $text($t, 'subject_type', 191)->nullable();
             $text($t, 'subject_id', 191)->nullable();
             $t->char('corrects', 32)->nullable();
             // Text and not JSON: a JSON type may reorder keys, and these exact bytes are what is hashed.
             $long($t, 'body');
             $t->char('prev_hash', 64);
             $t->char('hash', 64);
+            // Keyed: proves one entry without walking its chain. Only a link to an approval is checked with it.
+            $t->string('mac', 64);
             $t->primary(['chain', 'seq']);
             $t->index(['chain', 'event', 'seq'], 'audit_log_entries_event');
             $t->index(['chain', 'at'], 'audit_log_entries_at');
@@ -84,18 +92,26 @@ return new class extends Migration
             $long($t, 'slot');
             $long($t, 'value')->nullable();
             $t->char('salt', 64)->nullable();
-            $text($t, 'person_type', 64)->nullable();
+            $text($t, 'person_type', 191)->nullable();
             $text($t, 'person_id', 191)->nullable();
             $t->char('erased_by', 32)->nullable();
             $t->index(['chain', 'seq'], 'audit_log_personal_entry');
             $t->index(['chain', 'person_type', 'person_id', 'seq'], 'audit_log_personal_person');
             $t->index(['person_type', 'person_id'], 'audit_log_personal_chains');
         });
+
+        // Who was erased, as a keyed hash that names nobody, so that an entry sealed late is cleared too.
+        $schema->create('audit_log_erased', function (Blueprint $t) use ($text): void {
+            $t->char('who', 64)->primary();
+            $t->string('erased_at', 32);
+            $text($t, 'pseudonym', 191)->nullable();
+            $t->string('mac', 64);
+        });
     }
 
     public function down(): void
     {
-        foreach (['personal', 'entries', 'inbox', 'chains'] as $table) {
+        foreach (['erased', 'personal', 'entries', 'inbox', 'chains'] as $table) {
             Schema::connection($this->getConnection())->dropIfExists("audit_log_{$table}");
         }
     }
