@@ -8,7 +8,7 @@ BREAKING and says what a consumer must do.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-25
+## [0.1.0] - 2026-12-26
 
 First version.
 
