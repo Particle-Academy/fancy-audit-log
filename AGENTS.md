@@ -107,8 +107,8 @@ All on the `FancyAuditLog\Laravel\AuditLog` facade.
   problems: the worst comes first, the others follow as `also`.
 - **After a failure, only a full `audit-log:verify` that passes counts,** not one with
   `--since-last`.
-- **fancy-compliance 0.1.2 has no data-rights API.** With it, nothing is exported or
-  erased by itself: call `erasePerson()`.
+- **The log joins fancy-compliance's exports and erasures from its 0.2.0 on.** An older
+  one has no data-rights API: nothing is exported or erased by itself, so call `erasePerson()`.
 - **`class Admin extends User` is another kind of person** unless `person_types`
   says otherwise.
 - **The five `audit_log_*` tables are not yours to write.** Any change to them

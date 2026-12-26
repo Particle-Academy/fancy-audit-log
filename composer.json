@@ -41,7 +41,7 @@
     },
     "suggest": {
         "illuminate/support": "For the Laravel bridge: tables, facade, commands, listeners. Laravel ^13.0. The plain core needs none of it.",
-        "particle-academy/fancy-compliance": "For exporting and erasing a person's log values with the rest of their data. Needs a release with the data-rights API, which 0.1.2 does not have; without it, call AuditLog::erasePerson().",
+        "particle-academy/fancy-compliance": "For exporting and erasing a person's log values with the rest of their data. Needs 0.2.0 or later; without it, call AuditLog::erasePerson().",
         "particle-academy/fancy-passkeys": "Passkey sign-ins, registrations and clone warnings can be recorded by the optional listener."
     },
     "autoload": {

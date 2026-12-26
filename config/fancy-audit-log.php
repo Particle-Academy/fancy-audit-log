@@ -118,8 +118,8 @@ return [
     ],
 
     /*
-    | With a release of particle-academy/fancy-compliance that has the data-rights
-    | API (0.1.2 does not), exports and erasures of a person include this log.
+    | With particle-academy/fancy-compliance 0.2.0 or later, exports and erasures of a
+    | person include this log.
     | Without one this does nothing. `keys` maps each person type here to the name
     | of the key your DataRights key resolver gives it.
     */

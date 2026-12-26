@@ -321,10 +321,9 @@ the time, and no name or id. It goes by the time on the entry, so servers whose
 clocks differ can miss one. What the person does later is recorded under their
 name again.
 
-**`particle-academy/fancy-compliance` 0.1.2 has no data-rights API,** so installing
-it changes nothing here. The export of a person's entries needs a release that has
-one: the log then joins its exports and deletions by itself. Until then there is no
-ready-made export, and you call `erasePerson()` yourself.
+**With `particle-academy/fancy-compliance` 0.2.0 or later** the log joins that
+package's exports and deletions by itself. Without it, or with an older one, there is
+no ready-made export, and you call `erasePerson()` yourself.
 
 - A keyed pseudonym stays, so the log still shows that one erased person did
   several things. That may count as personal data, and so may the keyed hash above. Set `erasure.pseudonym` to

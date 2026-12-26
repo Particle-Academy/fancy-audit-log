@@ -21,8 +21,8 @@ First version.
 - Redaction before the first insert, and a limit on everything an app can send.
 - Personal values beside the chain, and `AuditLog::erasePerson()`. `whose` says which
   person a payload value is about.
-- A registrant for the data-rights API of `particle-academy/fancy-compliance`. No
-  release of that package has it yet; 0.1.2 does not.
+- A registrant for the data-rights API of `particle-academy/fancy-compliance` 0.2.0
+  or later: a person's exports and erasures there include their part of this log.
 - Reads that are refused until an `AuditReadPolicy` is bound.
 - Verification that also finds erased values that were put back, and entries whose keyed
   check cannot be verified. It names every problem of a chain, the worst first.
